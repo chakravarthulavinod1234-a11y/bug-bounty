@@ -1,0 +1,84 @@
+{
+  "safe_methods": ["GET", "HEAD"],
+  "max_bytes": 4096,
+  "max_requests": 40,
+  "per_host_cap": 2,
+  "max_listing_pages": 1,
+  "max_access_checks": 25,
+  "max_management_checks": 12,
+  "request_timeout_cap_seconds": 8,
+  "retries": 0,
+  "allow_out_of_scope": true,
+  "follow_redirects": true,
+  "never_use_credentials": true,
+  "never_download_objects": true,
+  "listing_markers": {
+    "aws_s3": {
+      "positive": ["<ListBucketResult"],
+      "object": ["<Key>", "<Contents>", "<CommonPrefixes>"],
+      "negative": ["<Code>NoSuchBucket</Code>", "<Code>AccessDenied</Code>", "<Code>PermanentRedirect</Code>"],
+      "content_type": ["application/xml", "text/xml"]
+    },
+    "gcs": {
+      "positive": ["<ListBucketResult"],
+      "object": ["<Key>", "<Contents>"],
+      "negative": ["NoSuchBucket", "AccessDenied", "<Error>"],
+      "content_type": ["application/xml", "text/xml"]
+    },
+    "azure_blob": {
+      "positive": ["<EnumerationResults"],
+      "object": ["<Blob>", "<BlobPrefix>", "<Name>"],
+      "negative": ["ContainerNotFound", "AuthenticationFailed", "AuthorizationFailure", "<Error>"],
+      "content_type": ["application/xml", "text/xml"]
+    },
+    "firebase_storage": {
+      "positive": ["\"items\""],
+      "object": ["\"name\"", "\"downloadTokens\""],
+      "negative": ["\"error\"", "PERMISSION_DENIED"],
+      "content_type": ["application/json"]
+    },
+    "open_directory_index": {
+      "positive": ["<title>index of", "<h1>index of"],
+      "object": ["<a href="],
+      "negative": ["403 forbidden", "404 not found"],
+      "content_type": ["text/html"]
+    }
+  },
+  "management_title_markers": {
+    "grafana": ["grafana"],
+    "kibana": ["kibana"],
+    "prometheus": ["prometheus"],
+    "jenkins": ["dashboard [jenkins]", "jenkins"],
+    "sonarqube": ["sonarqube", "sonar"],
+    "nexus": ["nexus repository manager", "nexus"],
+    "artifactory": ["artifactory"],
+    "registry": ["docker registry", "\"repositories\""],
+    "kubernetes_dashboard": ["kubernetes dashboard"],
+    "consul": ["consul"],
+    "nomad": ["nomad"],
+    "vault": ["vault"],
+    "rabbitmq": ["rabbitmq management"],
+    "elasticsearch": ["\"cluster_name\"", "you know, for search"],
+    "opensearch": ["the open search project", "\"cluster_name\""],
+    "couchdb": ["\"couchdb\"", "\"db_name\""],
+    "kafka": ["kafka"],
+    "redis": ["redis_version"],
+    "mongodb": ["mongodb"],
+    "postgresql": ["postgresql"],
+    "mysql": ["mysql"]
+  },
+  "storage_states": {
+    "reference": "URL or identifier appears in public content only; no access attempted or access not confirmed",
+    "accessible": "a bounded unauthenticated GET returned 200 and the body matches the provider's expected shape",
+    "exposure": "accessible AND the listing response contains at least one object/container entry, allowing anonymous enumeration"
+  },
+  "reference_collapse": {
+    "per": ["provider", "source_origin"],
+    "description": "Reference-only findings are collapsed per provider per origin to keep reports readable."
+  },
+  "limits": {
+    "max_reference_findings": 14,
+    "max_management_findings": 8,
+    "max_access_findings": 10
+  }
+}

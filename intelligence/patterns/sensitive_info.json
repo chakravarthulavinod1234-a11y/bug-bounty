@@ -1,0 +1,794 @@
+{
+  "version": 1,
+  "engine": "sensitive_data",
+  "patterns": [
+    {
+      "id": "internal_hostname_internal_tld",
+      "kind": "internal_hostname",
+      "name": "Internal Hostname",
+      "severity": "low",
+      "confidence": 0.75,
+      "pattern": "\\b(?:[A-Za-z0-9](?:[A-Za-z0-9\\-]{0,61}[A-Za-z0-9])?\\.)+(?:local|internal|lan|corp|intranet|localdomain|intra|priv)\\b",
+      "value_group": 0,
+      "ignore_case": false,
+      "multiline": true,
+      "mask": false,
+      "context_keywords": [],
+      "validator": "internal_hostname",
+      "min_value_len": 0,
+      "category": "Internal Network Disclosure",
+      "description": "A hostname using a private/internal DNS suffix is disclosed in a public response.",
+      "remediation": "Avoid publishing internal hostnames; resolve them server-side and use public aliases.",
+      "cwe": [
+        "CWE-200"
+      ],
+      "tags": [
+        "dns",
+        "internal"
+      ]
+    },
+    {
+      "id": "internal_hostname_short",
+      "kind": "internal_hostname",
+      "name": "Internal Host Naming Convention",
+      "severity": "informational",
+      "confidence": 0.5,
+      "pattern": "\\b(?:app|db|api|web|redis|cache|queue|worker|mail|smtp|proxy|lb|nas|ci|jenkins|gitlab|grafana|kibana|elastic|mongo|mysql|pg|postgres|sql|node|srv|bastion|vpn)-(?:prod|dev|stg|staging|test)?-?\\d{2,4}\\b",
+      "value_group": 0,
+      "ignore_case": true,
+      "multiline": true,
+      "mask": false,
+      "context_keywords": [
+        "host",
+        "server",
+        "backend",
+        "internal",
+        "node",
+        "cluster",
+        "instance",
+        "service"
+      ],
+      "validator": "",
+      "min_value_len": 0,
+      "category": "Internal Network Disclosure",
+      "description": "A machine following an internal naming convention is named in a public response.",
+      "remediation": "Remove internal machine names from client-facing content.",
+      "cwe": [
+        "CWE-200"
+      ],
+      "tags": [
+        "dns",
+        "internal"
+      ]
+    },
+    {
+      "id": "private_ipv4",
+      "kind": "private_ipv4",
+      "name": "Private IPv4 Address",
+      "severity": "low",
+      "confidence": 0.78,
+      "pattern": "\\b(?:10\\.\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}|172\\.(?:1[6-9]|2\\d|3[01])\\.\\d{1,3}\\.\\d{1,3}|192\\.168\\.\\d{1,3}\\.\\d{1,3})\\b",
+      "value_group": 0,
+      "ignore_case": false,
+      "multiline": true,
+      "mask": false,
+      "context_keywords": [],
+      "validator": "private_ipv4",
+      "min_value_len": 0,
+      "category": "Internal Network Disclosure",
+      "description": "An RFC1918 private IPv4 address is disclosed in a public response.",
+      "remediation": "Remove private addressing from public payloads; use public endpoints or opaque IDs.",
+      "cwe": [
+        "CWE-200"
+      ],
+      "tags": [
+        "network",
+        "internal"
+      ]
+    },
+    {
+      "id": "cgnat_ipv4",
+      "kind": "private_ipv4",
+      "name": "Carrier-Grade NAT IPv4 Address",
+      "severity": "informational",
+      "confidence": 0.7,
+      "pattern": "\\b100\\.(?:6[4-9]|[7-9]\\d|1[01]\\d|12[0-7])\\.\\d{1,3}\\.\\d{1,3}\\b",
+      "value_group": 0,
+      "ignore_case": false,
+      "multiline": true,
+      "mask": false,
+      "context_keywords": [],
+      "validator": "private_ipv4",
+      "min_value_len": 0,
+      "category": "Internal Network Disclosure",
+      "description": "A 100.64.0.0/10 (CGNAT) address is disclosed in a public response.",
+      "remediation": "",
+      "cwe": [
+        "CWE-200"
+      ],
+      "tags": [
+        "network",
+        "internal"
+      ]
+    },
+    {
+      "id": "internal_url_private_ip",
+      "kind": "internal_url",
+      "name": "Internal URL (private IP)",
+      "severity": "low",
+      "confidence": 0.75,
+      "pattern": "\\bhttps?://(?:10\\.\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}|172\\.(?:1[6-9]|2\\d|3[01])\\.\\d{1,3}\\.\\d{1,3}|192\\.168\\.\\d{1,3}\\.\\d{1,3})(?::\\d{1,5})?(?:/[^\\s\\\"'<>()\\}\\]]*)?",
+      "value_group": 0,
+      "ignore_case": false,
+      "multiline": true,
+      "mask": false,
+      "context_keywords": [],
+      "validator": "",
+      "min_value_len": 0,
+      "category": "Internal Network Disclosure",
+      "description": "A URL pointing at a private IP address is exposed in a public response.",
+      "remediation": "Replace internal endpoints with public ones or proxy them server-side.",
+      "cwe": [
+        "CWE-200"
+      ],
+      "tags": [
+        "url",
+        "internal"
+      ]
+    },
+    {
+      "id": "internal_url_internal_host",
+      "kind": "internal_url",
+      "name": "Internal URL (internal DNS)",
+      "severity": "low",
+      "confidence": 0.72,
+      "pattern": "\\bhttps?://(?:[A-Za-z0-9\\-]+\\.)+(?:local|internal|lan|corp|intranet|localdomain|intra|priv)(?::\\d{1,5})?(?:/[^\\s\\\"'<>()\\}\\]]*)?",
+      "value_group": 0,
+      "ignore_case": false,
+      "multiline": true,
+      "mask": false,
+      "context_keywords": [],
+      "validator": "",
+      "min_value_len": 0,
+      "category": "Internal Network Disclosure",
+      "description": "A URL pointing at an internal-only hostname is exposed in a public response.",
+      "remediation": "Replace internal endpoints with public ones or proxy them server-side.",
+      "cwe": [
+        "CWE-200"
+      ],
+      "tags": [
+        "url",
+        "internal"
+      ]
+    },
+    {
+      "id": "internal_websocket_url",
+      "kind": "internal_url",
+      "name": "Internal WebSocket URL",
+      "severity": "low",
+      "confidence": 0.7,
+      "pattern": "\\bwss?://(?:[A-Za-z0-9\\-]+\\.)+(?:local|internal|lan|corp|intranet|localdomain|intra|priv)(?::\\d{1,5})?(?:/[^\\s\\\"'<>()\\}\\]]*)?",
+      "value_group": 0,
+      "ignore_case": false,
+      "multiline": true,
+      "mask": false,
+      "context_keywords": [],
+      "validator": "",
+      "min_value_len": 0,
+      "category": "Internal Network Disclosure",
+      "description": "A WebSocket URL for an internal hostname is exposed in a public response.",
+      "remediation": "Route realtime traffic through a public gateway.",
+      "cwe": [
+        "CWE-200"
+      ],
+      "tags": [
+        "url",
+        "internal",
+        "websocket"
+      ]
+    },
+    {
+      "id": "sql_error_fragment",
+      "kind": "sql_error",
+      "name": "SQL Error Message",
+      "severity": "medium",
+      "confidence": 0.85,
+      "pattern": "(?:SQLSTATE\\[[0-9A-Z]{5}\\]|ORA-\\d{4,5}|You have an error in your SQL syntax|Incorrect syntax near|Unclosed quotation mark after the character string|ERROR:\\s+relation\\s+\\\"[^\\\"]+\\\"\\s+does not exist|ERROR:\\s+syntax error at or near|duplicate key value violates unique constraint|mysqli?_(?:fetch|query|connect)_\\w+|PDOException|SQLException|SQLite3::\\w+|pg_query\\(\\)\\s*\\[|Table '[^']+' doesn't exist)",
+      "value_group": 0,
+      "ignore_case": true,
+      "multiline": true,
+      "mask": false,
+      "context_keywords": [],
+      "validator": "",
+      "min_value_len": 0,
+      "category": "Error Disclosure",
+      "description": "A raw database error message is returned in a public response.",
+      "remediation": "Return generic error pages and log database errors server-side only.",
+      "cwe": [
+        "CWE-200"
+      ],
+      "tags": [
+        "error",
+        "sql"
+      ]
+    },
+    {
+      "id": "orm_error_fragment",
+      "kind": "orm_error",
+      "name": "ORM/Framework Database Error",
+      "severity": "medium",
+      "confidence": 0.8,
+      "pattern": "(?:sqlalchemy\\.exc\\.[A-Za-z]+|django\\.db\\.[A-Za-z.]+|SequelizeDatabaseError|SequelizeConnectionError|org\\.hibernate\\.[A-Za-z.]+|PrismaClientKnownRequestError|ActiveRecord::StatementInvalid|Doctrine\\\\DBAL\\\\Exception|Illuminate\\\\Database\\\\QueryException|KnexTimeoutError)",
+      "value_group": 0,
+      "ignore_case": true,
+      "multiline": true,
+      "mask": false,
+      "context_keywords": [],
+      "validator": "",
+      "min_value_len": 0,
+      "category": "Error Disclosure",
+      "description": "A database ORM error class is disclosed, revealing the framework and query layer.",
+      "remediation": "Catch ORM exceptions and return a generic error message.",
+      "cwe": [
+        "CWE-200"
+      ],
+      "tags": [
+        "error",
+        "orm"
+      ]
+    },
+    {
+      "id": "verbose_error_message",
+      "kind": "verbose_error",
+      "name": "Verbose Runtime Error Message",
+      "severity": "low",
+      "confidence": 0.65,
+      "pattern": "(?:UnhandledPromiseRejection|TypeError:\\s+[^\\n\\\"'<>]{4,160}|ReferenceError:\\s+[^\\n\\\"'<>]{4,160}|Cannot read propert(?:y|ies)[^\\n\\\"'<>]{0,80}|Uncaught \\w*Error|Fatal error:\\s+[^\\n\\\"'<>]{4,120}|Notice:\\s+Undefined (?:variable|index|offset)|Call to undefined (?:function|method))",
+      "value_group": 0,
+      "ignore_case": false,
+      "multiline": true,
+      "mask": false,
+      "context_keywords": [],
+      "validator": "",
+      "min_value_len": 0,
+      "category": "Error Disclosure",
+      "description": "A verbose runtime error message is returned to the client.",
+      "remediation": "Disable debug error output in production and return generic messages.",
+      "cwe": [
+        "CWE-200"
+      ],
+      "tags": [
+        "error",
+        "verbose"
+      ]
+    },
+    {
+      "id": "stack_trace_python",
+      "kind": "stack_trace",
+      "name": "Python Traceback",
+      "severity": "low",
+      "confidence": 0.88,
+      "pattern": "Traceback \\(most recent call last\\):|^\\s+File \\\"[^\\\"]+\\\", line \\d+, in \\S+",
+      "value_group": 0,
+      "ignore_case": false,
+      "multiline": true,
+      "mask": false,
+      "context_keywords": [],
+      "validator": "",
+      "min_value_len": 0,
+      "category": "Error Disclosure",
+      "description": "A Python traceback is returned in a public response.",
+      "remediation": "Disable DEBUG and return a generic 500 page.",
+      "cwe": [
+        "CWE-200"
+      ],
+      "tags": [
+        "error",
+        "stacktrace",
+        "python"
+      ]
+    },
+    {
+      "id": "stack_trace_node",
+      "kind": "stack_trace",
+      "name": "Node.js Stack Trace",
+      "severity": "low",
+      "confidence": 0.82,
+      "pattern": "(?:\\n|\\\\n)\\s+at\\s+(?:async\\s+)?(?:[\\w$.\\[\\]<>]+\\s*\\()?[\\w@./\\-\\[\\]]+:\\d+:\\d+\\)?",
+      "value_group": 0,
+      "ignore_case": false,
+      "multiline": true,
+      "mask": false,
+      "context_keywords": [],
+      "validator": "",
+      "min_value_len": 0,
+      "category": "Error Disclosure",
+      "description": "A JavaScript/Node.js stack frame is returned in a public response.",
+      "remediation": "Return generic errors and keep stack traces in server logs.",
+      "cwe": [
+        "CWE-200"
+      ],
+      "tags": [
+        "error",
+        "stacktrace",
+        "node"
+      ]
+    },
+    {
+      "id": "stack_trace_java",
+      "kind": "stack_trace",
+      "name": "Java Stack Trace",
+      "severity": "low",
+      "confidence": 0.85,
+      "pattern": "\\bat\\s+(?:[a-z][\\w$]*\\.){2,}[A-Za-z_$][\\w$]*\\.[A-Za-z_$<>\\[\\]\\w]*\\([A-Za-z\\w.]*\\.java:\\d+\\)",
+      "value_group": 0,
+      "ignore_case": false,
+      "multiline": true,
+      "mask": false,
+      "context_keywords": [],
+      "validator": "",
+      "min_value_len": 0,
+      "category": "Error Disclosure",
+      "description": "A Java stack trace frame is returned in a public response.",
+      "remediation": "Disable stack traces in production error handlers.",
+      "cwe": [
+        "CWE-200"
+      ],
+      "tags": [
+        "error",
+        "stacktrace",
+        "java"
+      ]
+    },
+    {
+      "id": "stack_trace_php",
+      "kind": "stack_trace",
+      "name": "PHP Stack Trace",
+      "severity": "low",
+      "confidence": 0.85,
+      "pattern": "(?:in\\s+/[^\\s]+\\.php\\s+on\\s+line\\s+\\d+|Stack trace:\\s*\\n?#\\d+\\s+/[^\\s]+\\(\\d+\\))",
+      "value_group": 0,
+      "ignore_case": true,
+      "multiline": true,
+      "mask": false,
+      "context_keywords": [],
+      "validator": "",
+      "min_value_len": 0,
+      "category": "Error Disclosure",
+      "description": "A PHP error with file and line information is returned in a public response.",
+      "remediation": "Set display_errors=Off in production.",
+      "cwe": [
+        "CWE-200"
+      ],
+      "tags": [
+        "error",
+        "stacktrace",
+        "php"
+      ]
+    },
+    {
+      "id": "stack_trace_go",
+      "kind": "stack_trace",
+      "name": "Go Panic/Goroutine Trace",
+      "severity": "low",
+      "confidence": 0.8,
+      "pattern": "(?:goroutine \\d+ \\[|panic:\\s+[A-Za-z0-9_.*]+)",
+      "value_group": 0,
+      "ignore_case": false,
+      "multiline": true,
+      "mask": false,
+      "context_keywords": [],
+      "validator": "",
+      "min_value_len": 0,
+      "category": "Error Disclosure",
+      "description": "A Go panic or goroutine dump is returned in a public response.",
+      "remediation": "Recover panics and return a generic error body.",
+      "cwe": [
+        "CWE-200"
+      ],
+      "tags": [
+        "error",
+        "stacktrace",
+        "go"
+      ]
+    },
+    {
+      "id": "stack_trace_dotnet",
+      "kind": "stack_trace",
+      "name": ".NET Stack Trace",
+      "severity": "low",
+      "confidence": 0.82,
+      "pattern": "\\bat [A-Za-z0-9_]+(?:\\.[A-Za-z0-9_]+)+\\([^)]*\\)\\s+in\\s+[A-Za-z]:\\\\[^:\\n]+:\\w+\\s+\\d+",
+      "value_group": 0,
+      "ignore_case": false,
+      "multiline": true,
+      "mask": false,
+      "context_keywords": [],
+      "validator": "",
+      "min_value_len": 0,
+      "category": "Error Disclosure",
+      "description": "A .NET stack frame with source path is returned in a public response.",
+      "remediation": "Disable custom errors/detailed errors in production.",
+      "cwe": [
+        "CWE-200"
+      ],
+      "tags": [
+        "error",
+        "stacktrace",
+        "dotnet"
+      ]
+    },
+    {
+      "id": "absolute_path_unix",
+      "kind": "absolute_path",
+      "name": "Absolute Filesystem Path",
+      "severity": "low",
+      "confidence": 0.7,
+      "pattern": "(?<![\\w.\\-])/(?:var|srv|etc|home/[A-Za-z0-9_.\\-]+|usr|opt|root|data|www|mnt|tmp)(?:/[A-Za-z0-9_.\\-]+)+(?:\\.\\w+)?",
+      "value_group": 0,
+      "ignore_case": false,
+      "multiline": true,
+      "mask": false,
+      "context_keywords": [],
+      "validator": "",
+      "min_value_len": 0,
+      "category": "Internal Path Disclosure",
+      "description": "An absolute server filesystem path is disclosed in a public response.",
+      "remediation": "Remove filesystem paths from error output and API payloads.",
+      "cwe": [
+        "CWE-200"
+      ],
+      "tags": [
+        "path",
+        "filesystem"
+      ]
+    },
+    {
+      "id": "absolute_path_windows",
+      "kind": "absolute_path",
+      "name": "Absolute Windows Path",
+      "severity": "low",
+      "confidence": 0.75,
+      "pattern": "\\b[A-Za-z]:\\\\(?:inetpub|Users|Windows|ProgramData|wamp64?|laragon|xampp|app)(?:\\\\[^\\s\\\"'<>|:*?\\n]+)+",
+      "value_group": 0,
+      "ignore_case": false,
+      "multiline": true,
+      "mask": false,
+      "context_keywords": [],
+      "validator": "",
+      "min_value_len": 0,
+      "category": "Internal Path Disclosure",
+      "description": "An absolute Windows filesystem path is disclosed in a public response.",
+      "remediation": "Remove filesystem paths from error output and API payloads.",
+      "cwe": [
+        "CWE-200"
+      ],
+      "tags": [
+        "path",
+        "filesystem",
+        "windows"
+      ]
+    },
+    {
+      "id": "sensitive_comment_todo",
+      "kind": "sensitive_comment",
+      "name": "Sensitive Developer Comment",
+      "severity": "low",
+      "confidence": 0.65,
+      "pattern": "\\b(?:TODO|FIXME|HACK|XXX|DEPRECATED|BUG|TEMPORARY|TEMP)\\b[^\\n]{0,160}?(?:password|passwd|secret|token|api[_ \\-]?key|credential|admin|debug|disable|insecure|hardcod|remove before|do not ship|temporarily)",
+      "value_group": 0,
+      "ignore_case": true,
+      "multiline": true,
+      "mask": false,
+      "context_keywords": [],
+      "validator": "",
+      "min_value_len": 0,
+      "category": "Information Disclosure",
+      "description": "A developer comment mentioning credentials, debug state or unfinished work is public.",
+      "remediation": "Strip developer comments during the build step.",
+      "cwe": [
+        "CWE-200"
+      ],
+      "tags": [
+        "comment"
+      ]
+    },
+    {
+      "id": "sensitive_comment_credential",
+      "kind": "sensitive_comment",
+      "name": "Credential Mention in Comment",
+      "severity": "low",
+      "confidence": 0.6,
+      "pattern": "(?:password|passwd|secret|credential|api[_ \\-]?key)[^\\n]{0,60}?(?:TODO|FIXME|HACK|temporar|hardcod|remove before|do not ship)",
+      "value_group": 0,
+      "ignore_case": true,
+      "multiline": true,
+      "mask": false,
+      "context_keywords": [],
+      "validator": "",
+      "min_value_len": 0,
+      "category": "Information Disclosure",
+      "description": "A comment references a credential together with unfinished or temporary work.",
+      "remediation": "Strip developer comments during the build step.",
+      "cwe": [
+        "CWE-200"
+      ],
+      "tags": [
+        "comment"
+      ]
+    },
+    {
+      "id": "ci_cd_iac_reference",
+      "kind": "ci_cd_iac",
+      "name": "CI/CD or Infrastructure-as-Code Reference",
+      "severity": "informational",
+      "confidence": 0.6,
+      "pattern": "(?:\\.gitlab-ci\\.yml|Jenkinsfile|\\.tfstate|\\.tfvars|docker-compose\\.ya?ml|kubernetes\\.ya?ml|Chart\\.yaml|\\.github/workflows/[^\\s\\\"']+|azure-pipelines\\.yml|\\.travis\\.yml|bitbucket-pipelines\\.yml|Pulumi\\.ya?ml|ansible\\.cfg|playbook\\.ya?ml|serverspec)",
+      "value_group": 0,
+      "ignore_case": false,
+      "multiline": true,
+      "mask": false,
+      "context_keywords": [],
+      "validator": "",
+      "min_value_len": 0,
+      "category": "Information Disclosure",
+      "description": "A pipeline or infrastructure-as-code filename is referenced in a public response.",
+      "remediation": "Keep build/deploy descriptors out of the document root.",
+      "cwe": [
+        "CWE-200"
+      ],
+      "tags": [
+        "cicd",
+        "iac"
+      ]
+    },
+    {
+      "id": "internal_email",
+      "kind": "internal_email",
+      "name": "Internal Email Address",
+      "severity": "low",
+      "confidence": 0.7,
+      "pattern": "\\b[A-Za-z0-9._%+\\-]+@(?:[A-Za-z0-9\\-]+\\.)+(?:local|internal|lan|corp|intranet|localdomain|intra|priv)\\b",
+      "value_group": 0,
+      "ignore_case": false,
+      "multiline": true,
+      "mask": false,
+      "context_keywords": [],
+      "validator": "",
+      "min_value_len": 0,
+      "category": "Information Disclosure",
+      "description": "An email address on an internal domain is exposed in a public response.",
+      "remediation": "Use role-based public addresses (support@) in published content.",
+      "cwe": [
+        "CWE-200"
+      ],
+      "tags": [
+        "email",
+        "internal"
+      ]
+    },
+    {
+      "id": "public_email",
+      "kind": "public_email",
+      "name": "Public Email Address",
+      "severity": "informational",
+      "confidence": 0.5,
+      "pattern": "\\b[A-Za-z0-9._%+\\-]+@(?:[A-Za-z0-9\\-]+\\.)+[A-Za-z]{2,24}\\b",
+      "value_group": 0,
+      "ignore_case": false,
+      "multiline": true,
+      "mask": false,
+      "context_keywords": [],
+      "validator": "public_email",
+      "min_value_len": 0,
+      "category": "Information Disclosure",
+      "description": "A public email address appears in a response (expected; recorded for inventory).",
+      "remediation": "Confirm the address is intended to be public.",
+      "cwe": [
+        "CWE-200"
+      ],
+      "tags": [
+        "email"
+      ]
+    },
+    {
+      "id": "tenant_identifier",
+      "kind": "tenant_identifier",
+      "name": "Tenant/Account Identifier",
+      "severity": "informational",
+      "confidence": 0.6,
+      "pattern": "(?:\\\"|')?\\b(?:tenant[_\\-]?id|account[_\\-]?(?:id|number)|org(?:anization)?[_\\-]?id|customer[_\\-]?id|workspace[_\\-]?id|subscription[_\\-]?id|project[_\\-]?id|user[_\\-]?id)(?:\\\"|')?\\s*[:=]\\s*\\\"?([A-Za-z0-9][A-Za-z0-9_\\-]{1,64})\\\"?",
+      "value_group": 1,
+      "ignore_case": false,
+      "multiline": true,
+      "mask": false,
+      "context_keywords": [],
+      "validator": "",
+      "min_value_len": 0,
+      "category": "Business Data Exposure",
+      "description": "An internal tenant/account/org identifier is exposed in a public response.",
+      "remediation": "Return opaque, non-enumerable identifiers or require authentication.",
+      "cwe": [
+        "CWE-200"
+      ],
+      "tags": [
+        "identifier",
+        "tenant"
+      ]
+    },
+    {
+      "id": "financial_health_field",
+      "kind": "financial_data",
+      "name": "Financial or Health Data Field",
+      "severity": "low",
+      "confidence": 0.65,
+      "pattern": "\\b(?:ssn(?:_last4)?|social_security|card_last4|last4|cvv|iban|routing_number|sort_code|account_number|patient_id|mrn|diagnosis|icd10|date_of_birth|tax_id|ein|vat_number)\\b\\s*[:=]\\s*\\\"?([A-Za-z0-9*\\-]{2,40})\\\"?",
+      "value_group": 1,
+      "ignore_case": true,
+      "multiline": true,
+      "mask": false,
+      "context_keywords": [],
+      "validator": "",
+      "min_value_len": 0,
+      "category": "Business Data Exposure",
+      "description": "A financial or health data field is returned to unauthenticated clients.",
+      "remediation": "Require authentication/authorisation before returning financial or health fields.",
+      "cwe": [
+        "CWE-200"
+      ],
+      "tags": [
+        "pii",
+        "financial"
+      ]
+    },
+    {
+      "id": "debug_flag_enabled",
+      "kind": "debug_flag",
+      "name": "Debug Mode Enabled",
+      "severity": "informational",
+      "confidence": 0.6,
+      "pattern": "(?:\\\"|')?(?:debug(?:_mode|_enabled)?|app_debug|development_mode|verbose_errors?|show_errors?|xdebug)(?:\\\"|')?\\s*[:=]\\s*(?:true|1|on|yes|\\\"true\\\"|'true')",
+      "value_group": 0,
+      "ignore_case": true,
+      "multiline": true,
+      "mask": false,
+      "context_keywords": [],
+      "validator": "",
+      "min_value_len": 0,
+      "category": "Configuration Disclosure",
+      "description": "A debug flag is enabled in a publicly readable configuration.",
+      "remediation": "Disable debug flags in production configuration.",
+      "cwe": [
+        "CWE-200"
+      ],
+      "tags": [
+        "config",
+        "debug"
+      ]
+    },
+    {
+      "id": "backup_dump_filename",
+      "kind": "backup_dump",
+      "name": "Database Dump or Backup Filename",
+      "severity": "low",
+      "confidence": 0.62,
+      "pattern": "\\b[A-Za-z0-9_.\\-]*(?:dump|backup|bak|db[\\-_]?export)[A-Za-z0-9_.\\-]*\\.(?:sql|dump|bak|tar|tgz|zip|7z|tar\\.gz)\\b",
+      "value_group": 0,
+      "ignore_case": true,
+      "multiline": true,
+      "mask": false,
+      "context_keywords": [],
+      "validator": "",
+      "min_value_len": 0,
+      "category": "Information Disclosure",
+      "description": "A database dump or backup filename is referenced in a public response.",
+      "remediation": "Move backups outside the web root and remove links to them.",
+      "cwe": [
+        "CWE-200"
+      ],
+      "tags": [
+        "backup"
+      ]
+    },
+    {
+      "id": "default_credentials",
+      "kind": "default_credentials",
+      "name": "Default Credential Pair",
+      "severity": "low",
+      "confidence": 0.7,
+      "pattern": "\\b(?:admin|root|administrator|superuser|postgres|mysql|test|demo|guest|user|operator)\\s*[:/]\\s*(?:admin|root|password|pass|passwd|123456?|admin123|letmein|changeme|test|demo|guest|toor)\\b",
+      "value_group": 0,
+      "ignore_case": true,
+      "multiline": true,
+      "mask": true,
+      "context_keywords": [],
+      "validator": "",
+      "min_value_len": 0,
+      "category": "Credentials",
+      "description": "A well-known default credential pair is exposed in a public response.",
+      "remediation": "Change default credentials before deployment.",
+      "cwe": [
+        "CWE-200"
+      ],
+      "tags": [
+        "credentials",
+        "default"
+      ]
+    },
+    {
+      "id": "hardcoded_password",
+      "kind": "hardcoded_password",
+      "name": "Hardcoded Password",
+      "severity": "medium",
+      "confidence": 0.55,
+      "pattern": "\\b(?:password|passwd|pwd|pass)\\b\\\"?\\s*[:=]\\s*\\\"?([^\\s\\\"',;&<>{}]{6,128})\\\"?",
+      "value_group": 1,
+      "ignore_case": true,
+      "multiline": true,
+      "mask": true,
+      "context_keywords": [],
+      "validator": "",
+      "min_value_len": 0,
+      "category": "Credentials",
+      "description": "A password literal is present in publicly served content.",
+      "remediation": "Move passwords to server-side secrets management and rotate them.",
+      "cwe": [
+        "CWE-200"
+      ],
+      "tags": [
+        "credentials",
+        "password"
+      ]
+    },
+    {
+      "id": "source_map_sources_content",
+      "kind": "source_code",
+      "name": "Source Map with Embedded Sources",
+      "severity": "low",
+      "confidence": 0.75,
+      "pattern": "\\\"sourcesContent\\\"\\s*:\\s*\\[",
+      "value_group": 0,
+      "ignore_case": false,
+      "multiline": true,
+      "mask": false,
+      "context_keywords": [],
+      "validator": "",
+      "min_value_len": 0,
+      "category": "Information Disclosure",
+      "description": "A JavaScript source map embeds original source code and is publicly readable.",
+      "remediation": "Exclude source maps from production builds or restrict access to them.",
+      "cwe": [
+        "CWE-200"
+      ],
+      "tags": [
+        "source-map",
+        "javascript"
+      ]
+    },
+    {
+      "id": "source_map_sources",
+      "kind": "source_code",
+      "name": "Source Map Source Paths",
+      "severity": "low",
+      "confidence": 0.6,
+      "pattern": "\\\"sources\\\"\\s*:\\s*\\[[^\\]]{0,400}?\\.(?:ts|tsx|jsx|vue|scss|coffee)\\\"",
+      "value_group": 0,
+      "ignore_case": false,
+      "multiline": true,
+      "mask": false,
+      "context_keywords": [],
+      "validator": "",
+      "min_value_len": 0,
+      "category": "Information Disclosure",
+      "description": "A source map discloses original source file paths.",
+      "remediation": "Exclude source maps from production builds or restrict access to them.",
+      "cwe": [
+        "CWE-200"
+      ],
+      "tags": [
+        "source-map",
+        "javascript"
+      ]
+    }
+  ]
+}

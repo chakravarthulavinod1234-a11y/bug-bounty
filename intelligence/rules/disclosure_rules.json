@@ -1,0 +1,2100 @@
+{
+  "version": 1,
+  "description": "Validation rules for phase 5 (common disclosure locations). A 200 OK response is never sufficient: each expected content kind has content types, body markers and structural checks that must pass before a path is reported as exposed.",
+  "defaults": {
+    "soft_404_length_tolerance_pct": 10,
+    "soft_404_compare_body_chars": 4000,
+    "min_text_bytes": 24,
+    "max_validation_bytes": 200000,
+    "head_fallback_statuses": [
+      405,
+      501,
+      403
+    ],
+    "max_findings_per_origin": 45,
+    "max_keys_reported": 40,
+    "metadata_collapse_categories": [
+      "metadata"
+    ],
+    "head_only_expect": [
+      "archive",
+      "binary"
+    ],
+    "max_bytes_by_expect": {
+      "env": 60000,
+      "json": 200000,
+      "text": 100000,
+      "html": 150000,
+      "yaml": 100000,
+      "xml": 100000,
+      "sql": 200000,
+      "archive": 0,
+      "binary": 0,
+      "config": 100000,
+      "git": 100000,
+      "lockfile": 200000,
+      "dockerfile": 100000
+    }
+  },
+  "content_types": {
+    "env": [
+      "text/plain",
+      "application/octet-stream",
+      "text/x-env",
+      "application/x-env",
+      "text/*"
+    ],
+    "json": [
+      "application/json",
+      "text/json",
+      "application/problem+json",
+      "text/x-json",
+      "application/x-json"
+    ],
+    "text": [
+      "text/plain",
+      "text/markdown",
+      "text/x-markdown",
+      "application/javascript",
+      "text/javascript",
+      "application/x-javascript",
+      "text/x-python",
+      "application/octet-stream",
+      "application/toml",
+      "text/x-ini",
+      "application/x-sh",
+      "text/csv",
+      "application/yaml",
+      "text/yaml"
+    ],
+    "html": [
+      "text/html",
+      "application/xhtml+xml"
+    ],
+    "yaml": [
+      "application/yaml",
+      "text/yaml",
+      "application/x-yaml",
+      "text/x-yaml",
+      "text/plain",
+      "application/octet-stream",
+      "text/html"
+    ],
+    "xml": [
+      "application/xml",
+      "text/xml",
+      "application/xhtml+xml",
+      "text/plain",
+      "application/octet-stream"
+    ],
+    "sql": [
+      "application/sql",
+      "text/plain",
+      "application/octet-stream",
+      "text/x-sql",
+      "application/x-sql"
+    ],
+    "archive": [
+      "application/zip",
+      "application/x-zip-compressed",
+      "application/x-tar",
+      "application/gzip",
+      "application/x-gzip",
+      "application/x-rar-compressed",
+      "application/x-7z-compressed",
+      "application/octet-stream",
+      "binary/octet-stream"
+    ],
+    "binary": [
+      "application/octet-stream",
+      "binary/octet-stream",
+      "application/x-protobuf",
+      "application/gzip"
+    ],
+    "config": [
+      "text/plain",
+      "application/octet-stream",
+      "text/x-ini",
+      "application/x-ini",
+      "text/x-properties",
+      "application/x-java-properties",
+      "text/html",
+      "application/toml"
+    ],
+    "git": [
+      "text/plain",
+      "application/octet-stream",
+      "text/x-git",
+      "application/x-git"
+    ],
+    "lockfile": [
+      "application/json",
+      "text/plain",
+      "application/octet-stream",
+      "application/toml",
+      "text/x-toml",
+      "application/yaml",
+      "text/yaml",
+      "text/x-ruby"
+    ],
+    "dockerfile": [
+      "text/plain",
+      "application/octet-stream",
+      "text/x-dockerfile"
+    ]
+  },
+  "groups": {
+    "env": {
+      "reject_html": true,
+      "min_distinct_keys": 2,
+      "forbid_body_startswith": [
+        "<",
+        "{",
+        "["
+      ],
+      "key_pattern": "^(?:export\\s+)?([A-Za-z_][A-Za-z0-9_]{0,80})\\s*=",
+      "confidence": 0.92,
+      "reason": "dotenv key/value pairs"
+    },
+    "json": {
+      "reject_html": true,
+      "require_container": true,
+      "min_items": 1,
+      "confidence": 0.9,
+      "reason": "parseable JSON document"
+    },
+    "text": {
+      "reject_html": true,
+      "min_lines": 1,
+      "confidence": 0.75,
+      "reason": "plain-text document"
+    },
+    "html": {
+      "reject_html": false,
+      "require_html": true,
+      "confidence": 0.8,
+      "reason": "HTML document"
+    },
+    "yaml": {
+      "reject_html": true,
+      "min_yaml_lines": 1,
+      "confidence": 0.85,
+      "reason": "YAML document"
+    },
+    "xml": {
+      "reject_html": false,
+      "min_xml_tags": 1,
+      "confidence": 0.85,
+      "reason": "XML document"
+    },
+    "sql": {
+      "reject_html": true,
+      "keywords": [
+        "INSERT INTO",
+        "CREATE TABLE",
+        "DROP TABLE",
+        "-- MySQL dump",
+        "-- PostgreSQL dump",
+        "COPY ",
+        "LOCK TABLES",
+        "VALUES (",
+        "SET NAMES"
+      ],
+      "min_keywords": 1,
+      "confidence": 0.88,
+      "reason": "SQL dump content"
+    },
+    "archive": {
+      "magic": [
+        {
+          "name": "zip",
+          "hex": "504b0304"
+        },
+        {
+          "name": "zip-empty",
+          "hex": "504b0506"
+        },
+        {
+          "name": "gzip",
+          "hex": "1f8b"
+        },
+        {
+          "name": "7z",
+          "hex": "377abcaf271c"
+        },
+        {
+          "name": "rar",
+          "hex": "526172211a0700"
+        }
+      ],
+      "literal_at": [
+        {
+          "value": "ustar",
+          "offset": 257,
+          "name": "tar"
+        }
+      ],
+      "confidence": 0.85,
+      "reason": "archive signature"
+    },
+    "binary": {
+      "reject_html": true,
+      "min_content_length": 1,
+      "confidence": 0.55,
+      "reason": "opaque binary payload announced by the server"
+    },
+    "config": {
+      "reject_html": true,
+      "key_pattern": "^\\s*[A-Za-z_][\\w.\\-]{0,80}\\s*[=:]\\s*\\S",
+      "min_key_lines": 2,
+      "confidence": 0.85,
+      "reason": "configuration key/value content"
+    },
+    "git": {
+      "reject_html": true,
+      "markers": [
+        "[core]",
+        "ref: refs/",
+        "DIRC"
+      ],
+      "confidence": 0.95,
+      "reason": "Git metadata"
+    },
+    "lockfile": {
+      "reject_html": true,
+      "confidence": 0.9,
+      "reason": "dependency manifest"
+    },
+    "dockerfile": {
+      "reject_html": true,
+      "require_regex": [
+        "(?m)^\\s*FROM\\s+\\S+",
+        "(?m)^\\s*(?:CMD|RUN|ENTRYPOINT|WORKDIR|COPY|ENV)\\b"
+      ],
+      "confidence": 0.9,
+      "reason": "Dockerfile instructions"
+    }
+  },
+  "path_overrides": {
+    "/.git/config": {
+      "all_of": [
+        {
+          "kind": "literal",
+          "value": "[core]"
+        }
+      ],
+      "confidence": 0.95
+    },
+    "/.git/HEAD": {
+      "any_of": [
+        {
+          "kind": "regex",
+          "value": "^ref: refs/[\\w./-]+\\s*$"
+        },
+        {
+          "kind": "regex",
+          "value": "^[0-9a-f]{40}\\s*$"
+        }
+      ],
+      "confidence": 0.95
+    },
+    "/.git/index": {
+      "all_of": [
+        {
+          "kind": "magic_text",
+          "value": "DIRC",
+          "offset": 0
+        }
+      ],
+      "confidence": 0.95
+    },
+    "/.git/logs/HEAD": {
+      "any_of": [
+        {
+          "kind": "regex",
+          "value": "^[0-9a-f]{40} [0-9a-f]{40} "
+        }
+      ],
+      "confidence": 0.9
+    },
+    "/.git/info/refs": {
+      "any_of": [
+        {
+          "kind": "regex",
+          "value": "^[0-9a-f]{40}\\s+"
+        }
+      ],
+      "confidence": 0.9
+    },
+    "/.git/packed-refs": {
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "# pack-refs"
+        }
+      ],
+      "confidence": 0.9
+    },
+    "/.git/description": {
+      "any_of": [
+        {
+          "kind": "regex",
+          "value": "^Unnamed repository"
+        }
+      ],
+      "confidence": 0.7
+    },
+    "/.git/COMMIT_EDITMSG": {
+      "any_of": [
+        {
+          "kind": "regex",
+          "value": "^[\\w\\s.,:()/\\-]{3,120}$"
+        }
+      ],
+      "confidence": 0.6
+    },
+    "/.git/refs/heads/main": {
+      "all_of": [
+        {
+          "kind": "regex",
+          "value": "^[0-9a-f]{40}"
+        }
+      ],
+      "confidence": 0.95
+    },
+    "/.git/refs/heads/master": {
+      "all_of": [
+        {
+          "kind": "regex",
+          "value": "^[0-9a-f]{40}"
+        }
+      ],
+      "confidence": 0.95
+    },
+    "/.svn/entries": {
+      "any_of": [
+        {
+          "kind": "regex",
+          "value": "^\\s*(?:\\d{1,2}|dir\\b)"
+        }
+      ],
+      "confidence": 0.8
+    },
+    "/.hg/requires": {
+      "all_of": [
+        {
+          "kind": "regex",
+          "value": "(?m)^(?:revlogv1|store|dotencode|fncache|shared)"
+        }
+      ],
+      "confidence": 0.85
+    },
+    "/.hg/hgrc": {
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "[paths]"
+        }
+      ],
+      "confidence": 0.8
+    },
+    "/.bzr/branch-format": {
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "Bazaar-NG"
+        }
+      ],
+      "confidence": 0.8
+    },
+    "/composer.lock": {
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "_readme"
+        },
+        {
+          "kind": "literal",
+          "value": "\"packages\""
+        }
+      ],
+      "all_of": [
+        {
+          "kind": "json"
+        }
+      ],
+      "confidence": 0.92
+    },
+    "/package-lock.json": {
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "lockfileVersion"
+        },
+        {
+          "kind": "literal",
+          "value": "\"packages\""
+        }
+      ],
+      "all_of": [
+        {
+          "kind": "json"
+        }
+      ],
+      "confidence": 0.92
+    },
+    "/Gemfile.lock": {
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "GEM"
+        },
+        {
+          "kind": "regex",
+          "value": "(?m)^ {4}[\\w.-]+ \\("
+        }
+      ],
+      "confidence": 0.9
+    },
+    "/Gemfile": {
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "source \"https://rubygems.org\""
+        },
+        {
+          "kind": "regex",
+          "value": "(?m)^\\s*gem\\s+[\"']"
+        }
+      ],
+      "confidence": 0.85
+    },
+    "/requirements.txt": {
+      "any_of": [
+        {
+          "kind": "regex",
+          "value": "(?m)^\\s*[A-Za-z0-9_.\\-]+\\s*(?:==|>=|<=|~=|!=|>|<|\\[)"
+        }
+      ],
+      "confidence": 0.9
+    },
+    "/Pipfile.lock": {
+      "all_of": [
+        {
+          "kind": "json"
+        }
+      ],
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "\"default\""
+        }
+      ],
+      "confidence": 0.9
+    },
+    "/Pipfile": {
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "[packages]"
+        }
+      ],
+      "confidence": 0.85
+    },
+    "/Cargo.lock": {
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "[[package]]"
+        }
+      ],
+      "confidence": 0.9
+    },
+    "/go.sum": {
+      "any_of": [
+        {
+          "kind": "regex",
+          "value": "(?m)^[\\w./\\-]+ v[\\w.\\-]+ h1:"
+        }
+      ],
+      "confidence": 0.9
+    },
+    "/go.mod": {
+      "all_of": [
+        {
+          "kind": "regex",
+          "value": "(?m)^module\\s+\\S+"
+        }
+      ],
+      "confidence": 0.9
+    },
+    "/yarn.lock": {
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "# yarn lockfile"
+        },
+        {
+          "kind": "regex",
+          "value": "(?m)^\"?[\\w@/.-]+@[\\^~>=<\\w.-]+\"?:"
+        }
+      ],
+      "confidence": 0.88
+    },
+    "/pnpm-lock.yaml": {
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "lockfileVersion"
+        }
+      ],
+      "confidence": 0.88
+    },
+    "/pyproject.toml": {
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "[project]"
+        },
+        {
+          "kind": "literal",
+          "value": "[tool."
+        }
+      ],
+      "confidence": 0.85
+    },
+    "/setup.py": {
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "setup("
+        }
+      ],
+      "confidence": 0.85
+    },
+    "/pom.xml": {
+      "all_of": [
+        {
+          "kind": "regex",
+          "value": "<project\\b"
+        }
+      ],
+      "confidence": 0.85
+    },
+    "/build.gradle": {
+      "any_of": [
+        {
+          "kind": "regex",
+          "value": "(?m)^\\s*(?:plugins|dependencies|apply plugin)\\b"
+        }
+      ],
+      "confidence": 0.8
+    },
+    "/Jenkinsfile": {
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "pipeline {"
+        },
+        {
+          "kind": "literal",
+          "value": "node {"
+        }
+      ],
+      "confidence": 0.85
+    },
+    "/phpinfo.php": {
+      "all_of": [
+        {
+          "kind": "literal",
+          "value": "PHP Version"
+        }
+      ],
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "phpinfo()"
+        },
+        {
+          "kind": "literal",
+          "value": "PHP Version"
+        }
+      ],
+      "confidence": 0.9
+    },
+    "/phpinfo": {
+      "all_of": [
+        {
+          "kind": "literal",
+          "value": "PHP Version"
+        }
+      ],
+      "confidence": 0.9
+    },
+    "/info.php": {
+      "all_of": [
+        {
+          "kind": "literal",
+          "value": "PHP Version"
+        }
+      ],
+      "confidence": 0.9
+    },
+    "/server-status": {
+      "all_of": [
+        {
+          "kind": "literal",
+          "value": "Apache Server Status"
+        }
+      ],
+      "confidence": 0.92
+    },
+    "/server-info": {
+      "all_of": [
+        {
+          "kind": "literal",
+          "value": "Server Information"
+        }
+      ],
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "Apache"
+        },
+        {
+          "kind": "literal",
+          "value": "Server Version"
+        }
+      ],
+      "confidence": 0.85
+    },
+    "/actuator": {
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "_links"
+        },
+        {
+          "kind": "regex",
+          "value": "\"status\"\\s*:\\s*\"UP\""
+        }
+      ],
+      "confidence": 0.9
+    },
+    "/actuator/env": {
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "propertySources"
+        },
+        {
+          "kind": "literal",
+          "value": "activeProfiles"
+        }
+      ],
+      "confidence": 0.93
+    },
+    "/actuator/env/": {
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "propertySources"
+        }
+      ],
+      "confidence": 0.9
+    },
+    "/actuator/health": {
+      "any_of": [
+        {
+          "kind": "regex",
+          "value": "\"status\"\\s*:\\s*\"(?:UP|DOWN)\""
+        }
+      ],
+      "confidence": 0.9
+    },
+    "/actuator/health/liveness": {
+      "any_of": [
+        {
+          "kind": "regex",
+          "value": "\"status\"\\s*:"
+        }
+      ],
+      "confidence": 0.85
+    },
+    "/actuator/metrics": {
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "names"
+        },
+        {
+          "kind": "literal",
+          "value": "\"measurements\""
+        }
+      ],
+      "confidence": 0.85
+    },
+    "/actuator/httptrace": {
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "traces"
+        }
+      ],
+      "confidence": 0.88
+    },
+    "/actuator/loggers": {
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "loggers"
+        },
+        {
+          "kind": "literal",
+          "value": "levels"
+        }
+      ],
+      "confidence": 0.88
+    },
+    "/actuator/configprops": {
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "contexts"
+        },
+        {
+          "kind": "literal",
+          "value": "beans"
+        }
+      ],
+      "confidence": 0.85
+    },
+    "/actuator/mappings": {
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "contexts"
+        },
+        {
+          "kind": "literal",
+          "value": "mappings"
+        }
+      ],
+      "confidence": 0.85
+    },
+    "/actuator/threaddump": {
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "threads"
+        }
+      ],
+      "confidence": 0.88
+    },
+    "/actuator/info": {
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "build"
+        },
+        {
+          "kind": "literal",
+          "value": "git"
+        }
+      ],
+      "confidence": 0.8
+    },
+    "/actuator/beans": {
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "beans"
+        }
+      ],
+      "confidence": 0.85
+    },
+    "/actuator/conditions": {
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "contexts"
+        }
+      ],
+      "confidence": 0.8
+    },
+    "/actuator/scheduledtasks": {
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "cron"
+        }
+      ],
+      "confidence": 0.8
+    },
+    "/actuator/prometheus": {
+      "all_of": [
+        {
+          "kind": "regex",
+          "value": "(?m)^# (?:HELP|TYPE) "
+        }
+      ],
+      "confidence": 0.88
+    },
+    "/metrics": {
+      "any_of": [
+        {
+          "kind": "regex",
+          "value": "(?m)^# (?:HELP|TYPE) "
+        },
+        {
+          "kind": "literal",
+          "value": "prometheus"
+        }
+      ],
+      "confidence": 0.85
+    },
+    "/health": {
+      "any_of": [
+        {
+          "kind": "regex",
+          "value": "\"status\"\\s*:"
+        },
+        {
+          "kind": "literal",
+          "value": "ok"
+        }
+      ],
+      "confidence": 0.8
+    },
+    "/healthz": {
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "ok"
+        },
+        {
+          "kind": "regex",
+          "value": "\"status\"\\s*:"
+        }
+      ],
+      "confidence": 0.8
+    },
+    "/ready": {
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "ready"
+        },
+        {
+          "kind": "regex",
+          "value": "\"status\"\\s*:"
+        }
+      ],
+      "confidence": 0.75
+    },
+    "/live": {
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "live"
+        },
+        {
+          "kind": "regex",
+          "value": "\"status\"\\s*:"
+        }
+      ],
+      "confidence": 0.75
+    },
+    "/version": {
+      "any_of": [
+        {
+          "kind": "regex",
+          "value": "\"(?:version|build|commit)\"\\s*:"
+        }
+      ],
+      "confidence": 0.85
+    },
+    "/debug/vars": {
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "memstats"
+        },
+        {
+          "kind": "literal",
+          "value": "cmdline"
+        }
+      ],
+      "confidence": 0.9
+    },
+    "/api/debug/vars": {
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "memstats"
+        },
+        {
+          "kind": "literal",
+          "value": "cmdline"
+        }
+      ],
+      "confidence": 0.88
+    },
+    "/debug/pprof": {
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "profile"
+        },
+        {
+          "kind": "literal",
+          "value": "goroutine"
+        }
+      ],
+      "confidence": 0.9
+    },
+    "/debug/pprof/goroutine": {
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "goroutine profile"
+        }
+      ],
+      "confidence": 0.9
+    },
+    "/jolokia/list": {
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "value"
+        }
+      ],
+      "confidence": 0.8
+    },
+    "/elmah.axd": {
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "Error Log"
+        },
+        {
+          "kind": "literal",
+          "value": "elmah"
+        }
+      ],
+      "confidence": 0.85
+    },
+    "/trace.axd": {
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "Application Trace"
+        }
+      ],
+      "confidence": 0.85
+    },
+    "/swagger.json": {
+      "all_of": [
+        {
+          "kind": "json"
+        }
+      ],
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "\"swagger\""
+        }
+      ],
+      "confidence": 0.93
+    },
+    "/swagger.yaml": {
+      "any_of": [
+        {
+          "kind": "regex",
+          "value": "(?m)^\\s*swagger:\\s*[\"']?\\d"
+        }
+      ],
+      "confidence": 0.92
+    },
+    "/openapi.json": {
+      "all_of": [
+        {
+          "kind": "json"
+        }
+      ],
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "\"openapi\""
+        }
+      ],
+      "confidence": 0.93
+    },
+    "/openapi.yaml": {
+      "any_of": [
+        {
+          "kind": "regex",
+          "value": "(?m)^\\s*openapi:\\s*[\"']?\\d"
+        }
+      ],
+      "confidence": 0.92
+    },
+    "/api-docs": {
+      "all_of": [
+        {
+          "kind": "json"
+        }
+      ],
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "\"openapi\""
+        },
+        {
+          "kind": "literal",
+          "value": "\"swagger\""
+        }
+      ],
+      "confidence": 0.9
+    },
+    "/api-docs.json": {
+      "all_of": [
+        {
+          "kind": "json"
+        }
+      ],
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "\"openapi\""
+        },
+        {
+          "kind": "literal",
+          "value": "\"swagger\""
+        }
+      ],
+      "confidence": 0.9
+    },
+    "/v2/api-docs": {
+      "all_of": [
+        {
+          "kind": "json"
+        }
+      ],
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "\"swagger\""
+        }
+      ],
+      "confidence": 0.9
+    },
+    "/v3/api-docs": {
+      "all_of": [
+        {
+          "kind": "json"
+        }
+      ],
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "\"openapi\""
+        }
+      ],
+      "confidence": 0.9
+    },
+    "/swagger/v1/swagger.json": {
+      "all_of": [
+        {
+          "kind": "json"
+        }
+      ],
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "\"swagger\""
+        }
+      ],
+      "confidence": 0.9
+    },
+    "/graphql": {
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "\"data\""
+        },
+        {
+          "kind": "literal",
+          "value": "\"errors\""
+        },
+        {
+          "kind": "literal",
+          "value": "__schema"
+        }
+      ],
+      "confidence": 0.8
+    },
+    "/graphiql": {
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "GraphiQL"
+        },
+        {
+          "kind": "literal",
+          "value": "graphql"
+        }
+      ],
+      "confidence": 0.8
+    },
+    "/playground": {
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "Playground"
+        },
+        {
+          "kind": "literal",
+          "value": "graphql"
+        }
+      ],
+      "confidence": 0.8
+    },
+    "/redoc": {
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "redoc"
+        }
+      ],
+      "confidence": 0.8
+    },
+    "/terraform.tfstate": {
+      "all_of": [
+        {
+          "kind": "json"
+        }
+      ],
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "\"version\""
+        },
+        {
+          "kind": "literal",
+          "value": "\"resources\""
+        }
+      ],
+      "confidence": 0.93
+    },
+    "/terraform.tfstate.backup": {
+      "all_of": [
+        {
+          "kind": "json"
+        }
+      ],
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "\"resources\""
+        }
+      ],
+      "confidence": 0.9
+    },
+    "/main.tf": {
+      "any_of": [
+        {
+          "kind": "regex",
+          "value": "(?m)^\\s*(?:resource|variable|provider|module|terraform)\\s+"
+        }
+      ],
+      "confidence": 0.9
+    },
+    "/variables.tf": {
+      "any_of": [
+        {
+          "kind": "regex",
+          "value": "(?m)^\\s*variable\\s+\""
+        }
+      ],
+      "confidence": 0.88
+    },
+    "/kubeconfig": {
+      "all_of": [
+        {
+          "kind": "literal",
+          "value": "clusters:"
+        }
+      ],
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "users:"
+        },
+        {
+          "kind": "literal",
+          "value": "contexts:"
+        }
+      ],
+      "confidence": 0.93
+    },
+    "/.kube/config": {
+      "all_of": [
+        {
+          "kind": "literal",
+          "value": "clusters:"
+        }
+      ],
+      "confidence": 0.93
+    },
+    "/deployment.yaml": {
+      "all_of": [
+        {
+          "kind": "literal",
+          "value": "kind: Deployment"
+        }
+      ],
+      "confidence": 0.9
+    },
+    "/service.yaml": {
+      "all_of": [
+        {
+          "kind": "literal",
+          "value": "kind: Service"
+        }
+      ],
+      "confidence": 0.9
+    },
+    "/ingress.yaml": {
+      "all_of": [
+        {
+          "kind": "literal",
+          "value": "kind: Ingress"
+        }
+      ],
+      "confidence": 0.9
+    },
+    "/k8s/deployment.yaml": {
+      "all_of": [
+        {
+          "kind": "literal",
+          "value": "kind: Deployment"
+        }
+      ],
+      "confidence": 0.9
+    },
+    "/chart.yaml": {
+      "all_of": [
+        {
+          "kind": "regex",
+          "value": "(?m)^apiVersion:"
+        }
+      ],
+      "any_of": [
+        {
+          "kind": "regex",
+          "value": "(?m)^name:"
+        }
+      ],
+      "confidence": 0.88
+    },
+    "/values.yaml": {
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "image:"
+        },
+        {
+          "kind": "literal",
+          "value": "replicaCount:"
+        }
+      ],
+      "confidence": 0.8
+    },
+    "/helm/values.yaml": {
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "image:"
+        }
+      ],
+      "confidence": 0.8
+    },
+    "/charts/values.yaml": {
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "image:"
+        }
+      ],
+      "confidence": 0.8
+    },
+    "/docker-compose.yml": {
+      "all_of": [
+        {
+          "kind": "literal",
+          "value": "services:"
+        }
+      ],
+      "confidence": 0.93
+    },
+    "/docker-compose.yaml": {
+      "all_of": [
+        {
+          "kind": "literal",
+          "value": "services:"
+        }
+      ],
+      "confidence": 0.93
+    },
+    "/docker-compose.override.yml": {
+      "all_of": [
+        {
+          "kind": "literal",
+          "value": "services:"
+        }
+      ],
+      "confidence": 0.9
+    },
+    "/docker-compose.prod.yml": {
+      "all_of": [
+        {
+          "kind": "literal",
+          "value": "services:"
+        }
+      ],
+      "confidence": 0.9
+    },
+    "/docker-compose.ci.yml": {
+      "all_of": [
+        {
+          "kind": "literal",
+          "value": "services:"
+        }
+      ],
+      "confidence": 0.9
+    },
+    "/playbook.yml": {
+      "all_of": [
+        {
+          "kind": "regex",
+          "value": "(?m)^-\\s+(?:hosts|name):"
+        }
+      ],
+      "confidence": 0.85
+    },
+    "/cloudformation.yml": {
+      "all_of": [
+        {
+          "kind": "literal",
+          "value": "Resources:"
+        }
+      ],
+      "confidence": 0.88
+    },
+    "/cloudformation.yaml": {
+      "all_of": [
+        {
+          "kind": "literal",
+          "value": "Resources:"
+        }
+      ],
+      "confidence": 0.88
+    },
+    "/serverless.yml": {
+      "all_of": [
+        {
+          "kind": "literal",
+          "value": "functions:"
+        }
+      ],
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "provider:"
+        }
+      ],
+      "confidence": 0.85
+    },
+    "/inventory.ini": {
+      "any_of": [
+        {
+          "kind": "regex",
+          "value": "(?m)^\\[[\\w:.-]+\\]"
+        }
+      ],
+      "confidence": 0.85
+    },
+    "/ansible/inventory": {
+      "any_of": [
+        {
+          "kind": "regex",
+          "value": "(?m)^\\[[\\w:.-]+\\]"
+        },
+        {
+          "kind": "literal",
+          "value": "ansible_host="
+        }
+      ],
+      "confidence": 0.85
+    },
+    "/.gitlab-ci.yml": {
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "stages"
+        },
+        {
+          "kind": "literal",
+          "value": "script:"
+        }
+      ],
+      "confidence": 0.9
+    },
+    "/.github/workflows/ci.yml": {
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "jobs:"
+        },
+        {
+          "kind": "literal",
+          "value": "steps:"
+        }
+      ],
+      "confidence": 0.88
+    },
+    "/.travis.yml": {
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "language:"
+        },
+        {
+          "kind": "literal",
+          "value": "script:"
+        }
+      ],
+      "confidence": 0.88
+    },
+    "/.circleci/config.yml": {
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "workflows:"
+        },
+        {
+          "kind": "literal",
+          "value": "jobs:"
+        }
+      ],
+      "confidence": 0.88
+    },
+    "/circle.yml": {
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "machine:"
+        },
+        {
+          "kind": "literal",
+          "value": "test:"
+        }
+      ],
+      "confidence": 0.85
+    },
+    "/azure-pipelines.yml": {
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "trigger:"
+        },
+        {
+          "kind": "literal",
+          "value": "steps:"
+        }
+      ],
+      "confidence": 0.88
+    },
+    "/bitbucket-pipelines.yml": {
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "pipelines:"
+        }
+      ],
+      "confidence": 0.88
+    },
+    "/cloudbuild.yaml": {
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "steps:"
+        }
+      ],
+      "confidence": 0.88
+    },
+    "/.drone.yml": {
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "kind: pipeline"
+        }
+      ],
+      "confidence": 0.88
+    },
+    "/AWS_placeholder": {
+      "confidence": 0.5
+    },
+    "/.htpasswd": {
+      "any_of": [
+        {
+          "kind": "regex",
+          "value": "(?m)^[\\w.@$-]{1,60}:(?:\\$apr1\\$|\\$2[aby]\\$|\\{SHA\\}|\\$6\\$)"
+        }
+      ],
+      "confidence": 0.9
+    },
+    "/.htaccess": {
+      "any_of": [
+        {
+          "kind": "regex",
+          "value": "(?mi)^\\s*(?:RewriteEngine|RewriteRule|Options|AuthType|AddType|Redirect|Header)\\b"
+        }
+      ],
+      "confidence": 0.85
+    },
+    "/web.config": {
+      "all_of": [
+        {
+          "kind": "regex",
+          "value": "<configuration\\b"
+        }
+      ],
+      "confidence": 0.9
+    },
+    "/web.config.bak": {
+      "all_of": [
+        {
+          "kind": "regex",
+          "value": "<configuration\\b"
+        }
+      ],
+      "confidence": 0.9
+    },
+    "/.DS_Store": {
+      "magic": [
+        {
+          "name": "ds_store",
+          "hex": "0000000142756431"
+        }
+      ],
+      "confidence": 0.8
+    },
+    "/security.txt": {
+      "any_of": [
+        {
+          "kind": "regex",
+          "value": "(?mi)^contact\\s*:"
+        }
+      ],
+      "confidence": 0.85
+    },
+    "/.well-known/security.txt": {
+      "any_of": [
+        {
+          "kind": "regex",
+          "value": "(?mi)^contact\\s*:"
+        }
+      ],
+      "confidence": 0.85
+    },
+    "/humans.txt": {
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "TEAM"
+        },
+        {
+          "kind": "literal",
+          "value": "team"
+        }
+      ],
+      "confidence": 0.6
+    },
+    "/sitemap.xml": {
+      "all_of": [
+        {
+          "kind": "regex",
+          "value": "(?s)<urlset\\b|<sitemapindex\\b"
+        }
+      ],
+      "confidence": 0.9
+    },
+    "/robots.txt": {
+      "any_of": [
+        {
+          "kind": "regex",
+          "value": "(?mi)^(?:user-agent|disallow|allow|sitemap)\\s*:"
+        }
+      ],
+      "confidence": 0.9
+    },
+    "/crossdomain.xml": {
+      "all_of": [
+        {
+          "kind": "literal",
+          "value": "cross-domain-policy"
+        }
+      ],
+      "confidence": 0.88
+    },
+    "/manifest.json": {
+      "all_of": [
+        {
+          "kind": "json"
+        }
+      ],
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "\"start_url\""
+        },
+        {
+          "kind": "literal",
+          "value": "\"name\""
+        }
+      ],
+      "confidence": 0.85
+    },
+    "/site.webmanifest": {
+      "all_of": [
+        {
+          "kind": "json"
+        }
+      ],
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "\"name\""
+        }
+      ],
+      "confidence": 0.85
+    },
+    "/asset-manifest.json": {
+      "all_of": [
+        {
+          "kind": "json"
+        }
+      ],
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "\"files\""
+        }
+      ],
+      "confidence": 0.85
+    },
+    "/tsconfig.json": {
+      "all_of": [
+        {
+          "kind": "json"
+        }
+      ],
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "\"compilerOptions\""
+        }
+      ],
+      "confidence": 0.88
+    },
+    "/phpunit.xml": {
+      "all_of": [
+        {
+          "kind": "regex",
+          "value": "<phpunit\\b"
+        }
+      ],
+      "confidence": 0.88
+    },
+    "/.editorconfig": {
+      "all_of": [
+        {
+          "kind": "literal",
+          "value": "root ="
+        }
+      ],
+      "confidence": 0.85
+    },
+    "/.eslintrc": {
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "\"rules\""
+        },
+        {
+          "kind": "literal",
+          "value": "env:"
+        }
+      ],
+      "confidence": 0.8
+    },
+    "/.php_cs": {
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "PhpCsFixer"
+        },
+        {
+          "kind": "literal",
+          "value": "<?php"
+        }
+      ],
+      "confidence": 0.8
+    },
+    "/application.properties": {
+      "all_of": [
+        {
+          "kind": "regex",
+          "value": "(?m)^\\s*[\\w.\\-]+\\s*="
+        }
+      ],
+      "confidence": 0.9
+    },
+    "/application.yml": {
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "spring:"
+        },
+        {
+          "kind": "regex",
+          "value": "(?m)^\\s*[\\w.-]+:\\s*"
+        }
+      ],
+      "confidence": 0.85
+    },
+    "/appsettings.json": {
+      "all_of": [
+        {
+          "kind": "json"
+        }
+      ],
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "\"ConnectionStrings\""
+        },
+        {
+          "kind": "literal",
+          "value": "\"Logging\""
+        }
+      ],
+      "confidence": 0.9
+    },
+    "/appsettings.Development.json": {
+      "all_of": [
+        {
+          "kind": "json"
+        }
+      ],
+      "confidence": 0.88
+    },
+    "/.npmrc": {
+      "any_of": [
+        {
+          "kind": "regex",
+          "value": "(?m)^\\s*(?:_auth|registry|//[\\w.-]+/:_authToken|save-exact)"
+        }
+      ],
+      "confidence": 0.85
+    },
+    "/.boto": {
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "[Credentials]"
+        },
+        {
+          "kind": "literal",
+          "value": "aws_access_key_id"
+        }
+      ],
+      "confidence": 0.9
+    },
+    "/credentials": {
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "aws_access_key_id"
+        },
+        {
+          "kind": "literal",
+          "value": "aws_secret_access_key"
+        }
+      ],
+      "confidence": 0.9
+    },
+    "/credentials.json": {
+      "all_of": [
+        {
+          "kind": "json"
+        }
+      ],
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "access_token"
+        },
+        {
+          "kind": "literal",
+          "value": "\"type\""
+        }
+      ],
+      "confidence": 0.9
+    },
+    "/settings.py": {
+      "any_of": [
+        {
+          "kind": "regex",
+          "value": "(?m)^[A-Z][A-Z0-9_]{2,40}\\s*="
+        }
+      ],
+      "confidence": 0.85
+    },
+    "/local_settings.py": {
+      "any_of": [
+        {
+          "kind": "regex",
+          "value": "(?m)^[A-Z][A-Z0-9_]{2,40}\\s*="
+        }
+      ],
+      "confidence": 0.85
+    },
+    "/settings.ini": {
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "["
+        },
+        {
+          "kind": "regex",
+          "value": "(?m)^\\s*[\\w.-]+\\s*="
+        }
+      ],
+      "confidence": 0.8
+    },
+    "/php.ini": {
+      "any_of": [
+        {
+          "kind": "regex",
+          "value": "(?m)^\\s*;?\\s*(?:display_errors|memory_limit|error_reporting)"
+        }
+      ],
+      "confidence": 0.85
+    },
+    "/config.php": {
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "<?php"
+        }
+      ],
+      "confidence": 0.85
+    },
+    "/database.yml": {
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "adapter:"
+        }
+      ],
+      "confidence": 0.88
+    },
+    "/config/database.yml": {
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "adapter:"
+        }
+      ],
+      "confidence": 0.88
+    },
+    "/secrets.json": {
+      "all_of": [
+        {
+          "kind": "json"
+        }
+      ],
+      "confidence": 0.9
+    },
+    "/env.js": {
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "window."
+        },
+        {
+          "kind": "literal",
+          "value": "module.exports"
+        }
+      ],
+      "confidence": 0.75
+    },
+    "/config.js": {
+      "any_of": [
+        {
+          "kind": "literal",
+          "value": "window."
+        },
+        {
+          "kind": "literal",
+          "value": "module.exports"
+        },
+        {
+          "kind": "literal",
+          "value": "export default"
+        },
+        {
+          "kind": "literal",
+          "value": "const "
+        }
+      ],
+      "confidence": 0.75
+    }
+  },
+  "categories": {
+    "environment": {
+      "display": "Configuration Exposure",
+      "title": "Environment configuration file exposed",
+      "severity": "high",
+      "critical_promotion": true,
+      "cwe": [
+        "CWE-538",
+        "CWE-200"
+      ],
+      "impact": "Configuration files frequently contain database credentials, API keys, internal hostnames and debug switches that grant direct access to backend systems.",
+      "attack_scenario": "An unauthenticated attacker downloads the exposed configuration, extracts database or cloud credentials, and uses them directly against internal services.",
+      "remediation": "Remove environment and configuration files from the public document root, block dotfiles at the web server, and rotate any credential that was exposed."
+    },
+    "debug": {
+      "display": "Debug Interface Exposure",
+      "title": "Debug or diagnostics interface exposed",
+      "severity": "medium",
+      "critical_promotion": false,
+      "cwe": [
+        "CWE-215",
+        "CWE-200"
+      ],
+      "impact": "Diagnostics endpoints disclose environment properties, filesystem paths, internal hostnames, thread dumps and metrics that map the internal architecture.",
+      "attack_scenario": "An attacker enumerates management endpoints to learn internal hostnames, versions and configuration, then targets the identified components.",
+      "remediation": "Restrict management and diagnostics endpoints to trusted networks or authenticated operators."
+    },
+    "version_control": {
+      "display": "Version Control Exposure",
+      "title": "Version control metadata exposed",
+      "severity": "high",
+      "critical_promotion": true,
+      "cwe": [
+        "CWE-527",
+        "CWE-538"
+      ],
+      "impact": "Exposed Git metadata allows reconstruction of the full source history, including removed secrets and unreleased features.",
+      "attack_scenario": "An attacker runs a repository dumper against /.git/ to recover source code, historical credentials and internal endpoints.",
+      "remediation": "Block .git/.svn/.hg directories at the web server and deploy builds rather than checkouts."
+    },
+    "infrastructure": {
+      "display": "Infrastructure Disclosure",
+      "title": "Infrastructure definition exposed",
+      "severity": "medium",
+      "critical_promotion": true,
+      "cwe": [
+        "CWE-538",
+        "CWE-200"
+      ],
+      "impact": "Infrastructure-as-code and container definitions reveal image versions, internal service names, ports and sometimes registry credentials.",
+      "attack_scenario": "An attacker uses the exposed deployment descriptors to enumerate internal services and known-vulnerable image versions.",
+      "remediation": "Exclude deployment descriptors from public web roots."
+    },
+    "backups": {
+      "display": "Backup Exposure",
+      "title": "Backup or database dump exposed",
+      "severity": "high",
+      "critical_promotion": true,
+      "cwe": [
+        "CWE-530",
+        "CWE-538"
+      ],
+      "impact": "Public archives and SQL dumps typically contain full application source or the complete database, including user records and password hashes.",
+      "attack_scenario": "An attacker downloads the archive or dump and extracts user records, password hashes and application source for offline analysis.",
+      "remediation": "Store backups outside the document root, use unguessable filenames and require authentication."
+    },
+    "dependencies": {
+      "display": "Dependency Manifest Exposure",
+      "title": "Dependency manifest or CI definition exposed",
+      "severity": "low",
+      "critical_promotion": false,
+      "cwe": [
+        "CWE-200",
+        "CWE-1104"
+      ],
+      "impact": "Lockfiles and CI definitions disclose exact third-party versions and build steps, enabling matching against known vulnerabilities.",
+      "attack_scenario": "An attacker maps dependency versions to public CVEs and targets an affected library or build integration.",
+      "remediation": "Exclude manifests and CI files from the public web root."
+    },
+    "api_docs": {
+      "display": "API Documentation Exposure",
+      "title": "API specification exposed",
+      "severity": "informational",
+      "critical_promotion": false,
+      "cwe": [
+        "CWE-200"
+      ],
+      "impact": "Machine-readable API specifications reveal undocumented endpoints, parameters and internal server URLs.",
+      "attack_scenario": "An attacker imports the specification to enumerate the full API surface, including internal and administrative routes.",
+      "remediation": "Publish specifications deliberately and restrict internal endpoints from the public document."
+    },
+    "metadata": {
+      "display": "Metadata Disclosure",
+      "title": "Public metadata file exposed",
+      "severity": "informational",
+      "critical_promotion": false,
+      "cwe": [
+        "CWE-200"
+      ],
+      "impact": "Metadata files disclose technology versions, contact addresses, build identifiers and application structure.",
+      "attack_scenario": "An attacker fingerprints the stack and enumerates build metadata to select version-specific exploits.",
+      "remediation": "Review metadata files and remove those that are not intentionally public."
+    }
+  },
+  "credential_promotion": {
+    "description": "A high-value disclosure becomes critical only when the body contains a live-looking provider credential. Placeholder-looking values (EXAMPLE, test, dummy, fake, sample, changeme) do not qualify.",
+    "provider_patterns": [
+      "AKIA[0-9A-Z]{16}",
+      "ASIA[0-9A-Z]{16}",
+      "sk_live_[0-9a-zA-Z]{16,}",
+      "ghp_[A-Za-z0-9]{30,}",
+      "xox[baprs]-[A-Za-z0-9-]{10,}",
+      "AIza[0-9A-Za-z_\\-]{35}",
+      "-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----",
+      "eyJ[A-Za-z0-9_-]{10,}\\.[A-Za-z0-9_-]{10,}\\.[A-Za-z0-9_-]{6,}"
+    ],
+    "placeholder_tokens": [
+      "example",
+      "EXAMPLE",
+      "test",
+      "demo",
+      "dummy",
+      "fake",
+      "sample",
+      "placeholder",
+      "changeme",
+      "xxxx",
+      "fixture",
+      "notareal",
+      "redacted"
+    ],
+    "credential_key_regex": "(?i)\\b(?:password|passwd|pwd|secret|api[_-]?key|access[_-]?key|token|credential)s?\\b"
+  }
+}

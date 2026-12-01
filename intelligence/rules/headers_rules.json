@@ -1,0 +1,656 @@
+{
+  "_meta": {
+    "name": "HTTP header & metadata disclosure rules",
+    "version": "1.0.0",
+    "consumer": "scanner/phases/phase08_header_disclosure",
+    "notes": "Each entry describes one response header that is worth reporting. 'bucket' controls aggregation so an origin produces one finding per bucket instead of one finding per header. 'version_regex' is presence-based only: when it matches the value the rule is raised to at least 'low' because a concrete version number helps an attacker select an exploit."
+  },
+  "headers": {
+    "server": {
+      "bucket": "banner",
+      "category": "technology_banner",
+      "severity": "low",
+      "description": "The Server header advertises the web server product and often its exact version.",
+      "version_regex": "\\d+\\.\\d+(?:\\.\\d+)?",
+      "cwe": ["CWE-200"],
+      "remediation": "Reduce the Server header to a product name, or mask the version (for example 'server_tokens off' on nginx/Apache)."
+    },
+    "x-powered-by": {
+      "bucket": "banner",
+      "category": "technology_banner",
+      "severity": "low",
+      "description": "X-Powered-By discloses the application runtime or framework version.",
+      "version_regex": "\\d+\\.\\d+(?:\\.\\d+)?",
+      "cwe": ["CWE-200"],
+      "remediation": "Remove the X-Powered-By header (for example 'expose_php = Off' or 'app.disable(\"x-powered-by\")')."
+    },
+    "x-aspnet-version": {
+      "bucket": "banner",
+      "category": "technology_banner",
+      "severity": "low",
+      "description": "X-AspNet-Version reveals the exact ASP.NET runtime version.",
+      "version_regex": "\\d+\\.\\d+(?:\\.\\d+)?",
+      "cwe": ["CWE-200"],
+      "remediation": "Set <httpRuntime enableVersionHeader=\"false\" /> in web.config to suppress the header."
+    },
+    "x-aspnetmvc-version": {
+      "bucket": "banner",
+      "category": "technology_banner",
+      "severity": "low",
+      "description": "X-AspNetMvc-Version reveals the ASP.NET MVC framework version.",
+      "version_regex": "\\d+\\.\\d+(?:\\.\\d+)?",
+      "cwe": ["CWE-200"],
+      "remediation": "Remove the header in MvcHandler.DisableMvcResponseHeader or via a response filter."
+    },
+    "x-generator": {
+      "bucket": "banner",
+      "category": "technology_banner",
+      "severity": "low",
+      "description": "X-Generator exposes the CMS or generator product and version.",
+      "version_regex": "\\d+\\.\\d+(?:\\.\\d+)?",
+      "cwe": ["CWE-200"],
+      "remediation": "Suppress the generator header from the application or reverse proxy."
+    },
+    "x-runtime": {
+      "bucket": "banner",
+      "category": "technology_banner",
+      "severity": "informational",
+      "description": "X-Runtime discloses request execution time and usually identifies a Ruby on Rails or middleware stack.",
+      "version_regex": "\\d+\\.\\d+",
+      "cwe": ["CWE-200"],
+      "remediation": "Remove X-Runtime in production (ActionDispatch::DebugExceptions is only enabled in development)."
+    },
+    "x-version": {
+      "bucket": "banner",
+      "category": "technology_banner",
+      "severity": "low",
+      "description": "X-Version discloses the deployed application version.",
+      "version_regex": "\\d+\\.\\d+(?:\\.\\d+)?",
+      "cwe": ["CWE-200"],
+      "remediation": "Remove the version header, or expose it only on an authenticated health endpoint."
+    },
+    "x-application-version": {
+      "bucket": "banner",
+      "category": "technology_banner",
+      "severity": "low",
+      "description": "X-Application-Version discloses the deployed application version.",
+      "version_regex": "\\d+\\.\\d+(?:\\.\\d+)?",
+      "cwe": ["CWE-200"],
+      "remediation": "Remove the version header from public responses."
+    },
+    "x-app-version": {
+      "bucket": "banner",
+      "category": "technology_banner",
+      "severity": "low",
+      "description": "X-App-Version discloses the deployed application version.",
+      "version_regex": "\\d+\\.\\d+(?:\\.\\d+)?",
+      "cwe": ["CWE-200"],
+      "remediation": "Remove the version header from public responses."
+    },
+    "x-drupal-cache": {
+      "bucket": "banner",
+      "category": "technology_banner",
+      "severity": "informational",
+      "description": "X-Drupal-Cache identifies a Drupal backend and its internal cache state.",
+      "version_regex": "",
+      "cwe": ["CWE-200"],
+      "remediation": "Disable the X-Drupal-Cache header in Drupal settings (cache_contexts / response headers)."
+    },
+    "x-shopid": {
+      "bucket": "banner",
+      "category": "technology_banner",
+      "severity": "informational",
+      "description": "X-ShopId identifies the e-commerce platform and the merchant store identifier.",
+      "version_regex": "",
+      "cwe": ["CWE-200"],
+      "remediation": "Remove platform-specific headers, or accept the exposure as inherent to the hosted platform."
+    },
+    "x-shopify-stage": {
+      "bucket": "banner",
+      "category": "technology_banner",
+      "severity": "informational",
+      "description": "X-Shopify-Stage discloses the deployment stage of the platform.",
+      "version_regex": "",
+      "cwe": ["CWE-200"],
+      "remediation": "Remove the stage header for public storefronts."
+    },
+    "x-confluence-request-time": {
+      "bucket": "banner",
+      "category": "technology_banner",
+      "severity": "informational",
+      "description": "X-Confluence-Request-Time identifies an Atlassian Confluence deployment.",
+      "version_regex": "",
+      "cwe": ["CWE-200"],
+      "remediation": "Strip product-identifying headers at the reverse proxy."
+    },
+    "x-jenkins": {
+      "bucket": "banner",
+      "category": "technology_banner",
+      "severity": "informational",
+      "description": "X-Jenkins identifies a Jenkins controller and its version.",
+      "version_regex": "\\d+\\.\\d+(?:\\.\\d+)?",
+      "cwe": ["CWE-200"],
+      "remediation": "Restrict Jenkins to internal networks and strip identifying headers."
+    },
+    "x-drupal-cache-tags": {
+      "bucket": "infrastructure",
+      "category": "cache_metadata",
+      "severity": "informational",
+      "description": "Cache tags disclose internal cache keys and content model hints.",
+      "version_regex": "",
+      "cwe": ["CWE-200"],
+      "remediation": "Suppress cache-tag headers on public responses."
+    },
+    "x-backend": {
+      "bucket": "internal",
+      "category": "internal_host",
+      "severity": "low",
+      "description": "X-Backend discloses the internal backend host (and often its port) behind the reverse proxy.",
+      "version_regex": "",
+      "cwe": ["CWE-200"],
+      "remediation": "Remove backend host headers at the edge proxy."
+    },
+    "x-upstream": {
+      "bucket": "internal",
+      "category": "internal_host",
+      "severity": "low",
+      "description": "X-Upstream discloses the internal upstream server name.",
+      "version_regex": "",
+      "cwe": ["CWE-200"],
+      "remediation": "Remove upstream headers at the edge proxy."
+    },
+    "x-internal-host": {
+      "bucket": "internal",
+      "category": "internal_host",
+      "severity": "low",
+      "description": "X-Internal-Host discloses an internal infrastructure hostname.",
+      "version_regex": "",
+      "cwe": ["CWE-200"],
+      "remediation": "Remove internal host headers from responses served to the internet."
+    },
+    "x-hostname": {
+      "bucket": "internal",
+      "category": "internal_host",
+      "severity": "low",
+      "description": "X-Hostname discloses the machine hostname serving the request.",
+      "version_regex": "",
+      "cwe": ["CWE-200"],
+      "remediation": "Remove hostname headers from public responses."
+    },
+    "x-server-name": {
+      "bucket": "internal",
+      "category": "internal_host",
+      "severity": "low",
+      "description": "X-Server-Name discloses the internal server name.",
+      "version_regex": "",
+      "cwe": ["CWE-200"],
+      "remediation": "Remove server-name headers from public responses."
+    },
+    "x-node": {
+      "bucket": "internal",
+      "category": "internal_host",
+      "severity": "informational",
+      "description": "X-Node identifies a specific cluster node.",
+      "version_regex": "",
+      "cwe": ["CWE-200"],
+      "remediation": "Remove node identifiers from public responses."
+    },
+    "x-instance-id": {
+      "bucket": "internal",
+      "category": "internal_host",
+      "severity": "informational",
+      "description": "X-Instance-Id discloses the cloud instance identifier.",
+      "version_regex": "",
+      "cwe": ["CWE-200"],
+      "remediation": "Remove instance identifiers from public responses."
+    },
+    "x-environment": {
+      "bucket": "debug",
+      "category": "environment_disclosure",
+      "severity": "informational",
+      "description": "X-Environment discloses the deployment environment name.",
+      "version_regex": "",
+      "cwe": ["CWE-200"],
+      "remediation": "Remove environment headers from public responses."
+    },
+    "x-env": {
+      "bucket": "debug",
+      "category": "environment_disclosure",
+      "severity": "informational",
+      "description": "X-Env discloses the deployment environment name.",
+      "version_regex": "",
+      "cwe": ["CWE-200"],
+      "remediation": "Remove environment headers from public responses."
+    },
+    "x-stage": {
+      "bucket": "debug",
+      "category": "environment_disclosure",
+      "severity": "informational",
+      "description": "X-Stage discloses the deployment stage.",
+      "version_regex": "",
+      "cwe": ["CWE-200"],
+      "remediation": "Remove stage headers from public responses."
+    },
+    "x-debug": {
+      "bucket": "debug",
+      "category": "debug_header",
+      "severity": "medium",
+      "description": "X-Debug signals that a debug code path is active in the deployed application.",
+      "version_regex": "",
+      "cwe": ["CWE-200", "CWE-489"],
+      "remediation": "Disable debug mode in production and remove the X-Debug header."
+    },
+    "x-debug-token": {
+      "bucket": "debug",
+      "category": "debug_header",
+      "severity": "medium",
+      "description": "X-Debug-Token exposes a framework profiler token (Symfony/Laravel) that may lead to debug data.",
+      "version_regex": "",
+      "cwe": ["CWE-200", "CWE-489"],
+      "remediation": "Disable the profiler in production so X-Debug-Token is not emitted."
+    },
+    "x-debug-token-link": {
+      "bucket": "debug",
+      "category": "debug_header",
+      "severity": "medium",
+      "description": "X-Debug-Token-Link discloses a reachable profiler URL.",
+      "version_regex": "",
+      "cwe": ["CWE-200", "CWE-489"],
+      "remediation": "Disable the profiler in production, or restrict the profiler routes to trusted networks."
+    },
+    "x-timer": {
+      "bucket": "debug",
+      "category": "debug_header",
+      "severity": "informational",
+      "description": "X-Timer is emitted by debug middleware and reveals internal timing stages.",
+      "version_regex": "",
+      "cwe": ["CWE-200"],
+      "remediation": "Remove debug timing headers from production responses."
+    },
+    "x-request-id": {
+      "bucket": "correlation",
+      "category": "correlation_id",
+      "severity": "informational",
+      "description": "X-Request-Id exposes the request correlation identifier.",
+      "version_regex": "",
+      "cwe": ["CWE-200"],
+      "remediation": "Return a random per-response identifier and never reuse it as a lookup key for privileged data."
+    },
+    "x-trace-id": {
+      "bucket": "correlation",
+      "category": "correlation_id",
+      "severity": "informational",
+      "description": "X-Trace-Id exposes the distributed tracing identifier.",
+      "version_regex": "",
+      "cwe": ["CWE-200"],
+      "remediation": "Keep trace identifiers server-side, or ensure they cannot be used to fetch trace data anonymously."
+    },
+    "x-correlation-id": {
+      "bucket": "correlation",
+      "category": "correlation_id",
+      "severity": "informational",
+      "description": "X-Correlation-Id exposes the request correlation identifier.",
+      "version_regex": "",
+      "cwe": ["CWE-200"],
+      "remediation": "Never allow anonymous access to a log or trace endpoint keyed by a correlation id."
+    },
+    "x-build-id": {
+      "bucket": "correlation",
+      "category": "correlation_id",
+      "severity": "informational",
+      "description": "X-Build-Id exposes the build identifier of the deployed artefact.",
+      "version_regex": "",
+      "cwe": ["CWE-200"],
+      "remediation": "Remove build identifiers from public responses."
+    },
+    "x-amzn-trace-id": {
+      "bucket": "correlation",
+      "category": "correlation_id",
+      "severity": "informational",
+      "description": "X-Amzn-Trace-Id exposes the AWS load-balancer trace identifier.",
+      "version_regex": "",
+      "cwe": ["CWE-200"],
+      "remediation": "Accept the exposure, but ensure trace data is not anonymously retrievable."
+    },
+    "x-served-by": {
+      "bucket": "infrastructure",
+      "category": "cdn_metadata",
+      "severity": "informational",
+      "description": "X-Served-By discloses the caching node that answered the request.",
+      "version_regex": "",
+      "cwe": ["CWE-200"],
+      "remediation": "Strip CDN node headers where they are not operationally required."
+    },
+    "x-cache": {
+      "bucket": "infrastructure",
+      "category": "cdn_metadata",
+      "severity": "informational",
+      "description": "X-Cache exposes the CDN cache hit/miss state.",
+      "version_regex": "",
+      "cwe": ["CWE-200"],
+      "remediation": "Remove X-Cache from responses, or accept it as standard CDN behaviour."
+    },
+    "x-cache-hits": {
+      "bucket": "infrastructure",
+      "category": "cdn_metadata",
+      "severity": "informational",
+      "description": "X-Cache-Hits discloses cache hit counters.",
+      "version_regex": "",
+      "cwe": ["CWE-200"],
+      "remediation": "Remove cache counter headers from public responses."
+    },
+    "via": {
+      "bucket": "infrastructure",
+      "category": "proxy_metadata",
+      "severity": "informational",
+      "description": "Via discloses intermediary proxies and their versions.",
+      "version_regex": "\\d+\\.\\d+",
+      "cwe": ["CWE-200"],
+      "remediation": "Suppress the Via header at the edge proxy."
+    },
+    "x-varnish": {
+      "bucket": "infrastructure",
+      "category": "proxy_metadata",
+      "severity": "informational",
+      "description": "X-Varnish discloses the Varnish cache instance and request ids.",
+      "version_regex": "",
+      "cwe": ["CWE-200"],
+      "remediation": "Remove X-Varnish in varnish configuration for public responses."
+    },
+    "x-proxy-cache": {
+      "bucket": "infrastructure",
+      "category": "proxy_metadata",
+      "severity": "informational",
+      "description": "X-Proxy-Cache exposes proxy cache decisions.",
+      "version_regex": "",
+      "cwe": ["CWE-200"],
+      "remediation": "Remove proxy cache headers from public responses."
+    },
+    "x-fastly-request-id": {
+      "bucket": "infrastructure",
+      "category": "cdn_metadata",
+      "severity": "informational",
+      "description": "X-Fastly-Request-Id discloses the CDN edge request identifier.",
+      "version_regex": "",
+      "cwe": ["CWE-200"],
+      "remediation": "Accept the exposure, or strip CDN request identifiers."
+    },
+    "cf-ray": {
+      "bucket": "infrastructure",
+      "category": "cdn_metadata",
+      "severity": "informational",
+      "description": "CF-Ray discloses the Cloudflare edge location and request identifier.",
+      "version_regex": "",
+      "cwe": ["CWE-200"],
+      "remediation": "Accept the exposure; it is required by Cloudflare support workflows."
+    },
+    "x-sucuri-id": {
+      "bucket": "infrastructure",
+      "category": "cdn_metadata",
+      "severity": "informational",
+      "description": "X-Sucuri-Id discloses the Sucuri WAF/CDN node identifier.",
+      "version_regex": "",
+      "cwe": ["CWE-200"],
+      "remediation": "Strip WAF node identifiers from public responses."
+    },
+    "x-session-id": {
+      "bucket": "session",
+      "category": "session_metadata",
+      "severity": "low",
+      "description": "X-Session-Id exposes the session identifier in a response header.",
+      "version_regex": "",
+      "cwe": ["CWE-200", "CWE-539"],
+      "remediation": "Keep session identifiers in HttpOnly, Secure cookies instead of bespoke headers."
+    },
+    "x-sessionid": {
+      "bucket": "session",
+      "category": "session_metadata",
+      "severity": "low",
+      "description": "X-SessionId exposes the session identifier in a response header.",
+      "version_regex": "",
+      "cwe": ["CWE-200", "CWE-539"],
+      "remediation": "Keep session identifiers in HttpOnly, Secure cookies instead of bespoke headers."
+    },
+    "x-auth-token": {
+      "bucket": "session",
+      "category": "session_metadata",
+      "severity": "low",
+      "description": "X-Auth-Token returns an authentication token in a response header.",
+      "version_regex": "",
+      "cwe": ["CWE-200", "CWE-522"],
+      "remediation": "Return tokens in the response body over TLS, and never in a cacheable header."
+    },
+    "x-csrf-token": {
+      "bucket": "session",
+      "category": "session_metadata",
+      "severity": "informational",
+      "description": "X-CSRF-Token exposes a CSRF token in a response header.",
+      "version_regex": "",
+      "cwe": ["CWE-200"],
+      "remediation": "Bind the CSRF token to the session and ensure the response is not cached."
+    },
+    "set-cookie": {
+      "bucket": "session",
+      "category": "cookie_metadata",
+      "severity": "informational",
+      "description": "Set-Cookie headers exist; cookie attributes are assessed by the authentication disclosure phase.",
+      "version_regex": "",
+      "cwe": ["CWE-200"],
+      "remediation": "Set Secure, HttpOnly and an explicit SameSite value on every cookie."
+    },
+    "access-control-allow-origin": {
+      "bucket": "cors",
+      "category": "cors_policy",
+      "severity": "informational",
+      "description": "Access-Control-Allow-Origin defines which origins may read the response.",
+      "version_regex": "",
+      "cwe": ["CWE-942"],
+      "remediation": "Return an explicit allow-list of trusted origins instead of a wildcard or a reflected Origin."
+    },
+    "access-control-allow-credentials": {
+      "bucket": "cors",
+      "category": "cors_policy",
+      "severity": "informational",
+      "description": "Access-Control-Allow-Credentials permits credentialed cross-origin reads.",
+      "version_regex": "",
+      "cwe": ["CWE-942"],
+      "remediation": "Enable credentials only for endpoints that need them, and never combine them with a wildcard origin."
+    },
+    "access-control-allow-methods": {
+      "bucket": "cors",
+      "category": "cors_policy",
+      "severity": "informational",
+      "description": "Access-Control-Allow-Methods advertises the permitted cross-origin methods.",
+      "version_regex": "",
+      "cwe": ["CWE-942"],
+      "remediation": "List only the methods each endpoint actually supports."
+    },
+    "access-control-allow-headers": {
+      "bucket": "cors",
+      "category": "cors_policy",
+      "severity": "informational",
+      "description": "Access-Control-Allow-Headers advertises the permitted cross-origin request headers.",
+      "version_regex": "",
+      "cwe": ["CWE-942"],
+      "remediation": "List only the headers each endpoint actually accepts."
+    },
+    "access-control-expose-headers": {
+      "bucket": "cors",
+      "category": "cors_policy",
+      "severity": "informational",
+      "description": "Access-Control-Expose-Headers allows cross-origin scripts to read additional headers.",
+      "version_regex": "",
+      "cwe": ["CWE-942"],
+      "remediation": "Expose only the headers the browser client needs."
+    },
+    "x-frame-options": {
+      "bucket": "hardening",
+      "category": "security_header",
+      "severity": "informational",
+      "description": "X-Frame-Options restricts framing of the page.",
+      "version_regex": "",
+      "cwe": ["CWE-1021"],
+      "remediation": "Set X-Frame-Options: DENY or SAMEORIGIN (or frame-ancestors in CSP)."
+    },
+    "x-content-type-options": {
+      "bucket": "hardening",
+      "category": "security_header",
+      "severity": "informational",
+      "description": "X-Content-Type-Options: nosniff stops MIME sniffing.",
+      "version_regex": "",
+      "cwe": ["CWE-693"],
+      "remediation": "Send X-Content-Type-Options: nosniff on every response."
+    },
+    "strict-transport-security": {
+      "bucket": "hardening",
+      "category": "security_header",
+      "severity": "informational",
+      "description": "Strict-Transport-Security enforces HTTPS for subsequent requests.",
+      "version_regex": "max-age=\\d+",
+      "cwe": ["CWE-319"],
+      "remediation": "Send Strict-Transport-Security: max-age=31536000; includeSubDomains on HTTPS responses."
+    },
+    "referrer-policy": {
+      "bucket": "hardening",
+      "category": "security_header",
+      "severity": "informational",
+      "description": "Referrer-Policy limits referrer leakage to third parties.",
+      "version_regex": "",
+      "cwe": ["CWE-200"],
+      "remediation": "Set Referrer-Policy: strict-origin-when-cross-origin (or no-referrer)."
+    },
+    "permissions-policy": {
+      "bucket": "hardening",
+      "category": "security_header",
+      "severity": "informational",
+      "description": "Permissions-Policy restricts powerful browser features.",
+      "version_regex": "",
+      "cwe": ["CWE-693"],
+      "remediation": "Set a Permissions-Policy that disables features the application does not use."
+    },
+    "content-security-policy": {
+      "bucket": "hardening",
+      "category": "security_header",
+      "severity": "informational",
+      "description": "Content-Security-Policy constrains script and resource origins.",
+      "version_regex": "",
+      "cwe": ["CWE-693"],
+      "remediation": "Deploy a restrictive Content-Security-Policy without unsafe-inline or wildcard sources."
+    },
+    "cross-origin-opener-policy": {
+      "bucket": "hardening",
+      "category": "security_header",
+      "severity": "informational",
+      "description": "Cross-Origin-Opener-Policy isolates the browsing context group.",
+      "version_regex": "",
+      "cwe": ["CWE-693"],
+      "remediation": "Set Cross-Origin-Opener-Policy: same-origin where it does not break integrations."
+    },
+    "cross-origin-resource-policy": {
+      "bucket": "hardening",
+      "category": "security_header",
+      "severity": "informational",
+      "description": "Cross-Origin-Resource-Policy limits cross-origin resource embedding.",
+      "version_regex": "",
+      "cwe": ["CWE-693"],
+      "remediation": "Set Cross-Origin-Resource-Policy: same-origin or same-site."
+    },
+    "x-xss-protection": {
+      "bucket": "hardening",
+      "category": "security_header",
+      "severity": "informational",
+      "description": "The legacy X-XSS-Protection header is present; it is either deprecated or misconfigured in modern browsers.",
+      "version_regex": "",
+      "cwe": ["CWE-693"],
+      "remediation": "Prefer Content-Security-Policy; if retained, use 'X-XSS-Protection: 0' rather than '1; mode=block'."
+    },
+    "x-permitted-cross-domain-policies": {
+      "bucket": "hardening",
+      "category": "security_header",
+      "severity": "informational",
+      "description": "X-Permitted-Cross-Domain-Policies constrains Adobe cross-domain policy files.",
+      "version_regex": "",
+      "cwe": ["CWE-693"],
+      "remediation": "Set X-Permitted-Cross-Domain-Policies: none."
+    }
+  },
+  "internal_host_patterns": {
+    "private_ipv4": "\\b(?:10\\.\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}|192\\.168\\.\\d{1,3}\\.\\d{1,3}|172\\.(?:1[6-9]|2\\d|3[01])\\.\\d{1,3}\\.\\d{1,3}|127\\.\\d{1,3}\\.\\d{1,3}\\.\\d{1,3})\\b",
+    "internal_hostname": "\\b[a-z0-9][a-z0-9._-]*\\.(?:local|internal|intranet|lan|corp|localdomain|home|svc|consul|nomad|cluster\\.local)\\b",
+    "ignored_headers": ["date", "content-length", "content-type", "expires", "last-modified", "etag", "age"]
+  },
+  "cors": {
+    "origin_allow_all": "*",
+    "probe_origin": "https://evil.example",
+    "null_origin": "null",
+    "broad_methods": ["PUT", "DELETE", "PATCH", "TRACE", "CONNECT"],
+    "severity": {
+      "wildcard_with_credentials": "medium",
+      "reflection_with_credentials": "high",
+      "reflection_without_credentials": "low",
+      "null_origin": "medium",
+      "wildcard_without_credentials": "low",
+      "credentials_without_origin": "informational",
+      "broad_methods": "informational",
+      "broad_headers": "informational"
+    },
+    "cwe": ["CWE-942", "CWE-346"],
+    "remediation": "Return an explicit allow-list of trusted origins, keep Access-Control-Allow-Credentials false unless required, and send Vary: Origin so caches cannot mix origins."
+  },
+  "missing_hardening": [
+    {"header": "strict-transport-security", "cwe": ["CWE-319"], "note": "HTTPS responses should pin the browser to HTTPS."},
+    {"header": "x-content-type-options", "cwe": ["CWE-693"], "note": "Prevents MIME sniffing of user-supplied content."},
+    {"header": "x-frame-options", "cwe": ["CWE-1021"], "note": "Prevents clickjacking of the page."},
+    {"header": "referrer-policy", "cwe": ["CWE-200"], "note": "Limits referrer leakage to third parties."},
+    {"header": "permissions-policy", "cwe": ["CWE-693"], "note": "Restricts powerful browser features."},
+    {"header": "content-security-policy", "cwe": ["CWE-693"], "note": "Constrains script and resource origins (defence in depth against XSS)."}
+  ],
+  "csp_weaknesses": {
+    "unsafe-inline": {
+      "severity": "low",
+      "description": "The policy allows inline scripts or styles, so an injected <script> or style attribute can still execute.",
+      "cwe": ["CWE-79"],
+      "remediation": "Replace unsafe-inline with nonces or hashes for inline scripts."
+    },
+    "unsafe-eval": {
+      "severity": "low",
+      "description": "The policy allows eval(), so attacker-controlled strings can be executed as script.",
+      "cwe": ["CWE-79"],
+      "remediation": "Remove unsafe-eval and replace eval-based templating."
+    },
+    "wildcard_source": {
+      "severity": "low",
+      "description": "The policy allows resources from any origin ('*'), so script loaded from an attacker-controlled host is permitted.",
+      "cwe": ["CWE-79"],
+      "remediation": "Replace the wildcard source with an explicit allow-list of origins."
+    },
+    "data_source": {
+      "severity": "informational",
+      "description": "The policy allows data: URIs, which can carry inline script payloads in some contexts.",
+      "cwe": ["CWE-79"],
+      "remediation": "Remove data: from script-src where possible."
+    },
+    "http_source": {
+      "severity": "low",
+      "description": "The policy allows http: sources, so a network attacker can inject script on the plaintext hop.",
+      "cwe": ["CWE-319"],
+      "remediation": "Use https: sources only."
+    }
+  },
+  "cache": {
+    "user_data_markers": [
+      "email", "e-mail", "role", "roles", "tenant", "tenant_id", "account_id", "account_number",
+      "org_id", "customer_id", "balance", "permissions", "internal_notes", "ssn_last4",
+      "card_last4", "user", "profile", "session"
+    ],
+    "no_store": "no-store",
+    "private": "private",
+    "public": "public",
+    "max_age_regex": "max-age=\\s*(\\d+)",
+    "cwe": ["CWE-524", "CWE-525"],
+    "remediation": "Send Cache-Control: no-store (or private, no-cache with Vary: Cookie) on responses that contain user or account data."
+  },
+  "request_id_headers": [
+    "x-request-id", "x-trace-id", "x-correlation-id", "x-build-id", "x-amzn-trace-id", "traceparent"
+  ]
+}

@@ -1,0 +1,189 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light theme (opt-in) */
+    --c-canvas: 248 250 252;
+    --c-panel: 255 255 255;
+    --c-panel-alt: 241 245 249;
+    --c-line: 226 232 240;
+    --c-line-strong: 203 213 225;
+    --c-ink: 15 23 42;
+    --c-ink-muted: 71 85 105;
+    --c-ink-faint: 100 116 139;
+    --c-accent: 8 145 178;
+    --c-accent-soft: 207 250 254;
+    --c-accent-deep: 14 116 144;
+    --c-ok: 5 150 105;
+  }
+
+  .dark {
+    /* Dark theme (default) */
+    --c-canvas: 8 11 18;
+    --c-panel: 15 20 30;
+    --c-panel-alt: 20 27 39;
+    --c-line: 32 42 58;
+    --c-line-strong: 47 61 82;
+    --c-ink: 226 232 240;
+    --c-ink-muted: 148 163 184;
+    --c-ink-faint: 108 124 146;
+    --c-accent: 34 211 238;
+    --c-accent-soft: 21 58 71;
+    --c-accent-deep: 14 148 172;
+    --c-ok: 52 211 153;
+  }
+
+  * {
+    border-color: rgb(var(--c-line) / 1);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scrollbar-color: rgb(var(--c-line-strong) / 1) transparent;
+  }
+
+  body {
+    @apply bg-canvas text-ink antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "ss01";
+    min-height: 100vh;
+  }
+
+  ::selection {
+    background-color: rgb(var(--c-accent) / 0.28);
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--c-accent) / 0.85);
+    outline-offset: 2px;
+  }
+
+  /* Compact, theme-aware scrollbars for dense data surfaces. */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: rgb(var(--c-line-strong) / 0.85);
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: rgb(var(--c-ink-faint) / 0.9);
+    background-clip: content-box;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply rounded-lg border border-line bg-panel shadow-panel;
+  }
+
+  .panel-header {
+    @apply flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-3;
+  }
+
+  .panel-title {
+    @apply text-sm font-semibold tracking-tight text-ink;
+  }
+
+  .panel-subtitle {
+    @apply text-xs text-ink-muted;
+  }
+
+  .btn {
+    @apply inline-flex select-none items-center justify-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-semibold transition-colors
+      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 focus-visible:ring-offset-1
+      focus-visible:ring-offset-canvas disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply btn border-accent-deep/70 bg-accent-deep text-white hover:bg-accent/90 hover:text-canvas;
+  }
+
+  .btn-secondary {
+    @apply btn border-line-strong bg-panel-alt text-ink hover:border-accent/60 hover:text-accent;
+  }
+
+  .btn-ghost {
+    @apply btn border-transparent bg-transparent text-ink-muted hover:bg-panel-alt hover:text-ink;
+  }
+
+  .btn-danger {
+    @apply btn border-red-500/50 bg-red-500/10 text-red-400 hover:bg-red-500/20 hover:text-red-300;
+  }
+
+  .input {
+    @apply w-full rounded-md border border-line-strong bg-canvas px-2.5 py-1.5 text-sm text-ink
+      placeholder:text-ink-faint focus:border-accent/70 focus:outline-none focus:ring-1 focus:ring-accent/50
+      disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .input-sm {
+    @apply input px-2 py-1 text-xs;
+  }
+
+  .label {
+    @apply mb-1 block text-2xs font-semibold uppercase tracking-wider text-ink-muted;
+  }
+
+  .hint {
+    @apply mt-1 text-2xs leading-relaxed text-ink-faint;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1 rounded border border-line bg-panel-alt px-1.5 py-0.5 font-mono text-2xs text-ink-muted;
+  }
+
+  .mono {
+    @apply font-mono text-xs;
+  }
+
+  .table-shell {
+    @apply w-full border-collapse text-left text-xs;
+  }
+
+  .table-head-cell {
+    @apply whitespace-nowrap border-b border-line bg-panel-alt/60 px-3 py-2 text-2xs font-semibold uppercase tracking-wider text-ink-muted;
+  }
+
+  .table-cell {
+    @apply border-b border-line/70 px-3 py-2 align-middle text-ink;
+  }
+
+  .link {
+    @apply text-accent underline-offset-2 hover:underline focus-visible:underline;
+  }
+
+  .skeleton {
+    @apply animate-shimmer rounded bg-panel-alt;
+    background-image: linear-gradient(
+      90deg,
+      rgb(var(--c-panel-alt) / 0.55) 0%,
+      rgb(var(--c-line-strong) / 0.55) 50%,
+      rgb(var(--c-panel-alt) / 0.55) 100%
+    );
+    background-size: 480px 100%;
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .grid-lines {
+    background-image:
+      linear-gradient(rgb(var(--c-line) / 0.35) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(var(--c-line) / 0.35) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+}

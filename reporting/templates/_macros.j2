@@ -1,0 +1,120 @@
+{# Reusable Jinja2 macros for the Nexus HTML report. #}
+
+{% macro severity_chip(severity, label=None) -%}
+<span class="chip sev-{{ severity }}">{{ label or severity|capitalize }}</span>
+{%- endmacro %}
+
+{% macro status_chip(status, label=None) -%}
+<span class="chip st-{{ status|replace('_','-') }}">{{ label or status|replace('_',' ')|capitalize }}</span>
+{%- endmacro %}
+
+{% macro kv_table(rows, key_header='Property', value_header='Value') -%}
+<table class="grid compact">
+  <thead><tr><th class="w-30">{{ key_header }}</th><th>{{ value_header }}</th></tr></thead>
+  <tbody>
+  {% for key, value in rows %}
+    <tr><th class="rowhead">{{ key }}</th><td class="mono wrap">{{ value if value is not none and value != '' else '-' }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{%- endmacro %}
+
+{% macro empty_row(colspan, message) -%}
+<tr class="empty"><td colspan="{{ colspan }}">{{ message }}</td></tr>
+{%- endmacro %}
+
+{% macro bar(value, max_value, color='#2563eb') -%}
+{% set pct = (value / max_value * 100) if max_value else 0 %}
+<div class="bar"><span style="width: {{ '%.1f'|format(pct) }}%; background: {{ color }};"></span></div>
+{%- endmacro %}
+
+{% macro section(number, title, anchor, subtitle=None) -%}
+<h2 id="{{ anchor }}"><span class="secnum">{{ number }}</span>{{ title }}</h2>
+{% if subtitle %}<p class="lead">{{ subtitle }}</p>{% endif %}
+{%- endmacro %}
+
+{% macro finding_block(finding) -%}
+<article class="finding sev-border-{{ finding.severity }}" id="finding-{{ finding.number }}">
+  <header class="finding-head">
+    <div class="finding-title">
+      <span class="finding-num">#{{ finding.number }}</span>
+      <h3>{{ finding.title }}</h3>
+    </div>
+    <div class="finding-chips">
+      {{ severity_chip(finding.severity, finding.severity_label) }}
+      <span class="chip ghost">Confidence {{ finding.confidence_pct }}%</span>
+      <span class="chip ghost">Phase {{ finding.phase }}</span>
+    </div>
+  </header>
+
+  <table class="grid compact meta-grid">
+    <tbody>
+      <tr>
+        <th class="rowhead">Affected URL</th>
+        <td class="mono wrap">{{ finding.affected_url or finding.affected_asset or '-' }}</td>
+        <th class="rowhead">Category</th>
+        <td>{{ finding.category }}</td>
+      </tr>
+      <tr>
+        <th class="rowhead">Detection method</th>
+        <td>{{ finding.detection_method or '-' }}</td>
+        <th class="rowhead">Validation</th>
+        <td>{{ finding.validation_status|replace('_',' ')|capitalize }}</td>
+      </tr>
+      <tr>
+        <th class="rowhead">CWE</th>
+        <td class="mono">{{ finding.cwe|join(', ') if finding.cwe else '-' }}</td>
+        <th class="rowhead">CVSS / CVE</th>
+        <td class="mono">{{ finding.cvss_score if finding.cvss_score is not none else '-' }}{% if finding.cve %} / {{ finding.cve|join(', ') }}{% endif %}</td>
+      </tr>
+      <tr>
+        <th class="rowhead">Remediation SLA</th>
+        <td>{{ finding.sla }}</td>
+        <th class="rowhead">Fingerprint</th>
+        <td class="mono small">{{ finding.fingerprint }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  {% if finding.description %}
+  <h4>Description</h4>
+  <p class="prose">{{ finding.description }}</p>
+  {% endif %}
+
+  {% if finding.impact %}
+  <h4>Business impact</h4>
+  <p class="prose">{{ finding.impact }}</p>
+  {% endif %}
+
+  {% if finding.attack_scenario %}
+  <h4>Attack scenario</h4>
+  <p class="prose">{{ finding.attack_scenario }}</p>
+  {% endif %}
+
+  {% if finding.remediation %}
+  <h4>Remediation</h4>
+  <p class="prose">{{ finding.remediation }}</p>
+  {% endif %}
+
+  {% if finding.evidence %}
+  <details class="evidence" {% if loop is defined and finding.number <= 3 %}open{% endif %}>
+    <summary>Evidence ({{ finding.evidence_total }} record{{ '' if finding.evidence_total == 1 else 's' }}{% if finding.evidence_total > finding.evidence|length %}, showing {{ finding.evidence|length }}{% endif %})</summary>
+    {% for ev in finding.evidence %}
+      <div class="evidence-item">
+        <div class="evidence-type">Record {{ loop.index }} &middot; <span class="mono">{{ ev.type }}</span>{% if ev.path %} &middot; <span class="mono">{{ ev.path }}</span>{% endif %}</div>
+        {% if ev.request %}
+        <div class="ev-label">Request</div>
+        <pre class="code">{{ ev.request }}</pre>
+        {% endif %}
+        {% if ev.response %}
+        <div class="ev-label">Response excerpt</div>
+        <pre class="code">{{ ev.response }}</pre>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </details>
+  {% else %}
+  <p class="muted small">No evidence record was stored for this finding.</p>
+  {% endif %}
+</article>
+{%- endmacro %}

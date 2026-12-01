@@ -1,0 +1,2170 @@
+[
+  {
+    "path": "/.env",
+    "category": "environment",
+    "severity": "high",
+    "expect": "env",
+    "max_bytes": 60000,
+    "method": "GET"
+  },
+  {
+    "path": "/config.json",
+    "category": "environment",
+    "severity": "high",
+    "expect": "json",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/.env.local",
+    "category": "environment",
+    "severity": "high",
+    "expect": "env",
+    "max_bytes": 60000,
+    "method": "GET"
+  },
+  {
+    "path": "/.env.production",
+    "category": "environment",
+    "severity": "high",
+    "expect": "env",
+    "max_bytes": 60000,
+    "method": "GET"
+  },
+  {
+    "path": "/.env.test",
+    "category": "environment",
+    "severity": "high",
+    "expect": "env",
+    "max_bytes": 60000,
+    "method": "GET"
+  },
+  {
+    "path": "/.env.backup",
+    "category": "environment",
+    "severity": "high",
+    "expect": "env",
+    "max_bytes": 60000,
+    "method": "GET"
+  },
+  {
+    "path": "/.env.dev",
+    "category": "environment",
+    "severity": "high",
+    "expect": "env",
+    "max_bytes": 60000,
+    "method": "GET"
+  },
+  {
+    "path": "/.env.staging",
+    "category": "environment",
+    "severity": "high",
+    "expect": "env",
+    "max_bytes": 60000,
+    "method": "GET"
+  },
+  {
+    "path": "/config.js",
+    "category": "environment",
+    "severity": "medium",
+    "expect": "text",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/config.yml",
+    "category": "environment",
+    "severity": "high",
+    "expect": "yaml",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/config.yaml",
+    "category": "environment",
+    "severity": "high",
+    "expect": "yaml",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/settings.json",
+    "category": "environment",
+    "severity": "high",
+    "expect": "json",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/settings.py",
+    "category": "environment",
+    "severity": "high",
+    "expect": "text",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/application.properties",
+    "category": "environment",
+    "severity": "high",
+    "expect": "config",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/application.yml",
+    "category": "environment",
+    "severity": "high",
+    "expect": "yaml",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/web.config",
+    "category": "environment",
+    "severity": "high",
+    "expect": "xml",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/appsettings.json",
+    "category": "environment",
+    "severity": "high",
+    "expect": "json",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/.npmrc",
+    "category": "environment",
+    "severity": "medium",
+    "expect": "config",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/.boto",
+    "category": "environment",
+    "severity": "high",
+    "expect": "config",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/credentials",
+    "category": "environment",
+    "severity": "high",
+    "expect": "config",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/credentials.json",
+    "category": "environment",
+    "severity": "high",
+    "expect": "json",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/.env.example",
+    "category": "environment",
+    "severity": "low",
+    "expect": "env",
+    "max_bytes": 60000,
+    "method": "GET"
+  },
+  {
+    "path": "/.env.bak",
+    "category": "environment",
+    "severity": "high",
+    "expect": "env",
+    "max_bytes": 60000,
+    "method": "GET"
+  },
+  {
+    "path": "/.env.old",
+    "category": "environment",
+    "severity": "high",
+    "expect": "env",
+    "max_bytes": 60000,
+    "method": "GET"
+  },
+  {
+    "path": "/config/config.json",
+    "category": "environment",
+    "severity": "high",
+    "expect": "json",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/config/database.yml",
+    "category": "environment",
+    "severity": "high",
+    "expect": "yaml",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/config.local.json",
+    "category": "environment",
+    "severity": "high",
+    "expect": "json",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/settings.ini",
+    "category": "environment",
+    "severity": "high",
+    "expect": "config",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/application-dev.properties",
+    "category": "environment",
+    "severity": "high",
+    "expect": "config",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/application-prod.properties",
+    "category": "environment",
+    "severity": "high",
+    "expect": "config",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/appsettings.Development.json",
+    "category": "environment",
+    "severity": "high",
+    "expect": "json",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/local_settings.py",
+    "category": "environment",
+    "severity": "high",
+    "expect": "text",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/secrets.json",
+    "category": "environment",
+    "severity": "high",
+    "expect": "json",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/config.php",
+    "category": "environment",
+    "severity": "high",
+    "expect": "text",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/env.js",
+    "category": "environment",
+    "severity": "medium",
+    "expect": "text",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/database.yml",
+    "category": "environment",
+    "severity": "high",
+    "expect": "yaml",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/.env.docker",
+    "category": "environment",
+    "severity": "high",
+    "expect": "env",
+    "max_bytes": 60000,
+    "method": "GET"
+  },
+  {
+    "path": "/.env.vault",
+    "category": "environment",
+    "severity": "high",
+    "expect": "env",
+    "max_bytes": 60000,
+    "method": "GET"
+  },
+  {
+    "path": "/php.ini",
+    "category": "environment",
+    "severity": "medium",
+    "expect": "config",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/phpinfo.php",
+    "category": "debug",
+    "severity": "medium",
+    "expect": "html",
+    "max_bytes": 150000,
+    "method": "GET"
+  },
+  {
+    "path": "/server-status",
+    "category": "debug",
+    "severity": "medium",
+    "expect": "html",
+    "max_bytes": 150000,
+    "method": "GET"
+  },
+  {
+    "path": "/actuator/env",
+    "category": "debug",
+    "severity": "medium",
+    "expect": "json",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/actuator",
+    "category": "debug",
+    "severity": "low",
+    "expect": "json",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/server-info",
+    "category": "debug",
+    "severity": "medium",
+    "expect": "html",
+    "max_bytes": 150000,
+    "method": "GET"
+  },
+  {
+    "path": "/actuator/health",
+    "category": "debug",
+    "severity": "low",
+    "expect": "json",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/info.php",
+    "category": "debug",
+    "severity": "medium",
+    "expect": "html",
+    "max_bytes": 150000,
+    "method": "GET"
+  },
+  {
+    "path": "/info",
+    "category": "debug",
+    "severity": "low",
+    "expect": "html",
+    "max_bytes": 150000,
+    "method": "GET"
+  },
+  {
+    "path": "/debug",
+    "category": "debug",
+    "severity": "low",
+    "expect": "html",
+    "max_bytes": 150000,
+    "method": "GET"
+  },
+  {
+    "path": "/phpinfo",
+    "category": "debug",
+    "severity": "medium",
+    "expect": "html",
+    "max_bytes": 150000,
+    "method": "GET"
+  },
+  {
+    "path": "/actuator/metrics",
+    "category": "debug",
+    "severity": "low",
+    "expect": "json",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/actuator/httptrace",
+    "category": "debug",
+    "severity": "medium",
+    "expect": "json",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/actuator/loggers",
+    "category": "debug",
+    "severity": "medium",
+    "expect": "json",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/actuator/configprops",
+    "category": "debug",
+    "severity": "medium",
+    "expect": "json",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/actuator/mappings",
+    "category": "debug",
+    "severity": "low",
+    "expect": "json",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/actuator/heapdump",
+    "category": "debug",
+    "severity": "medium",
+    "expect": "binary",
+    "max_bytes": 0,
+    "method": "HEAD"
+  },
+  {
+    "path": "/actuator/threaddump",
+    "category": "debug",
+    "severity": "medium",
+    "expect": "json",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/actuator/info",
+    "category": "debug",
+    "severity": "low",
+    "expect": "json",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/actuator/beans",
+    "category": "debug",
+    "severity": "low",
+    "expect": "json",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/actuator/conditions",
+    "category": "debug",
+    "severity": "low",
+    "expect": "json",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/actuator/scheduledtasks",
+    "category": "debug",
+    "severity": "low",
+    "expect": "json",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/actuator/prometheus",
+    "category": "debug",
+    "severity": "low",
+    "expect": "text",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/actuator/env/",
+    "category": "debug",
+    "severity": "medium",
+    "expect": "json",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/actuator/health/liveness",
+    "category": "debug",
+    "severity": "low",
+    "expect": "json",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/metrics",
+    "category": "debug",
+    "severity": "low",
+    "expect": "text",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/health",
+    "category": "debug",
+    "severity": "low",
+    "expect": "json",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/healthz",
+    "category": "debug",
+    "severity": "low",
+    "expect": "json",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/ready",
+    "category": "debug",
+    "severity": "low",
+    "expect": "json",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/live",
+    "category": "debug",
+    "severity": "low",
+    "expect": "json",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/status",
+    "category": "debug",
+    "severity": "low",
+    "expect": "html",
+    "max_bytes": 150000,
+    "method": "GET"
+  },
+  {
+    "path": "/version",
+    "category": "debug",
+    "severity": "low",
+    "expect": "json",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/trace",
+    "category": "debug",
+    "severity": "low",
+    "expect": "html",
+    "max_bytes": 150000,
+    "method": "GET"
+  },
+  {
+    "path": "/threaddump",
+    "category": "debug",
+    "severity": "medium",
+    "expect": "text",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/heapdump",
+    "category": "debug",
+    "severity": "medium",
+    "expect": "binary",
+    "max_bytes": 0,
+    "method": "HEAD"
+  },
+  {
+    "path": "/debug/vars",
+    "category": "debug",
+    "severity": "medium",
+    "expect": "json",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/debug/pprof",
+    "category": "debug",
+    "severity": "medium",
+    "expect": "html",
+    "max_bytes": 150000,
+    "method": "GET"
+  },
+  {
+    "path": "/debug/pprof/goroutine",
+    "category": "debug",
+    "severity": "medium",
+    "expect": "text",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/api/debug/vars",
+    "category": "debug",
+    "severity": "medium",
+    "expect": "json",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/jolokia/list",
+    "category": "debug",
+    "severity": "medium",
+    "expect": "json",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/h2-console/",
+    "category": "debug",
+    "severity": "low",
+    "expect": "html",
+    "max_bytes": 150000,
+    "method": "GET"
+  },
+  {
+    "path": "/console",
+    "category": "debug",
+    "severity": "low",
+    "expect": "html",
+    "max_bytes": 150000,
+    "method": "GET"
+  },
+  {
+    "path": "/elmah.axd",
+    "category": "debug",
+    "severity": "medium",
+    "expect": "html",
+    "max_bytes": 150000,
+    "method": "GET"
+  },
+  {
+    "path": "/trace.axd",
+    "category": "debug",
+    "severity": "medium",
+    "expect": "html",
+    "max_bytes": 150000,
+    "method": "GET"
+  },
+  {
+    "path": "/__debug__/",
+    "category": "debug",
+    "severity": "medium",
+    "expect": "html",
+    "max_bytes": 150000,
+    "method": "GET"
+  },
+  {
+    "path": "/test.php",
+    "category": "debug",
+    "severity": "low",
+    "expect": "html",
+    "max_bytes": 150000,
+    "method": "GET"
+  },
+  {
+    "path": "/debug.html",
+    "category": "debug",
+    "severity": "low",
+    "expect": "html",
+    "max_bytes": 150000,
+    "method": "GET"
+  },
+  {
+    "path": "/swagger.json",
+    "category": "api_docs",
+    "severity": "informational",
+    "expect": "json",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/openapi.json",
+    "category": "api_docs",
+    "severity": "informational",
+    "expect": "json",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/swagger.yaml",
+    "category": "api_docs",
+    "severity": "informational",
+    "expect": "yaml",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/swagger-ui.html",
+    "category": "api_docs",
+    "severity": "informational",
+    "expect": "html",
+    "max_bytes": 150000,
+    "method": "GET"
+  },
+  {
+    "path": "/swagger-ui",
+    "category": "api_docs",
+    "severity": "informational",
+    "expect": "html",
+    "max_bytes": 150000,
+    "method": "GET"
+  },
+  {
+    "path": "/openapi.yaml",
+    "category": "api_docs",
+    "severity": "informational",
+    "expect": "yaml",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/api-docs",
+    "category": "api_docs",
+    "severity": "informational",
+    "expect": "json",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/api/docs",
+    "category": "api_docs",
+    "severity": "informational",
+    "expect": "html",
+    "max_bytes": 150000,
+    "method": "GET"
+  },
+  {
+    "path": "/api/v1/swagger.json",
+    "category": "api_docs",
+    "severity": "informational",
+    "expect": "json",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/redoc",
+    "category": "api_docs",
+    "severity": "informational",
+    "expect": "html",
+    "max_bytes": 150000,
+    "method": "GET"
+  },
+  {
+    "path": "/redoc.html",
+    "category": "api_docs",
+    "severity": "informational",
+    "expect": "html",
+    "max_bytes": 150000,
+    "method": "GET"
+  },
+  {
+    "path": "/graphql",
+    "category": "api_docs",
+    "severity": "low",
+    "expect": "json",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/graphiql",
+    "category": "api_docs",
+    "severity": "low",
+    "expect": "html",
+    "max_bytes": 150000,
+    "method": "GET"
+  },
+  {
+    "path": "/playground",
+    "category": "api_docs",
+    "severity": "low",
+    "expect": "html",
+    "max_bytes": 150000,
+    "method": "GET"
+  },
+  {
+    "path": "/api-docs.json",
+    "category": "api_docs",
+    "severity": "informational",
+    "expect": "json",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/v2/api-docs",
+    "category": "api_docs",
+    "severity": "informational",
+    "expect": "json",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/v3/api-docs",
+    "category": "api_docs",
+    "severity": "informational",
+    "expect": "json",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/swagger/v1/swagger.json",
+    "category": "api_docs",
+    "severity": "informational",
+    "expect": "json",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/openapi/v1.json",
+    "category": "api_docs",
+    "severity": "informational",
+    "expect": "json",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/docs/openapi.json",
+    "category": "api_docs",
+    "severity": "informational",
+    "expect": "json",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/api/swagger.json",
+    "category": "api_docs",
+    "severity": "informational",
+    "expect": "json",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/api/v2/swagger.json",
+    "category": "api_docs",
+    "severity": "informational",
+    "expect": "json",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/apidocs",
+    "category": "api_docs",
+    "severity": "informational",
+    "expect": "html",
+    "max_bytes": 150000,
+    "method": "GET"
+  },
+  {
+    "path": "/swagger-resources",
+    "category": "api_docs",
+    "severity": "low",
+    "expect": "json",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/api/graphql",
+    "category": "api_docs",
+    "severity": "low",
+    "expect": "json",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/graphql/schema",
+    "category": "api_docs",
+    "severity": "low",
+    "expect": "json",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/docs/api.json",
+    "category": "api_docs",
+    "severity": "informational",
+    "expect": "json",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/.well-known/openapi.json",
+    "category": "api_docs",
+    "severity": "informational",
+    "expect": "json",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/.git/config",
+    "category": "version_control",
+    "severity": "high",
+    "expect": "git",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/.git/HEAD",
+    "category": "version_control",
+    "severity": "high",
+    "expect": "git",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/.git/index",
+    "category": "version_control",
+    "severity": "high",
+    "expect": "git",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/.git/",
+    "category": "version_control",
+    "severity": "medium",
+    "expect": "html",
+    "max_bytes": 150000,
+    "method": "GET"
+  },
+  {
+    "path": "/.git/logs/HEAD",
+    "category": "version_control",
+    "severity": "high",
+    "expect": "git",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/.git/refs/heads/main",
+    "category": "version_control",
+    "severity": "high",
+    "expect": "git",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/.git/packed-refs",
+    "category": "version_control",
+    "severity": "high",
+    "expect": "git",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/.git/refs/heads/master",
+    "category": "version_control",
+    "severity": "high",
+    "expect": "git",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/.git/description",
+    "category": "version_control",
+    "severity": "medium",
+    "expect": "git",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/.git/COMMIT_EDITMSG",
+    "category": "version_control",
+    "severity": "medium",
+    "expect": "git",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/.git/objects/info/packs",
+    "category": "version_control",
+    "severity": "medium",
+    "expect": "git",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/.git/info/refs",
+    "category": "version_control",
+    "severity": "high",
+    "expect": "git",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/.git/logs/refs/heads/main",
+    "category": "version_control",
+    "severity": "medium",
+    "expect": "git",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/.git/config.bak",
+    "category": "version_control",
+    "severity": "high",
+    "expect": "git",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/.svn/entries",
+    "category": "version_control",
+    "severity": "high",
+    "expect": "text",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/.svn/wc.db",
+    "category": "version_control",
+    "severity": "medium",
+    "expect": "binary",
+    "max_bytes": 0,
+    "method": "HEAD"
+  },
+  {
+    "path": "/.svn/",
+    "category": "version_control",
+    "severity": "medium",
+    "expect": "html",
+    "max_bytes": 150000,
+    "method": "GET"
+  },
+  {
+    "path": "/.hg/requires",
+    "category": "version_control",
+    "severity": "medium",
+    "expect": "text",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/.hg/hgrc",
+    "category": "version_control",
+    "severity": "medium",
+    "expect": "text",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/.hg/",
+    "category": "version_control",
+    "severity": "medium",
+    "expect": "html",
+    "max_bytes": 150000,
+    "method": "GET"
+  },
+  {
+    "path": "/.bzr/branch-format",
+    "category": "version_control",
+    "severity": "medium",
+    "expect": "text",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/.bzr/",
+    "category": "version_control",
+    "severity": "medium",
+    "expect": "html",
+    "max_bytes": 150000,
+    "method": "GET"
+  },
+  {
+    "path": "/CVS/Entries",
+    "category": "version_control",
+    "severity": "medium",
+    "expect": "text",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/Dockerfile",
+    "category": "infrastructure",
+    "severity": "low",
+    "expect": "dockerfile",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/docker-compose.yml",
+    "category": "infrastructure",
+    "severity": "low",
+    "expect": "yaml",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/docker-compose.yaml",
+    "category": "infrastructure",
+    "severity": "low",
+    "expect": "yaml",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/Dockerfile.dev",
+    "category": "infrastructure",
+    "severity": "low",
+    "expect": "dockerfile",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/Dockerfile.prod",
+    "category": "infrastructure",
+    "severity": "low",
+    "expect": "dockerfile",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/kubeconfig",
+    "category": "infrastructure",
+    "severity": "high",
+    "expect": "yaml",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/.kube/config",
+    "category": "infrastructure",
+    "severity": "high",
+    "expect": "yaml",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/docker-compose.override.yml",
+    "category": "infrastructure",
+    "severity": "low",
+    "expect": "yaml",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/docker-compose.prod.yml",
+    "category": "infrastructure",
+    "severity": "low",
+    "expect": "yaml",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/docker-compose.ci.yml",
+    "category": "infrastructure",
+    "severity": "low",
+    "expect": "yaml",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/deployment.yaml",
+    "category": "infrastructure",
+    "severity": "medium",
+    "expect": "yaml",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/service.yaml",
+    "category": "infrastructure",
+    "severity": "medium",
+    "expect": "yaml",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/ingress.yaml",
+    "category": "infrastructure",
+    "severity": "medium",
+    "expect": "yaml",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/chart.yaml",
+    "category": "infrastructure",
+    "severity": "low",
+    "expect": "yaml",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/values.yaml",
+    "category": "infrastructure",
+    "severity": "low",
+    "expect": "yaml",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/helm/values.yaml",
+    "category": "infrastructure",
+    "severity": "low",
+    "expect": "yaml",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/charts/values.yaml",
+    "category": "infrastructure",
+    "severity": "low",
+    "expect": "yaml",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/k8s/deployment.yaml",
+    "category": "infrastructure",
+    "severity": "medium",
+    "expect": "yaml",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/terraform.tfstate",
+    "category": "infrastructure",
+    "severity": "high",
+    "expect": "json",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/terraform.tfstate.backup",
+    "category": "infrastructure",
+    "severity": "high",
+    "expect": "json",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/main.tf",
+    "category": "infrastructure",
+    "severity": "medium",
+    "expect": "text",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/variables.tf",
+    "category": "infrastructure",
+    "severity": "medium",
+    "expect": "text",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/ansible/inventory",
+    "category": "infrastructure",
+    "severity": "medium",
+    "expect": "config",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/inventory.ini",
+    "category": "infrastructure",
+    "severity": "medium",
+    "expect": "config",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/playbook.yml",
+    "category": "infrastructure",
+    "severity": "medium",
+    "expect": "yaml",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/cloudformation.yml",
+    "category": "infrastructure",
+    "severity": "medium",
+    "expect": "yaml",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/cloudformation.yaml",
+    "category": "infrastructure",
+    "severity": "medium",
+    "expect": "yaml",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/serverless.yml",
+    "category": "infrastructure",
+    "severity": "medium",
+    "expect": "yaml",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/skaffold.yaml",
+    "category": "infrastructure",
+    "severity": "low",
+    "expect": "yaml",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/.dockerignore",
+    "category": "infrastructure",
+    "severity": "low",
+    "expect": "text",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/task-definition.json",
+    "category": "infrastructure",
+    "severity": "low",
+    "expect": "json",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/ecs-task-definition.json",
+    "category": "infrastructure",
+    "severity": "low",
+    "expect": "json",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/.helmignore",
+    "category": "infrastructure",
+    "severity": "low",
+    "expect": "text",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/backup.zip",
+    "category": "backups",
+    "severity": "medium",
+    "expect": "archive",
+    "max_bytes": 0,
+    "method": "HEAD"
+  },
+  {
+    "path": "/backup.tar",
+    "category": "backups",
+    "severity": "medium",
+    "expect": "archive",
+    "max_bytes": 0,
+    "method": "HEAD"
+  },
+  {
+    "path": "/backup.tar.gz",
+    "category": "backups",
+    "severity": "medium",
+    "expect": "archive",
+    "max_bytes": 0,
+    "method": "HEAD"
+  },
+  {
+    "path": "/backup.tgz",
+    "category": "backups",
+    "severity": "medium",
+    "expect": "archive",
+    "max_bytes": 0,
+    "method": "HEAD"
+  },
+  {
+    "path": "/backup.sql",
+    "category": "backups",
+    "severity": "high",
+    "expect": "sql",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/database.sql",
+    "category": "backups",
+    "severity": "high",
+    "expect": "sql",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/dump.sql",
+    "category": "backups",
+    "severity": "high",
+    "expect": "sql",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/db.sql",
+    "category": "backups",
+    "severity": "high",
+    "expect": "sql",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/website.zip",
+    "category": "backups",
+    "severity": "medium",
+    "expect": "archive",
+    "max_bytes": 0,
+    "method": "HEAD"
+  },
+  {
+    "path": "/site.zip",
+    "category": "backups",
+    "severity": "medium",
+    "expect": "archive",
+    "max_bytes": 0,
+    "method": "HEAD"
+  },
+  {
+    "path": "/old.zip",
+    "category": "backups",
+    "severity": "medium",
+    "expect": "archive",
+    "max_bytes": 0,
+    "method": "HEAD"
+  },
+  {
+    "path": "/www.zip",
+    "category": "backups",
+    "severity": "medium",
+    "expect": "archive",
+    "max_bytes": 0,
+    "method": "HEAD"
+  },
+  {
+    "path": "/logs.zip",
+    "category": "backups",
+    "severity": "medium",
+    "expect": "archive",
+    "max_bytes": 0,
+    "method": "HEAD"
+  },
+  {
+    "path": "/source.zip",
+    "category": "backups",
+    "severity": "medium",
+    "expect": "archive",
+    "max_bytes": 0,
+    "method": "HEAD"
+  },
+  {
+    "path": "/source.tar.gz",
+    "category": "backups",
+    "severity": "medium",
+    "expect": "archive",
+    "max_bytes": 0,
+    "method": "HEAD"
+  },
+  {
+    "path": "/www.tar.gz",
+    "category": "backups",
+    "severity": "medium",
+    "expect": "archive",
+    "max_bytes": 0,
+    "method": "HEAD"
+  },
+  {
+    "path": "/backup.rar",
+    "category": "backups",
+    "severity": "medium",
+    "expect": "archive",
+    "max_bytes": 0,
+    "method": "HEAD"
+  },
+  {
+    "path": "/db.tar.gz",
+    "category": "backups",
+    "severity": "medium",
+    "expect": "archive",
+    "max_bytes": 0,
+    "method": "HEAD"
+  },
+  {
+    "path": "/export.sql",
+    "category": "backups",
+    "severity": "high",
+    "expect": "sql",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/mysql.sql",
+    "category": "backups",
+    "severity": "high",
+    "expect": "sql",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/postgres.sql",
+    "category": "backups",
+    "severity": "high",
+    "expect": "sql",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/2024.zip",
+    "category": "backups",
+    "severity": "medium",
+    "expect": "archive",
+    "max_bytes": 0,
+    "method": "HEAD"
+  },
+  {
+    "path": "/wwwroot.zip",
+    "category": "backups",
+    "severity": "medium",
+    "expect": "archive",
+    "max_bytes": 0,
+    "method": "HEAD"
+  },
+  {
+    "path": "/backup-2024.zip",
+    "category": "backups",
+    "severity": "medium",
+    "expect": "archive",
+    "max_bytes": 0,
+    "method": "HEAD"
+  },
+  {
+    "path": "/app.zip",
+    "category": "backups",
+    "severity": "medium",
+    "expect": "archive",
+    "max_bytes": 0,
+    "method": "HEAD"
+  },
+  {
+    "path": "/app.tar.gz",
+    "category": "backups",
+    "severity": "medium",
+    "expect": "archive",
+    "max_bytes": 0,
+    "method": "HEAD"
+  },
+  {
+    "path": "/backup.7z",
+    "category": "backups",
+    "severity": "medium",
+    "expect": "archive",
+    "max_bytes": 0,
+    "method": "HEAD"
+  },
+  {
+    "path": "/data.sql",
+    "category": "backups",
+    "severity": "high",
+    "expect": "sql",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/prod.sql",
+    "category": "backups",
+    "severity": "high",
+    "expect": "sql",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/public.zip",
+    "category": "backups",
+    "severity": "medium",
+    "expect": "archive",
+    "max_bytes": 0,
+    "method": "HEAD"
+  },
+  {
+    "path": "/html.zip",
+    "category": "backups",
+    "severity": "medium",
+    "expect": "archive",
+    "max_bytes": 0,
+    "method": "HEAD"
+  },
+  {
+    "path": "/files.zip",
+    "category": "backups",
+    "severity": "medium",
+    "expect": "archive",
+    "max_bytes": 0,
+    "method": "HEAD"
+  },
+  {
+    "path": "/backup.sql.gz",
+    "category": "backups",
+    "severity": "medium",
+    "expect": "archive",
+    "max_bytes": 0,
+    "method": "HEAD"
+  },
+  {
+    "path": "/backups/",
+    "category": "backups",
+    "severity": "medium",
+    "expect": "html",
+    "max_bytes": 150000,
+    "method": "GET"
+  },
+  {
+    "path": "/backup/db.sql",
+    "category": "backups",
+    "severity": "high",
+    "expect": "sql",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/composer.lock",
+    "category": "dependencies",
+    "severity": "low",
+    "expect": "lockfile",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/package-lock.json",
+    "category": "dependencies",
+    "severity": "low",
+    "expect": "lockfile",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/yarn.lock",
+    "category": "dependencies",
+    "severity": "low",
+    "expect": "lockfile",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/pnpm-lock.yaml",
+    "category": "dependencies",
+    "severity": "low",
+    "expect": "lockfile",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/Gemfile.lock",
+    "category": "dependencies",
+    "severity": "low",
+    "expect": "lockfile",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/requirements.txt",
+    "category": "dependencies",
+    "severity": "low",
+    "expect": "lockfile",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/Pipfile.lock",
+    "category": "dependencies",
+    "severity": "low",
+    "expect": "lockfile",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/Cargo.lock",
+    "category": "dependencies",
+    "severity": "low",
+    "expect": "lockfile",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/go.sum",
+    "category": "dependencies",
+    "severity": "low",
+    "expect": "lockfile",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/composer.json",
+    "category": "dependencies",
+    "severity": "low",
+    "expect": "json",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/package.json",
+    "category": "dependencies",
+    "severity": "low",
+    "expect": "json",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/Jenkinsfile",
+    "category": "dependencies",
+    "severity": "low",
+    "expect": "text",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/.gitlab-ci.yml",
+    "category": "dependencies",
+    "severity": "low",
+    "expect": "yaml",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/.github/workflows",
+    "category": "dependencies",
+    "severity": "low",
+    "expect": "text",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/.github/workflows/ci.yml",
+    "category": "dependencies",
+    "severity": "low",
+    "expect": "yaml",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/bitbucket-pipelines.yml",
+    "category": "dependencies",
+    "severity": "low",
+    "expect": "yaml",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/circle.yml",
+    "category": "dependencies",
+    "severity": "low",
+    "expect": "yaml",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/.travis.yml",
+    "category": "dependencies",
+    "severity": "low",
+    "expect": "yaml",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/.circleci/config.yml",
+    "category": "dependencies",
+    "severity": "low",
+    "expect": "yaml",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/azure-pipelines.yml",
+    "category": "dependencies",
+    "severity": "low",
+    "expect": "yaml",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/go.mod",
+    "category": "dependencies",
+    "severity": "low",
+    "expect": "lockfile",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/Pipfile",
+    "category": "dependencies",
+    "severity": "low",
+    "expect": "lockfile",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/pyproject.toml",
+    "category": "dependencies",
+    "severity": "low",
+    "expect": "text",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/setup.py",
+    "category": "dependencies",
+    "severity": "low",
+    "expect": "text",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/pom.xml",
+    "category": "dependencies",
+    "severity": "low",
+    "expect": "xml",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/build.gradle",
+    "category": "dependencies",
+    "severity": "low",
+    "expect": "text",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/.drone.yml",
+    "category": "dependencies",
+    "severity": "low",
+    "expect": "yaml",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/.github/workflows/deploy.yml",
+    "category": "dependencies",
+    "severity": "low",
+    "expect": "yaml",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/cloudbuild.yaml",
+    "category": "dependencies",
+    "severity": "low",
+    "expect": "yaml",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/.gitmodules",
+    "category": "dependencies",
+    "severity": "low",
+    "expect": "text",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/Gemfile",
+    "category": "dependencies",
+    "severity": "low",
+    "expect": "lockfile",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/composer.lock.bak",
+    "category": "dependencies",
+    "severity": "low",
+    "expect": "lockfile",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/README.md",
+    "category": "metadata",
+    "severity": "informational",
+    "expect": "text",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/CHANGELOG.md",
+    "category": "metadata",
+    "severity": "informational",
+    "expect": "text",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/LICENSE",
+    "category": "metadata",
+    "severity": "informational",
+    "expect": "text",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/sitemap.xml",
+    "category": "metadata",
+    "severity": "informational",
+    "expect": "xml",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/robots.txt",
+    "category": "metadata",
+    "severity": "informational",
+    "expect": "text",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/.DS_Store",
+    "category": "metadata",
+    "severity": "low",
+    "expect": "binary",
+    "max_bytes": 60000,
+    "method": "GET"
+  },
+  {
+    "path": "/security.txt",
+    "category": "metadata",
+    "severity": "informational",
+    "expect": "text",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/.well-known/security.txt",
+    "category": "metadata",
+    "severity": "informational",
+    "expect": "text",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/humans.txt",
+    "category": "metadata",
+    "severity": "informational",
+    "expect": "text",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/manifest.json",
+    "category": "metadata",
+    "severity": "informational",
+    "expect": "json",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/site.webmanifest",
+    "category": "metadata",
+    "severity": "informational",
+    "expect": "json",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/asset-manifest.json",
+    "category": "metadata",
+    "severity": "informational",
+    "expect": "json",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/web.config.bak",
+    "category": "metadata",
+    "severity": "high",
+    "expect": "xml",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/.htaccess",
+    "category": "metadata",
+    "severity": "low",
+    "expect": "text",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/.htpasswd",
+    "category": "metadata",
+    "severity": "high",
+    "expect": "text",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/crossdomain.xml",
+    "category": "metadata",
+    "severity": "low",
+    "expect": "xml",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/.editorconfig",
+    "category": "metadata",
+    "severity": "informational",
+    "expect": "text",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/.eslintrc",
+    "category": "metadata",
+    "severity": "informational",
+    "expect": "text",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/tsconfig.json",
+    "category": "metadata",
+    "severity": "informational",
+    "expect": "json",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/phpunit.xml",
+    "category": "metadata",
+    "severity": "informational",
+    "expect": "xml",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/.php_cs",
+    "category": "metadata",
+    "severity": "informational",
+    "expect": "text",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/.gitignore",
+    "category": "metadata",
+    "severity": "informational",
+    "expect": "text",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/.npmignore",
+    "category": "metadata",
+    "severity": "informational",
+    "expect": "text",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/TODO.md",
+    "category": "metadata",
+    "severity": "informational",
+    "expect": "text",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/INSTALL.md",
+    "category": "metadata",
+    "severity": "informational",
+    "expect": "text",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/readme.txt",
+    "category": "metadata",
+    "severity": "informational",
+    "expect": "text",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/CHANGELOG.txt",
+    "category": "metadata",
+    "severity": "informational",
+    "expect": "text",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/composer.json.bak",
+    "category": "metadata",
+    "severity": "low",
+    "expect": "json",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/package.json.bak",
+    "category": "metadata",
+    "severity": "low",
+    "expect": "json",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/.well-known/change-password",
+    "category": "metadata",
+    "severity": "informational",
+    "expect": "html",
+    "max_bytes": 150000,
+    "method": "GET"
+  },
+  {
+    "path": "/ads.txt",
+    "category": "metadata",
+    "severity": "informational",
+    "expect": "text",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/.well-known/assetlinks.json",
+    "category": "metadata",
+    "severity": "informational",
+    "expect": "json",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/.well-known/apple-app-site-association",
+    "category": "metadata",
+    "severity": "informational",
+    "expect": "json",
+    "max_bytes": 200000,
+    "method": "GET"
+  },
+  {
+    "path": "/version.txt",
+    "category": "metadata",
+    "severity": "informational",
+    "expect": "text",
+    "max_bytes": 100000,
+    "method": "GET"
+  },
+  {
+    "path": "/changelog",
+    "category": "metadata",
+    "severity": "informational",
+    "expect": "html",
+    "max_bytes": 150000,
+    "method": "GET"
+  }
+]

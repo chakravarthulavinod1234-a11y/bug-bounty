@@ -1,0 +1,124 @@
+{
+  "_meta": {
+    "name": "Authentication & authorization disclosure rules",
+    "version": "1.0.0",
+    "consumer": "scanner/phases/phase07_auth_disclosure",
+    "notes": "Phase 7 is anonymous-only by default. 'endpoints' is probed with plain GET requests; a 200 that returns identity data is the interesting case, 401/403 is normal and is not a finding."
+  },
+  "endpoints": [
+    {"path": "/api/v1/me", "label": "current user (v1)", "expect": "user_object", "priority": 1},
+    {"path": "/api/me", "label": "current user", "expect": "user_object", "priority": 2},
+    {"path": "/api/v1/user", "label": "user (v1)", "expect": "user_object", "priority": 3},
+    {"path": "/api/user", "label": "user", "expect": "user_object", "priority": 4},
+    {"path": "/api/whoami", "label": "whoami", "expect": "identity", "priority": 2},
+    {"path": "/api/auth/me", "label": "auth current user", "expect": "user_object", "priority": 3},
+    {"path": "/api/session", "label": "session", "expect": "session_object", "priority": 3},
+    {"path": "/api/profile", "label": "profile", "expect": "user_object", "priority": 3},
+    {"path": "/api/account", "label": "account", "expect": "account_object", "priority": 3},
+    {"path": "/api/v1/account", "label": "account (v1)", "expect": "account_object", "priority": 3},
+    {"path": "/api/v1/profile", "label": "profile (v1)", "expect": "user_object", "priority": 4},
+    {"path": "/api/v1/session", "label": "session (v1)", "expect": "session_object", "priority": 4},
+    {"path": "/api/v1/tenant/settings", "label": "tenant settings", "expect": "tenant_object", "priority": 2},
+    {"path": "/api/v1/users/1", "label": "user record 1", "expect": "user_object", "priority": 1},
+    {"path": "/api/v1/users/2", "label": "user record 2", "expect": "user_object", "priority": 2},
+    {"path": "/api/users/1", "label": "user record 1 (unversioned)", "expect": "user_object", "priority": 4},
+    {"path": "/api/users", "label": "user collection", "expect": "collection", "priority": 4},
+    {"path": "/api/v1/users", "label": "user collection (v1)", "expect": "collection", "priority": 4},
+    {"path": "/me", "label": "me", "expect": "user_object", "priority": 4},
+    {"path": "/account", "label": "account", "expect": "account_object", "priority": 4},
+    {"path": "/profile", "label": "profile", "expect": "user_object", "priority": 4},
+    {"path": "/user", "label": "user", "expect": "user_object", "priority": 5}
+  ],
+  "pii_fields": [
+    {"field": "email", "label": "email address", "severity": "medium", "cwe": ["CWE-200", "CWE-359"]},
+    {"field": "phone", "label": "phone number", "severity": "medium", "cwe": ["CWE-200", "CWE-359"]},
+    {"field": "phone_number", "label": "phone number", "severity": "medium", "cwe": ["CWE-200", "CWE-359"]},
+    {"field": "mobile", "label": "mobile number", "severity": "medium", "cwe": ["CWE-200", "CWE-359"]},
+    {"field": "name", "label": "full name", "severity": "low", "cwe": ["CWE-200", "CWE-359"]},
+    {"field": "full_name", "label": "full name", "severity": "low", "cwe": ["CWE-200", "CWE-359"]},
+    {"field": "first_name", "label": "given name", "severity": "low", "cwe": ["CWE-200", "CWE-359"]},
+    {"field": "last_name", "label": "family name", "severity": "low", "cwe": ["CWE-200", "CWE-359"]},
+    {"field": "address", "label": "postal address", "severity": "medium", "cwe": ["CWE-200", "CWE-359"]},
+    {"field": "street", "label": "street address", "severity": "medium", "cwe": ["CWE-200", "CWE-359"]},
+    {"field": "date_of_birth", "label": "date of birth", "severity": "medium", "cwe": ["CWE-200", "CWE-359"]},
+    {"field": "dob", "label": "date of birth", "severity": "medium", "cwe": ["CWE-200", "CWE-359"]},
+    {"field": "ssn", "label": "US social security number", "severity": "high", "cwe": ["CWE-200", "CWE-359"]},
+    {"field": "ssn_last4", "label": "last four digits of the SSN", "severity": "medium", "cwe": ["CWE-200", "CWE-359"]},
+    {"field": "tax_id", "label": "tax identifier", "severity": "medium", "cwe": ["CWE-200", "CWE-359"]},
+    {"field": "national_id", "label": "national identifier", "severity": "medium", "cwe": ["CWE-200", "CWE-359"]},
+    {"field": "card_last4", "label": "last four digits of a payment card", "severity": "medium", "cwe": ["CWE-200", "CWE-359"]},
+    {"field": "card_number", "label": "payment card number", "severity": "high", "cwe": ["CWE-200", "CWE-359"]},
+    {"field": "iban", "label": "bank account number", "severity": "medium", "cwe": ["CWE-200", "CWE-359"]},
+    {"field": "balance", "label": "account balance", "severity": "medium", "cwe": ["CWE-200", "CWE-359"]},
+    {"field": "account_number", "label": "account number", "severity": "medium", "cwe": ["CWE-200", "CWE-359"]},
+    {"field": "ip", "label": "client IP address", "severity": "low", "cwe": ["CWE-200", "CWE-359"]},
+    {"field": "ip_address", "label": "client IP address", "severity": "low", "cwe": ["CWE-200", "CWE-359"]},
+    {"field": "last_login", "label": "last login timestamp", "severity": "low", "cwe": ["CWE-200"]},
+    {"field": "password_hash", "label": "password hash", "severity": "high", "cwe": ["CWE-200", "CWE-916"]},
+    {"field": "api_key", "label": "API key", "severity": "high", "cwe": ["CWE-200", "CWE-522"]}
+  ],
+  "identifier_fields": [
+    {"field": "internal_notes", "label": "internal notes about the customer", "severity": "low", "cwe": ["CWE-200"]},
+    {"field": "notes", "label": "internal notes", "severity": "informational", "cwe": ["CWE-200"]},
+    {"field": "debug", "label": "debug object", "severity": "low", "cwe": ["CWE-200", "CWE-489"]},
+    {"field": "tenant_id", "label": "tenant identifier", "severity": "low", "cwe": ["CWE-200"]},
+    {"field": "tenant", "label": "tenant identifier", "severity": "low", "cwe": ["CWE-200"]},
+    {"field": "account_id", "label": "account identifier", "severity": "low", "cwe": ["CWE-200"]},
+    {"field": "org_id", "label": "organisation identifier", "severity": "low", "cwe": ["CWE-200"]},
+    {"field": "customer_id", "label": "customer identifier", "severity": "low", "cwe": ["CWE-200"]},
+    {"field": "organization_id", "label": "organisation identifier", "severity": "low", "cwe": ["CWE-200"]},
+    {"field": "roles", "label": "role list", "severity": "low", "cwe": ["CWE-200"]},
+    {"field": "role", "label": "role name", "severity": "informational", "cwe": ["CWE-200"]},
+    {"field": "permissions", "label": "permission list", "severity": "low", "cwe": ["CWE-200"]},
+    {"field": "scopes", "label": "OAuth scope list", "severity": "informational", "cwe": ["CWE-200"]},
+    {"field": "is_admin", "label": "administrator flag", "severity": "low", "cwe": ["CWE-200"]},
+    {"field": "is_superuser", "label": "superuser flag", "severity": "low", "cwe": ["CWE-200"]},
+    {"field": "admin", "label": "administrator flag", "severity": "informational", "cwe": ["CWE-200"]},
+    {"field": "session_id", "label": "session identifier", "severity": "low", "cwe": ["CWE-200", "CWE-539"]},
+    {"field": "internal_host", "label": "internal hostname", "severity": "low", "cwe": ["CWE-200"]},
+    {"field": "backend", "label": "backend hostname", "severity": "informational", "cwe": ["CWE-200"]},
+    {"field": "environment", "label": "environment name", "severity": "informational", "cwe": ["CWE-200"]}
+  ],
+  "role_downgrade_guard": {
+    "note": "Phase 7 never claims an authorization bypass. Fields that merely reveal the model are informational/low; a NEEDS_MANUAL IDOR/BOLA candidate is raised only when a sequential identifier appears together with a link to the same object."
+  },
+  "cookie_rules": {
+    "session_name_regex": "(?i)(sess|session|sid|auth|jwt|token|remember|login)",
+    "missing_secure_severity": "low",
+    "missing_httponly_severity": "low",
+    "samesite_none_without_secure_severity": "medium",
+    "missing_samesite_severity": "informational",
+    "path_root_note": "A Path=/ cookie is normal; only overly broad Domain= scopes are reported.",
+    "cwe": {
+      "missing_secure": ["CWE-614", "CWE-319"],
+      "missing_httponly": ["CWE-1004", "CWE-79"],
+      "samesite_none_without_secure": ["CWE-1275"],
+      "missing_samesite": ["CWE-1275"],
+      "jwt_cookie": ["CWE-539"],
+      "sequential_id": ["CWE-330"]
+    },
+    "remediation": "Set Secure and HttpOnly on every session cookie, use SameSite=Lax (or Strict), and use a high-entropy opaque session identifier rather than a JWT or a sequential value."
+  },
+  "jwt_claims_of_interest": [
+    "role", "roles", "scope", "scopes", "admin", "is_admin", "isAdmin", "superuser",
+    "tenant", "tenant_id", "tid", "org", "org_id", "account_id", "customer_id",
+    "permissions", "groups", "email", "sub", "uid", "user_id", "iss", "aud", "exp", "iat", "nbf"
+  ],
+  "jwt_privileged_values": ["admin", "superuser", "root", "owner", "administrator", "staff", "internal"],
+  "session_metadata_fields": [
+    "session_id", "sessionId", "session", "sid", "X-Session-Id", "X-SessionId", "jsessionid", "phpsessid"
+  ],
+  "id_reference_patterns": {
+    "numeric_path_id": "/(?:users|accounts|orders|invoices|customers|profiles|tenants|orgs|documents)/\\d+",
+    "collection_of_sequential_ids": "sequential"
+  },
+  "auth_accounts_option": {
+    "key": "auth_accounts",
+    "note": "Optional owner-supplied accounts: {\"auth_accounts\": [{\"label\": \"user\", \"headers\": {\"Authorization\": \"Bearer ...\"}}]}. Only used to compare response bodies; never to attack another user's object.",
+    "max_endpoints_per_account": 8
+  },
+  "request_budget": {
+    "max_probes_per_origin": 12,
+    "max_optional_account_endpoints": 8
+  }
+}

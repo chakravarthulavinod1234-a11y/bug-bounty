@@ -1,0 +1,221 @@
+{
+  "max_requests": 20,
+  "max_github_calls": 12,
+  "max_registry_calls": 8,
+  "max_secondary_calls": 3,
+  "per_host_cap": 3,
+  "max_bytes": 300000,
+  "retries": 0,
+  "github_per_page": 5,
+  "user_agent": "NexusSecurityScanner/1.0 (+authorized security assessment)",
+  "sources": [
+    {
+      "id": "github_api",
+      "name": "GitHub REST API",
+      "kind": "code_host",
+      "base_url": "https://api.github.com",
+      "requires_token": false,
+      "optional_token_setting": "github_token",
+      "auth_header": "Authorization",
+      "auth_scheme": "Bearer",
+      "accept": "application/vnd.github+json",
+      "api_version": "2022-11-28",
+      "cap": 12,
+      "endpoints": {
+        "rate_limit": "/rate_limit",
+        "org": "/orgs/{org}",
+        "org_repos": "/orgs/{org}/repos?per_page={per_page}&sort=updated",
+        "user_repos": "/users/{org}/repos?per_page={per_page}&sort=updated",
+        "search_repos": "/search/repositories?q={query}&per_page={per_page}",
+        "search_code": "/search/code?q={query}&per_page={per_page}",
+        "repo_root": "/repos/{owner}/{repo}/contents/",
+        "repo_releases": "/repos/{owner}/{repo}/releases?per_page=3",
+        "repo_file": "/repos/{owner}/{repo}/contents/{path}"
+      },
+      "limitations": [
+        "GitHub code search requires a token",
+        "unauthenticated GitHub API is rate limited to 60 requests/hour"
+      ]
+    },
+    {
+      "id": "gitlab",
+      "name": "GitLab.com API",
+      "kind": "code_host",
+      "base_url": "https://gitlab.com/api/v4",
+      "requires_token": false,
+      "cap": 2,
+      "endpoints": {
+        "projects": "/projects?search={query}&per_page=5&order_by=last_activity_at"
+      }
+    },
+    {
+      "id": "bitbucket",
+      "name": "Bitbucket.org API",
+      "kind": "code_host",
+      "base_url": "https://api.bitbucket.org/2.0",
+      "requires_token": false,
+      "cap": 1,
+      "endpoints": {
+        "repositories": "/repositories?q=name~\"{query}\"&pagelen=5"
+      }
+    },
+    {
+      "id": "crt_sh",
+      "name": "crt.sh certificate transparency",
+      "kind": "certificate",
+      "base_url": "https://crt.sh",
+      "requires_token": false,
+      "cap": 1,
+      "endpoints": {
+        "subdomains": "/?q=%25.{domain}&output=json"
+      },
+      "limitations": [
+        "crt.sh is frequently rate limited and unavailable"
+      ]
+    },
+    {
+      "id": "npm",
+      "name": "npm registry",
+      "kind": "package_registry",
+      "requires_token": false,
+      "cap": 3,
+      "url_template": "https://registry.npmjs.org/{package}",
+      "fields": ["name", "description", "dist-tags.latest", "repository.url", "homepage"],
+      "limitations": [
+        "registry lookups only cover packages referenced by the target's public content"
+      ]
+    },
+    {
+      "id": "pypi",
+      "name": "PyPI",
+      "kind": "package_registry",
+      "requires_token": false,
+      "cap": 2,
+      "url_template": "https://pypi.org/pypi/{package}/json",
+      "fields": ["info.name", "info.version", "info.home_page", "info.project_urls"],
+      "limitations": []
+    },
+    {
+      "id": "rubygems",
+      "name": "RubyGems",
+      "kind": "package_registry",
+      "requires_token": false,
+      "cap": 1,
+      "url_template": "https://rubygems.org/api/v1/gems/{package}.json",
+      "fields": ["name", "version", "homepage_uri", "source_code_uri"],
+      "limitations": []
+    },
+    {
+      "id": "maven_central",
+      "name": "Maven Central",
+      "kind": "package_registry",
+      "requires_token": false,
+      "cap": 1,
+      "url_template": "https://search.maven.org/solrsearch/select?q=a:\"{artifact}\"&rows=1&wt=json",
+      "fields": ["response.docs"],
+      "limitations": []
+    },
+    {
+      "id": "go_proxy",
+      "name": "Go module proxy",
+      "kind": "package_registry",
+      "requires_token": false,
+      "cap": 1,
+      "url_template": "https://proxy.golang.org/{module}/@v/list",
+      "fields": [],
+      "limitations": []
+    },
+    {
+      "id": "docker_hub",
+      "name": "Docker Hub",
+      "kind": "container_registry",
+      "requires_token": false,
+      "cap": 2,
+      "url_template": "https://hub.docker.com/v2/repositories/{owner}/{image}/",
+      "fields": ["name", "namespace", "pull_count", "last_updated", "description"],
+      "limitations": []
+    }
+  ],
+  "secret_like_filenames": [
+    ".env",
+    ".env.example",
+    ".env.local",
+    ".env.production",
+    ".env.sample",
+    "secrets.yml",
+    "secrets.yaml",
+    "secrets.json",
+    "credentials",
+    "credentials.json",
+    "config.yml",
+    "config.yaml",
+    "config.json",
+    "settings.py",
+    "application.properties",
+    "docker-compose.yml",
+    "docker-compose.yaml",
+    "terraform.tfvars",
+    "values.yaml",
+    ".npmrc",
+    ".pypirc",
+    ".netrc",
+    "id_rsa"
+  ],
+  "ci_files": [
+    ".github/workflows/",
+    ".github/dependabot.yml",
+    ".gitlab-ci.yml",
+    ".travis.yml",
+    ".circleci/config.yml",
+    "Jenkinsfile",
+    "azure-pipelines.yml",
+    "bitbucket-pipelines.yml",
+    ".drone.yml",
+    "buildkite.yml",
+    "cloudbuild.yaml",
+    ".woodpecker.yml"
+  ],
+  "infra_files": [
+    "Dockerfile",
+    "docker-compose.yml",
+    "docker-compose.yaml",
+    "Makefile",
+    "terraform.tf",
+    "main.tf",
+    "variables.tf",
+    "serverless.yml",
+    "helm",
+    "chart.yaml",
+    "k8s",
+    "kubernetes"
+  ],
+  "extractable_identifiers": {
+    "github_repo": "(?i)github\\.com[:/](?P<owner>[A-Za-z0-9_.-]+)/(?P<repo>[A-Za-z0-9_.-]{1,100})",
+    "github_url": "(?i)https?://(?:www\\.)?github\\.com/(?P<owner>[A-Za-z0-9_.-]+)(?:/(?P<repo>[A-Za-z0-9_.-]{1,100}))?",
+    "gitlab_url": "(?i)https?://gitlab\\.com/(?P<owner>[A-Za-z0-9_.-]+)(?:/(?P<repo>[A-Za-z0-9_.-]{1,100}))?",
+    "bitbucket_url": "(?i)https?://bitbucket\\.org/(?P<owner>[A-Za-z0-9_.-]+)(?:/(?P<repo>[A-Za-z0-9_.-]{1,100}))?",
+    "npm_package": "(?i)(?:from\\s+|require\\(|import\\s+)\"(@[a-z0-9-]+/[a-z0-9-]+|[a-z0-9][a-z0-9._-]{2,})\"",
+    "package_json_name": "\"name\"\\s*:\\s*\"(@[a-z0-9-]+/[a-z0-9-]+|[a-z0-9][a-z0-9._-]{2,})\"",
+    "pypi_package": "(?i)(?:pip\\s+install\\s+|pip3\\s+install\\s+)(?P<pkg>[A-Za-z0-9._-]{2,60})",
+    "docker_image": "(?im)^\\s*image:\\s*['\"]?(?P<owner>[a-z0-9][a-z0-9._-]{0,50})/(?P<image>[a-z0-9][a-z0-9._-]{0,50})(?::[\\w.-]+)?",
+    "terraform_module": "(?i)source\\s*=\\s*\"(?:registry\\.terraform\\.io/)?(?P<owner>[a-z0-9-]+)/(?P<name>[a-z0-9-]+)/(?P<provider>[a-z0-9]+)\"",
+    "email_domain": "(?i)\\b[A-Z0-9._%+-]+@(?P<domain>[A-Z0-9.-]+\\.[A-Z]{2,})\\b"
+  },
+  "org_name_hints": [
+    "organisation",
+    "organization",
+    "org name",
+    "company",
+    "copyright",
+    "publisher",
+    "author"
+  ],
+  "limitations": {
+    "no_token": "GitHub code search requires a token",
+    "no_org": "no organisation name could be derived for OSINT lookups",
+    "offline": "external OSINT sources unavailable (outbound HTTP blocked or timed out)",
+    "no_repos": "no public repositories found for {org}",
+    "no_packages": "no published packages referenced by the target were confirmed in public registries",
+    "no_secret_body": "no repository file bodies were fetched, so no secret values can be claimed"
+  }
+}

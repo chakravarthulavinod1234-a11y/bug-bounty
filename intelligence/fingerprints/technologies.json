@@ -1,0 +1,686 @@
+[
+  {
+    "name": "WordPress",
+    "category": "cms",
+    "headers": { "x-powered-by": "wordpress", "link": "api.w.org" },
+    "cookies": ["wordpress_", "wp-settings", "wp_sec"],
+    "body": ["wp-content", "wp-includes", "/wp-json/"],
+    "paths": ["/wp-content/", "/wp-includes/", "/wp-login.php"],
+    "version_patterns": ["<meta name=\"generator\" content=\"WordPress\\s*([0-9.]+)\"", "ver=([0-9.]+)[^\"']*wp-content"]
+  },
+  {
+    "name": "Drupal",
+    "category": "cms",
+    "headers": { "x-generator": "drupal", "x-drupal-cache": "" },
+    "cookies": ["SESS", "SSESS"],
+    "body": ["sites/default/files", "drupal-settings-json", "Drupal.settings"],
+    "paths": ["/sites/default/", "/core/misc/drupal.js"],
+    "version_patterns": ["<meta name=\"Generator\" content=\"Drupal\\s*([0-9.x]+)\"", "Drupal\\s+([0-9]+\\.[0-9]+)"]
+  },
+  {
+    "name": "Joomla",
+    "category": "cms",
+    "headers": {},
+    "cookies": [],
+    "body": ["/media/system/js/", "content=\"Joomla!", "option=com_"],
+    "paths": ["/media/system/js/", "/components/com_"],
+    "version_patterns": ["<meta name=\"generator\" content=\"Joomla!\\s*-?\\s*([0-9.]+)\""]
+  },
+  {
+    "name": "Magento",
+    "category": "ecommerce",
+    "headers": { "x-magento-cache-debug": "", "x-magento-tags": "" },
+    "cookies": ["frontend", "adminhtml", "mage-cache-storage"],
+    "body": ["Magento_Ui", "mage/cookies", "static/version"],
+    "paths": ["/static/frontend/", "/customer/account/login/"],
+    "version_patterns": ["Magento/([0-9.]+)"]
+  },
+  {
+    "name": "Shopify",
+    "category": "ecommerce",
+    "headers": { "x-shopid": "", "x-shardid": "", "powered-by": "shopify" },
+    "cookies": ["_secure_session_id", "cart_sig"],
+    "body": ["cdn.shopify.com", "shopify-features", "Shopify.theme"],
+    "paths": ["/cdn/shop/", "/cart.json"],
+    "version_patterns": []
+  },
+  {
+    "name": "PrestaShop",
+    "category": "ecommerce",
+    "headers": {},
+    "cookies": ["PrestaShop-"],
+    "body": ["/modules/ps_", "var prestashop"],
+    "paths": ["/themes/classic/assets/", "/modules/ps_"],
+    "version_patterns": []
+  },
+  {
+    "name": "WooCommerce",
+    "category": "ecommerce",
+    "headers": {},
+    "cookies": ["woocommerce_cart_hash", "woocommerce_items_in_cart"],
+    "body": ["woocommerce-page", "wc-ajax", "/wp-content/plugins/woocommerce"],
+    "paths": ["/wp-content/plugins/woocommerce/", "/?wc-ajax="],
+    "version_patterns": ["woocommerce\\?ver=([0-9.]+)"]
+  },
+  {
+    "name": "Nginx",
+    "category": "web server",
+    "headers": { "server": "nginx" },
+    "cookies": [],
+    "body": [],
+    "paths": [],
+    "version_patterns": ["nginx/([0-9.]+)"]
+  },
+  {
+    "name": "Apache HTTP Server",
+    "category": "web server",
+    "headers": { "server": "apache" },
+    "cookies": [],
+    "body": [],
+    "paths": [],
+    "version_patterns": ["Apache/([0-9.]+)"]
+  },
+  {
+    "name": "Microsoft IIS",
+    "category": "web server",
+    "headers": { "server": "microsoft-iis" },
+    "cookies": [],
+    "body": [],
+    "paths": [],
+    "version_patterns": ["Microsoft-IIS/([0-9.]+)"]
+  },
+  {
+    "name": "LiteSpeed",
+    "category": "web server",
+    "headers": { "server": "litespeed" },
+    "cookies": [],
+    "body": [],
+    "paths": [],
+    "version_patterns": ["LiteSpeed/?([0-9.]*)"]
+  },
+  {
+    "name": "Caddy",
+    "category": "web server",
+    "headers": { "server": "caddy" },
+    "cookies": [],
+    "body": [],
+    "paths": [],
+    "version_patterns": []
+  },
+  {
+    "name": "Jetty",
+    "category": "web server",
+    "headers": { "server": "jetty" },
+    "cookies": ["JSESSIONID"],
+    "body": [],
+    "paths": [],
+    "version_patterns": ["Jetty\\(?([0-9.]+)"]
+  },
+  {
+    "name": "Cloudflare",
+    "category": "cdn",
+    "headers": { "server": "cloudflare", "cf-ray": "", "cf-cache-status": "" },
+    "cookies": ["__cf_bm", "cf_clearance"],
+    "body": [],
+    "paths": [],
+    "version_patterns": []
+  },
+  {
+    "name": "Akamai",
+    "category": "cdn",
+    "headers": { "x-akamai-transformed": "", "akamai-grn": "", "server": "akamaighost" },
+    "cookies": ["ak_bmsc", "bm_sv"],
+    "body": [],
+    "paths": [],
+    "version_patterns": []
+  },
+  {
+    "name": "Fastly",
+    "category": "cdn",
+    "headers": { "x-served-by": "cache-", "x-fastly-request-id": "", "via": "varnish" },
+    "cookies": [],
+    "body": [],
+    "paths": [],
+    "version_patterns": []
+  },
+  {
+    "name": "Amazon CloudFront",
+    "category": "cdn",
+    "headers": { "x-amz-cf-id": "", "x-amz-cf-pop": "", "via": "cloudfront" },
+    "cookies": [],
+    "body": [],
+    "paths": [],
+    "version_patterns": []
+  },
+  {
+    "name": "Azure Front Door",
+    "category": "cdn",
+    "headers": { "x-azure-ref": "", "x-fd-int-roxy-purgeid": "" },
+    "cookies": [],
+    "body": [],
+    "paths": [],
+    "version_patterns": []
+  },
+  {
+    "name": "Google Cloud CDN",
+    "category": "cdn",
+    "headers": { "server": "gws", "x-cloud-trace-context": "" },
+    "cookies": [],
+    "body": [],
+    "paths": [],
+    "version_patterns": []
+  },
+  {
+    "name": "Imperva Incapsula",
+    "category": "waf",
+    "headers": { "x-cdn": "incapsula", "x-iinfo": "" },
+    "cookies": ["incap_ses_", "visid_incap_"],
+    "body": ["_Incapsula_Resource"],
+    "paths": [],
+    "version_patterns": []
+  },
+  {
+    "name": "F5 BIG-IP ASM",
+    "category": "waf",
+    "headers": {},
+    "cookies": ["BIGipServer", "TS01", "f5_cspm"],
+    "body": [],
+    "paths": [],
+    "version_patterns": []
+  },
+  {
+    "name": "Sucuri CloudProxy",
+    "category": "waf",
+    "headers": { "x-sucuri-id": "", "server": "sucuri" },
+    "cookies": ["sucuri_cloudproxy"],
+    "body": [],
+    "paths": [],
+    "version_patterns": []
+  },
+  {
+    "name": "AWS WAF",
+    "category": "waf",
+    "headers": { "x-amzn-waf-action": "", "x-amzn-requestid": "" },
+    "cookies": ["aws-waf-token"],
+    "body": [],
+    "paths": [],
+    "version_patterns": []
+  },
+  {
+    "name": "ModSecurity",
+    "category": "waf",
+    "headers": { "server": "mod_security" },
+    "cookies": [],
+    "body": ["ModSecurity"],
+    "paths": [],
+    "version_patterns": []
+  },
+  {
+    "name": "PHP",
+    "category": "language",
+    "headers": { "x-powered-by": "php" },
+    "cookies": ["PHPSESSID"],
+    "body": ["<?php"],
+    "paths": [".php"],
+    "version_patterns": ["PHP/([0-9.]+)", "X-Powered-By: PHP/([0-9.]+)"]
+  },
+  {
+    "name": "ASP.NET",
+    "category": "framework",
+    "headers": { "x-aspnet-version": "", "x-powered-by": "asp.net" },
+    "cookies": ["ASP.NET_SessionId", ".ASPXAUTH"],
+    "body": ["__VIEWSTATE", "WebResource.axd"],
+    "paths": [".aspx", "/WebResource.axd"],
+    "version_patterns": ["ASP\\.NET Version:?\\s*([0-9.]+)", "X-AspNet-Version:?\\s*([0-9.]+)"]
+  },
+  {
+    "name": "ASP.NET Core",
+    "category": "framework",
+    "headers": { "server": "kestrel" },
+    "cookies": [".AspNetCore."],
+    "body": [],
+    "paths": [],
+    "version_patterns": []
+  },
+  {
+    "name": "Express",
+    "category": "framework",
+    "headers": { "x-powered-by": "express" },
+    "cookies": ["connect.sid"],
+    "body": [],
+    "paths": [],
+    "version_patterns": []
+  },
+  {
+    "name": "Next.js",
+    "category": "framework",
+    "headers": { "x-powered-by": "next.js", "x-nextjs-cache": "", "x-nextjs-prerender": "" },
+    "cookies": ["__prerender_bypass", "__next_preview_data"],
+    "body": ["__NEXT_DATA__", "/_next/static/"],
+    "paths": ["/_next/static/", "/_next/image"],
+    "version_patterns": ["\"buildId\"", "next\\.js/([0-9.]+)"]
+  },
+  {
+    "name": "Nuxt.js",
+    "category": "framework",
+    "headers": {},
+    "cookies": [],
+    "body": ["__NUXT__", "/_nuxt/"],
+    "paths": ["/_nuxt/"],
+    "version_patterns": []
+  },
+  {
+    "name": "Django",
+    "category": "framework",
+    "headers": {},
+    "cookies": ["csrftoken", "django_language"],
+    "body": ["csrfmiddlewaretoken", "admin/js/core.js"],
+    "paths": ["/static/admin/"],
+    "version_patterns": []
+  },
+  {
+    "name": "Flask / Werkzeug",
+    "category": "framework",
+    "headers": { "server": "werkzeug" },
+    "cookies": ["session"],
+    "body": [],
+    "paths": [],
+    "version_patterns": ["Werkzeug/([0-9.]+)"]
+  },
+  {
+    "name": "Laravel",
+    "category": "framework",
+    "headers": {},
+    "cookies": ["laravel_session", "XSRF-TOKEN"],
+    "body": ["laravel", "csrf-token"],
+    "paths": ["/vendor/laravel/"],
+    "version_patterns": []
+  },
+  {
+    "name": "Symfony",
+    "category": "framework",
+    "headers": {},
+    "cookies": [],
+    "body": ["sf-toolbar", "/bundles/"],
+    "paths": ["/_profiler", "/bundles/"],
+    "version_patterns": []
+  },
+  {
+    "name": "Ruby on Rails",
+    "category": "framework",
+    "headers": { "x-runtime": "", "x-request-id": "", "server": "puma" },
+    "cookies": ["_rails_session", "_session_id"],
+    "body": ["csrf-param", "authenticity_token"],
+    "paths": ["/assets/application-"],
+    "version_patterns": []
+  },
+  {
+    "name": "Spring Boot",
+    "category": "framework",
+    "headers": {},
+    "cookies": ["JSESSIONID"],
+    "body": ["Whitelabel Error Page"],
+    "paths": ["/actuator", "/actuator/health"],
+    "version_patterns": []
+  },
+  {
+    "name": "Java",
+    "category": "language",
+    "headers": { "x-powered-by": "servlet", "server": "tomcat" },
+    "cookies": ["JSESSIONID"],
+    "body": [],
+    "paths": [".jsp", ".do"],
+    "version_patterns": ["Apache Tomcat/([0-9.]+)", "Servlet/([0-9.]+)"]
+  },
+  {
+    "name": "React",
+    "category": "javascript",
+    "headers": {},
+    "cookies": [],
+    "body": ["data-reactroot", "__REACT_DEVTOOLS_GLOBAL_HOOK__", "react-dom"],
+    "paths": ["/static/js/main.", "react.production.min.js"],
+    "version_patterns": []
+  },
+  {
+    "name": "Vue.js",
+    "category": "javascript",
+    "headers": {},
+    "cookies": [],
+    "body": ["data-v-", "__VUE__", "vue.runtime"],
+    "paths": ["vue.min.js", "vue.global"],
+    "version_patterns": ["Vue\\.js v?([0-9.]+)", "vue@([0-9.]+)"]
+  },
+  {
+    "name": "Angular",
+    "category": "javascript",
+    "headers": {},
+    "cookies": [],
+    "body": ["ng-version", "ng-app", "_nghost", "angular.min.js"],
+    "paths": ["runtime.js", "polyfills.js", "main-es2015.js"],
+    "version_patterns": ["ng-version=\"([0-9.]+)\"", "Angular v?([0-9.]+)"]
+  },
+  {
+    "name": "Svelte",
+    "category": "javascript",
+    "headers": {},
+    "cookies": [],
+    "body": ["svelte-", "__svelte"],
+    "paths": ["/_app/immutable/"],
+    "version_patterns": []
+  },
+  {
+    "name": "jQuery",
+    "category": "javascript",
+    "headers": {},
+    "cookies": [],
+    "body": ["jquery.min.js", "jquery.js", "jQuery v"],
+    "paths": ["/jquery", "jquery-"],
+    "version_patterns": ["jQuery v([0-9.]+)", "jquery[/-]([0-9.]+)(?:\\.min)?\\.js"]
+  },
+  {
+    "name": "Bootstrap",
+    "category": "css",
+    "headers": {},
+    "cookies": [],
+    "body": ["bootstrap.min.css", "bootstrap.css", "bootstrap.bundle"],
+    "paths": ["bootstrap.min", "bootstrap/"],
+    "version_patterns": ["Bootstrap v([0-9.]+)", "bootstrap[/-]([0-9.]+)"]
+  },
+  {
+    "name": "Tailwind CSS",
+    "category": "css",
+    "headers": {},
+    "cookies": [],
+    "body": ["tailwind", "tw-"],
+    "paths": ["tailwindcss", "tailwind.css"],
+    "version_patterns": ["tailwindcss@([0-9.]+)"]
+  },
+  {
+    "name": "Font Awesome",
+    "category": "css",
+    "headers": {},
+    "cookies": [],
+    "body": ["font-awesome", "fontawesome"],
+    "paths": ["fontawesome", "font-awesome"],
+    "version_patterns": []
+  },
+  {
+    "name": "GraphQL",
+    "category": "api",
+    "headers": { "x-graphql-endpoint": "" },
+    "cookies": [],
+    "body": ["graphql", "__schema", "GraphiQL"],
+    "paths": ["/graphql", "/graphiql", "/api/graphql"],
+    "version_patterns": []
+  },
+  {
+    "name": "Swagger UI",
+    "category": "api",
+    "headers": {},
+    "cookies": [],
+    "body": ["swagger-ui", "SwaggerUIBundle", "swagger.json"],
+    "paths": ["/swagger-ui", "/swagger.json", "/openapi.json"],
+    "version_patterns": []
+  },
+  {
+    "name": "Kong API Gateway",
+    "category": "api gateway",
+    "headers": { "server": "kong", "x-kong-proxy-latency": "", "via": "kong" },
+    "cookies": [],
+    "body": [],
+    "paths": [],
+    "version_patterns": ["kong/([0-9.]+)"]
+  },
+  {
+    "name": "AWS API Gateway",
+    "category": "api gateway",
+    "headers": { "x-amzn-requestid": "", "x-amz-apigw-id": "" },
+    "cookies": [],
+    "body": [],
+    "paths": [],
+    "version_patterns": []
+  },
+  {
+    "name": "Azure API Management",
+    "category": "api gateway",
+    "headers": { "x-ms-request-id": "", "ocp-apim-subscription-key": "" },
+    "cookies": [],
+    "body": [],
+    "paths": [],
+    "version_patterns": []
+  },
+  {
+    "name": "KrakenD",
+    "category": "api gateway",
+    "headers": { "x-krakend": "" },
+    "cookies": [],
+    "body": [],
+    "paths": [],
+    "version_patterns": []
+  },
+  {
+    "name": "Traefik",
+    "category": "proxy",
+    "headers": { "server": "traefik" },
+    "cookies": [],
+    "body": [],
+    "paths": [],
+    "version_patterns": []
+  },
+  {
+    "name": "HAProxy",
+    "category": "proxy",
+    "headers": { "server": "haproxy" },
+    "cookies": [],
+    "body": [],
+    "paths": [],
+    "version_patterns": []
+  },
+  {
+    "name": "Varnish",
+    "category": "proxy",
+    "headers": { "via": "varnish", "x-varnish": "", "server": "varnish" },
+    "cookies": [],
+    "body": [],
+    "paths": [],
+    "version_patterns": []
+  },
+  {
+    "name": "cPanel",
+    "category": "hosting panel",
+    "headers": { "server": "cpanel" },
+    "cookies": ["cpsession"],
+    "body": ["cpanel", "/cpanelwebcall/"],
+    "paths": ["/cpanel", "/webmail", "/whm"],
+    "version_patterns": []
+  },
+  {
+    "name": "Plesk",
+    "category": "hosting panel",
+    "headers": {},
+    "cookies": ["plesk-win", "PHPSESSID"],
+    "body": ["plesk", "PleskWin"],
+    "paths": ["/plesk", "/smb/"],
+    "version_patterns": []
+  },
+  {
+    "name": "Jenkins",
+    "category": "ci/cd",
+    "headers": { "x-jenkins": "", "x-jenkins-session": "" },
+    "cookies": ["JSESSIONID"],
+    "body": ["Jenkins", "hudson"],
+    "paths": ["/jenkins/", "/script", "/api/json"],
+    "version_patterns": ["Jenkins v?([0-9.]+)"]
+  },
+  {
+    "name": "GitLab",
+    "category": "ci/cd",
+    "headers": { "x-gitlab-meta": "", "x-request-id": "" },
+    "cookies": ["_gitlab_session"],
+    "body": ["gitlab", "gon.gitlab_url"],
+    "paths": ["/users/sign_in", "/-/health"],
+    "version_patterns": []
+  },
+  {
+    "name": "Grafana",
+    "category": "monitoring",
+    "headers": {},
+    "cookies": ["grafana_session"],
+    "body": ["grafana-app", "Grafana"],
+    "paths": ["/grafana/", "/public/build/"],
+    "version_patterns": []
+  },
+  {
+    "name": "Kibana",
+    "category": "monitoring",
+    "headers": { "kbn-name": "", "kbn-version": "" },
+    "cookies": ["sid"],
+    "body": ["kibana", "kbn-injected-metadata"],
+    "paths": ["/app/kibana", "/bundles/"],
+    "version_patterns": ["kbn-version:?\\s*([0-9.]+)"]
+  },
+  {
+    "name": "Prometheus",
+    "category": "monitoring",
+    "headers": {},
+    "cookies": [],
+    "body": ["Prometheus", "prometheus_"],
+    "paths": ["/graph", "/api/v1/targets", "/metrics"],
+    "version_patterns": []
+  },
+  {
+    "name": "phpMyAdmin",
+    "category": "admin tool",
+    "headers": {},
+    "cookies": ["pma_lang", "phpMyAdmin"],
+    "body": ["phpMyAdmin", "pma_"],
+    "paths": ["/phpmyadmin/", "/pma/"],
+    "version_patterns": ["phpMyAdmin ([0-9.]+)"]
+  },
+  {
+    "name": "Google Analytics",
+    "category": "analytics",
+    "headers": {},
+    "cookies": ["_ga", "_gid", "_gat"],
+    "body": ["google-analytics.com", "gtag(", "ga('create'", "googletagmanager.com/gtag"],
+    "paths": ["googletagmanager.com/gtag/js"],
+    "version_patterns": []
+  },
+  {
+    "name": "Google Tag Manager",
+    "category": "analytics",
+    "headers": {},
+    "cookies": [],
+    "body": ["googletagmanager.com/gtm.js", "GTM-"],
+    "paths": ["googletagmanager.com/gtm.js"],
+    "version_patterns": []
+  },
+  {
+    "name": "Segment",
+    "category": "analytics",
+    "headers": {},
+    "cookies": ["ajs_anonymous_id", "ajs_user_id"],
+    "body": ["cdn.segment.com/analytics.js", "analytics.load("],
+    "paths": ["cdn.segment.com"],
+    "version_patterns": []
+  },
+  {
+    "name": "Hotjar",
+    "category": "analytics",
+    "headers": {},
+    "cookies": ["_hjSession", "_hjUserId"],
+    "body": ["static.hotjar.com", "hjid:"],
+    "paths": ["static.hotjar.com"],
+    "version_patterns": []
+  },
+  {
+    "name": "Sentry",
+    "category": "error tracking",
+    "headers": {},
+    "cookies": ["sentry-sid"],
+    "body": ["sentry.io", "Sentry.init", "sentryDsn", "ingest.sentry.io"],
+    "paths": ["browser.sentry-cdn.com"],
+    "version_patterns": []
+  },
+  {
+    "name": "Stripe.js",
+    "category": "payments",
+    "headers": {},
+    "cookies": ["__stripe_mid", "__stripe_sid"],
+    "body": ["js.stripe.com", "Stripe("],
+    "paths": ["js.stripe.com"],
+    "version_patterns": []
+  },
+  {
+    "name": "reCAPTCHA",
+    "category": "security",
+    "headers": {},
+    "cookies": [],
+    "body": ["www.google.com/recaptcha", "grecaptcha", "recaptcha/api.js"],
+    "paths": ["recaptcha/api.js"],
+    "version_patterns": []
+  },
+  {
+    "name": "Intercom",
+    "category": "support",
+    "headers": {},
+    "cookies": ["intercom-id", "intercom-session"],
+    "body": ["widget.intercom.io", "Intercom("],
+    "paths": ["widget.intercom.io"],
+    "version_patterns": []
+  },
+  {
+    "name": "HubSpot",
+    "category": "marketing",
+    "headers": {},
+    "cookies": ["hubspotutk", "__hssc", "__hstc"],
+    "body": ["js.hs-scripts.com", "hs-analytics", "hubspot.com/forms"],
+    "paths": ["js.hs-scripts.com"],
+    "version_patterns": []
+  },
+  {
+    "name": "Firebase",
+    "category": "backend platform",
+    "headers": {},
+    "cookies": [],
+    "body": ["firebaseapp.com", "firebase.initializeApp", "firebaseio.com"],
+    "paths": ["firebase-app.js", "firebase-app-compat.js"],
+    "version_patterns": ["firebasejs/([0-9.]+)"]
+  },
+  {
+    "name": "Supabase",
+    "category": "backend platform",
+    "headers": {},
+    "cookies": ["sb-"],
+    "body": ["supabase.co", "supabase-js", "createClient('https://"],
+    "paths": ["supabase-js"],
+    "version_patterns": []
+  },
+  {
+    "name": "Auth0",
+    "category": "identity",
+    "headers": {},
+    "cookies": ["auth0", "did"],
+    "body": ["cdn.auth0.com", "auth0-js", "auth0.com/authorize"],
+    "paths": ["cdn.auth0.com"],
+    "version_patterns": []
+  },
+  {
+    "name": "Keycloak",
+    "category": "identity",
+    "headers": {},
+    "cookies": ["KEYCLOAK_"],
+    "body": ["keycloak", "/realms/"],
+    "paths": ["/realms/", "/auth/realms/"],
+    "version_patterns": []
+  },
+  {
+    "name": "Okta",
+    "category": "identity",
+    "headers": {},
+    "cookies": ["DT", "sid"],
+    "body": ["okta.com", "oktapreview.com", "okta-signin"],
+    "paths": ["/oauth2/default"],
+    "version_patterns": []
+  }
+]

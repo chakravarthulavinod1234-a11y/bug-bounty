@@ -1,0 +1,118 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nexus-security"
+version = "1.0.0"
+description = "Nexus Security Scanner — phased, evidence-backed web information-disclosure scanner with a live dashboard, REST/WebSocket API and report generators."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Nexus Security Scanner contributors" }]
+keywords = [
+    "security",
+    "scanner",
+    "reconnaissance",
+    "information-disclosure",
+    "attack-surface",
+    "pentest",
+    "osint",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Environment :: Web Environment",
+    "Intended Audience :: Information Technology",
+    "Intended Audience :: System Administrators",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+    "Framework :: FastAPI",
+]
+dependencies = [
+    # Core backend
+    "fastapi>=0.110,<1.0",
+    "uvicorn[standard]>=0.27",
+    "pydantic>=2.6",
+    "pydantic-settings>=2.2",
+    "python-multipart>=0.0.9",
+    "websockets>=12.0",
+    # Database
+    "SQLAlchemy>=2.0.25",
+    "alembic>=1.13",
+    # Scanning engine
+    "httpx[http2]>=0.27",
+    "aiohttp>=3.9",
+    "dnspython>=2.6",
+    "beautifulsoup4>=4.12",
+    "lxml>=5.1",
+    "tinycss2>=1.2",
+    "playwright>=1.42",
+    "tldextract>=5.1",
+    "python-dateutil>=2.9",
+    # Reporting
+    "Jinja2>=3.1",
+    "reportlab>=4.1",
+    "pypdf>=4.0",
+    # CLI / presentation
+    "rich>=13.7",
+    "tabulate>=0.9",
+    # Testing (shipped with requirements.txt so `pip install -r` is sufficient;
+    # the `dev` extra below is the same set, kept for conventional tooling)
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "pytest-cov>=4.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "pytest-cov>=4.1",
+]
+postgres = [
+    "psycopg2-binary>=2.9.9",
+]
+
+[project.scripts]
+nexus = "cli:main"
+
+[project.urls]
+Homepage = "https://github.com/nexus-security/nexus-security"
+Documentation = "https://github.com/nexus-security/nexus-security/tree/main/docs"
+Issues = "https://github.com/nexus-security/nexus-security/issues"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["scanner*", "backend*", "reporting*"]
+exclude = ["tests*", "dashboard*", "docs*", "scripts*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+markers = [
+    "slow: long-running end-to-end scans",
+]
+filterwarnings = [
+    "ignore::DeprecationWarning",
+]
+
+[tool.coverage.run]
+source = ["scanner", "backend", "reporting"]
+omit = ["tests/*", "*/node_modules/*"]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "if TYPE_CHECKING:",
+    "raise NotImplementedError",
+]

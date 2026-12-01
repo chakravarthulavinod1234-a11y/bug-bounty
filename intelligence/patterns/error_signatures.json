@@ -1,0 +1,1085 @@
+[
+  {
+    "id": "php_fatal_error",
+    "name": "PHP Fatal error",
+    "category": "php",
+    "pattern": "PHP (?:Fatal error|Parse error|Recoverable fatal error)\\s*:\\s*\\S[^\\n]{0,200}",
+    "severity": "medium",
+    "confidence": 0.85,
+    "cwe": [
+      "CWE-209"
+    ],
+    "remediation": "Disable display_errors in production (display_errors=Off, log_errors=On) and serve a generic error page.",
+    "impact": "Reveals application internals: absolute paths, file names, line numbers and library versions.",
+    "tags": [
+      "php",
+      "stack-trace",
+      "error-page"
+    ]
+  },
+  {
+    "id": "php_warning_notice",
+    "name": "PHP Warning / Notice",
+    "category": "php",
+    "pattern": "PHP (?:Warning|Notice|Deprecated)\\s*:\\s*\\S[^\\n]{0,200}",
+    "severity": "low",
+    "confidence": 0.8,
+    "cwe": [
+      "CWE-209"
+    ],
+    "remediation": "Set display_errors=Off and error_reporting to log-only in production.",
+    "impact": "Leaks file paths and internal function names in page output.",
+    "tags": [
+      "php",
+      "warning",
+      "error-page"
+    ]
+  },
+  {
+    "id": "php_stack_trace",
+    "name": "PHP stack trace",
+    "category": "php",
+    "pattern": "#\\d+\\s+(?:/[^\\s:()]+\\.php|[\\w\\\\/.-]+\\.php)\\(\\d+\\):\\s*\\w",
+    "severity": "medium",
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-209"
+    ],
+    "remediation": "Disable detailed exception rendering (e.g. APP_DEBUG=false, display_errors=Off).",
+    "impact": "Full call stack with absolute paths, class and method names enables targeted attacks.",
+    "tags": [
+      "php",
+      "stack-trace"
+    ]
+  },
+  {
+    "id": "php_pdo_sqlstate",
+    "name": "PDO / SQLSTATE exception",
+    "category": "php",
+    "pattern": "(?:PDOException|SQLSTATE\\[\\w{5}\\])",
+    "severity": "medium",
+    "confidence": 0.95,
+    "cwe": [
+      "CWE-209",
+      "CWE-211"
+    ],
+    "remediation": "Catch database exceptions and return a generic error payload without driver messages.",
+    "impact": "Confirms the database driver and schema; SQLSTATE codes and table names ease SQL injection.",
+    "tags": [
+      "php",
+      "database",
+      "stack-trace"
+    ]
+  },
+  {
+    "id": "php_doctrine_error",
+    "name": "Doctrine ORM exception",
+    "category": "php",
+    "pattern": "Doctrine\\\\(?:DBAL|ORM)\\\\[\\w\\\\]+|Doctrine\\\\(?:DBAL|ORM)\\\\Exception",
+    "severity": "medium",
+    "confidence": 0.85,
+    "cwe": [
+      "CWE-209"
+    ],
+    "remediation": "Render a generic error page and log ORM exceptions server-side only.",
+    "impact": "Exposes ORM internals and query structure.",
+    "tags": [
+      "php",
+      "orm",
+      "stack-trace"
+    ]
+  },
+  {
+    "id": "mysql_error_code",
+    "name": "MySQL/MariaDB error",
+    "category": "sql",
+    "pattern": "(?:Base table or view not found|Unknown column|You have an error in your SQL syntax|Table '[^']+' doesn't exist|Duplicate entry|Cannot add or update a child row)",
+    "severity": "medium",
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-209",
+      "CWE-211"
+    ],
+    "remediation": "Suppress raw database errors; map failures to generic HTTP errors.",
+    "impact": "Reveals table/column names and the DBMS, aiding SQL injection exploitation.",
+    "tags": [
+      "sql",
+      "mysql",
+      "database"
+    ]
+  },
+  {
+    "id": "mysql_error_number",
+    "name": "MySQL error number",
+    "category": "sql",
+    "pattern": "\\(\\d{4}\\)\\s*(?:Table|Unknown column|Duplicate entry|You have an error|Column count|Cannot add)",
+    "severity": "low",
+    "confidence": 0.8,
+    "cwe": [
+      "CWE-209"
+    ],
+    "remediation": "Never return raw DBMS error codes to clients.",
+    "impact": "Confirms MySQL error codes, narrowing backend fingerprinting.",
+    "tags": [
+      "sql",
+      "mysql"
+    ]
+  },
+  {
+    "id": "postgres_error",
+    "name": "PostgreSQL error",
+    "category": "sql",
+    "pattern": "(?:ERROR:\\s+(?:syntax error|column|relation|duplicate key|invalid input)|relation \\\"[^\\\"]+\\\" does not exist|pg_query\\(\\)|PostgreSQL query failed)",
+    "severity": "medium",
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-209",
+      "CWE-211"
+    ],
+    "remediation": "Handle database errors centrally and hide PostgreSQL messages.",
+    "impact": "Exposes schema identifiers and PostgreSQL-specific error text.",
+    "tags": [
+      "sql",
+      "postgresql",
+      "database"
+    ]
+  },
+  {
+    "id": "mssql_unclosed_quotation",
+    "name": "MSSQL unclosed quotation mark",
+    "category": "sql",
+    "pattern": "Unclosed quotation mark after the character string",
+    "severity": "medium",
+    "confidence": 0.95,
+    "cwe": [
+      "CWE-209",
+      "CWE-89"
+    ],
+    "remediation": "Use parameterised queries and suppress SQL Server error text.",
+    "impact": "Classic SQL injection indicator that leaks query context.",
+    "tags": [
+      "sql",
+      "mssql",
+      "injection-hint"
+    ]
+  },
+  {
+    "id": "mssql_sqlexception",
+    "name": "MSSQL SqlException",
+    "category": "sql",
+    "pattern": "System\\.Data\\.SqlClient\\.SqlException|Microsoft OLE DB Provider for SQL Server|SqlException \\(\\d+\\)",
+    "severity": "medium",
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-209"
+    ],
+    "remediation": "Return a generic error payload and log SqlException details server-side.",
+    "impact": "Reveals SQL Server usage, procedure names and schema details.",
+    "tags": [
+      "sql",
+      "mssql",
+      "dotnet"
+    ]
+  },
+  {
+    "id": "oracle_ora_error",
+    "name": "Oracle ORA- error",
+    "category": "sql",
+    "pattern": "\\bORA-\\d{5}\\b",
+    "severity": "medium",
+    "confidence": 0.95,
+    "cwe": [
+      "CWE-209"
+    ],
+    "remediation": "Map ORA- codes to generic messages at the application boundary.",
+    "impact": "Confirms Oracle and leaks object names and constraint details.",
+    "tags": [
+      "sql",
+      "oracle",
+      "database"
+    ]
+  },
+  {
+    "id": "sqlite_error",
+    "name": "SQLite error",
+    "category": "sql",
+    "pattern": "(?:sqlite3?\\.(?:Operational|Integrity|Database)Error|no such table:|no such column:)",
+    "severity": "medium",
+    "confidence": 0.85,
+    "cwe": [
+      "CWE-209"
+    ],
+    "remediation": "Catch sqlite3 exceptions and return a generic error.",
+    "impact": "Exposes SQLite schema names and query fragments.",
+    "tags": [
+      "sql",
+      "sqlite",
+      "database"
+    ]
+  },
+  {
+    "id": "sqlstate_generic",
+    "name": "Generic SQLSTATE marker",
+    "category": "sql",
+    "pattern": "(?:\\[SQLSTATE|SQLSTATE\\s*\\d{5})",
+    "severity": "low",
+    "confidence": 0.75,
+    "cwe": [
+      "CWE-209"
+    ],
+    "remediation": "Suppress SQLSTATE codes in client responses.",
+    "impact": "Indicates raw database errors reach the client.",
+    "tags": [
+      "sql",
+      "database"
+    ]
+  },
+  {
+    "id": "sql_query_fragment",
+    "name": "SQL query fragment in error output",
+    "category": "sql",
+    "pattern": "(?i)\\bSELECT\\s+[\\w.,*`\\\"'\\s]{1,160}\\bFROM\\s+[\\w.`\\\"]{1,80}",
+    "severity": "medium",
+    "confidence": 0.85,
+    "cwe": [
+      "CWE-209",
+      "CWE-211"
+    ],
+    "remediation": "Never echo the failing SQL statement in error responses.",
+    "impact": "Reveals schema, joins and filters; simplifies injection payload crafting.",
+    "tags": [
+      "sql",
+      "query-leak"
+    ]
+  },
+  {
+    "id": "sql_where_clause",
+    "name": "SQL WHERE clause fragment",
+    "category": "sql",
+    "pattern": "(?i)\\bWHERE\\s+[\\w.\\\"`]{1,60}\\s*=\\s*['\\\"]?[\\w@.:-]{0,64}",
+    "severity": "low",
+    "confidence": 0.6,
+    "cwe": [
+      "CWE-209"
+    ],
+    "remediation": "Strip query text from error responses.",
+    "impact": "Shows the predicate structure of internal queries.",
+    "tags": [
+      "sql",
+      "query-leak"
+    ]
+  },
+  {
+    "id": "python_traceback",
+    "name": "Python traceback",
+    "category": "python",
+    "pattern": "Traceback \\(most recent call last\\):",
+    "severity": "medium",
+    "confidence": 0.95,
+    "cwe": [
+      "CWE-209"
+    ],
+    "remediation": "Set DEBUG=False / catch exceptions and return generic error responses.",
+    "impact": "Full Python call stack including absolute paths and local variable hints.",
+    "tags": [
+      "python",
+      "stack-trace"
+    ]
+  },
+  {
+    "id": "python_file_line",
+    "name": "Python file/line reference",
+    "category": "python",
+    "pattern": "^\\s*File \\\"[^\\\"]{3,200}\\\", line \\d+, in \\w+",
+    "severity": "medium",
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-209"
+    ],
+    "remediation": "Hide tracebacks behind a generic error handler.",
+    "impact": "Exposes module layout and function names of the application.",
+    "tags": [
+      "python",
+      "stack-trace"
+    ]
+  },
+  {
+    "id": "python_site_packages",
+    "name": "Python site-packages path",
+    "category": "python",
+    "pattern": "/usr/(?:local/)?lib/python[\\d.]+/site-packages/",
+    "severity": "medium",
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-209",
+      "CWE-200"
+    ],
+    "remediation": "Do not render tracebacks to clients.",
+    "impact": "Reveals interpreter version and installed third-party packages.",
+    "tags": [
+      "python",
+      "path-disclosure"
+    ]
+  },
+  {
+    "id": "django_debug_page",
+    "name": "Django DEBUG traceback page",
+    "category": "framework",
+    "pattern": "(?:You're seeing this error because you have <code>DEBUG = True</code>|DisallowedHost at|Django Version:\\s*[\\d.]+|Using settings module)",
+    "severity": "high",
+    "confidence": 0.95,
+    "cwe": [
+      "CWE-209",
+      "CWE-215"
+    ],
+    "remediation": "Set DEBUG=False in production and configure ALLOWED_HOSTS.",
+    "impact": "Django debug pages expose settings, SQL, installed apps and local variables.",
+    "tags": [
+      "django",
+      "debug-console",
+      "python"
+    ]
+  },
+  {
+    "id": "django_settings_leak",
+    "name": "Django settings value leak",
+    "category": "framework",
+    "pattern": "(?:SECRET_KEY\\s*=\\s*'[^']{8,}|DATABASES\\s*=\\s*\\{|EMAIL_HOST_PASSWORD\\s*=)",
+    "severity": "medium",
+    "confidence": 0.8,
+    "cwe": [
+      "CWE-200",
+      "CWE-215"
+    ],
+    "remediation": "Disable the debug page and keep settings out of error output.",
+    "impact": "Leaks Django settings including secrets when DEBUG is on.",
+    "tags": [
+      "django",
+      "settings",
+      "python"
+    ]
+  },
+  {
+    "id": "flask_werkzeug_debugger",
+    "name": "Flask/Werkzeug interactive debugger",
+    "category": "framework",
+    "pattern": "(?:Werkzeug Debugger|werkzeug\\.debug|Interactive traceback|WSGIServer/\\d|__debugger__|console\\.js\\?debugger)",
+    "severity": "high",
+    "confidence": 0.95,
+    "cwe": [
+      "CWE-209",
+      "CWE-215"
+    ],
+    "remediation": "Never enable the Werkzeug debugger in production (debug=False, use_debugger=False).",
+    "impact": "The interactive debugger allows arbitrary Python execution via the console (RCE).",
+    "tags": [
+      "flask",
+      "werkzeug",
+      "debug-console",
+      "rce"
+    ]
+  },
+  {
+    "id": "java_exception_stack",
+    "name": "Java exception stack trace",
+    "category": "java",
+    "pattern": "(?:^|\\n)\\s*at (?:com|org|net|io|java|javax|jakarta)\\.[\\w.$]{2,120}\\([\\w.$]+\\.java:\\d{1,6}\\)",
+    "severity": "medium",
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-209"
+    ],
+    "remediation": "Return generic error pages; log stack traces server-side only.",
+    "impact": "Reveals framework versions, package structure and code paths.",
+    "tags": [
+      "java",
+      "stack-trace"
+    ]
+  },
+  {
+    "id": "java_exception_header",
+    "name": "Java exception header",
+    "category": "java",
+    "pattern": "(?:Caused by:|(?:^|\\n)\\s*(?:Exception|Error) in thread )[\\w.$]{0,120}(?:Exception|Error)",
+    "severity": "medium",
+    "confidence": 0.85,
+    "cwe": [
+      "CWE-209"
+    ],
+    "remediation": "Handle exceptions in a global handler and hide class names.",
+    "impact": "Exposes exception classes and library internals.",
+    "tags": [
+      "java",
+      "stack-trace"
+    ]
+  },
+  {
+    "id": "java_lang_exception",
+    "name": "java.lang exception",
+    "category": "java",
+    "pattern": "java\\.lang\\.[A-Z]\\w{2,40}(?:Exception|Error)",
+    "severity": "medium",
+    "confidence": 0.85,
+    "cwe": [
+      "CWE-209"
+    ],
+    "remediation": "Suppress JVM exception class names in HTTP responses.",
+    "impact": "Confirms JVM stack and exception semantics.",
+    "tags": [
+      "java",
+      "stack-trace"
+    ]
+  },
+  {
+    "id": "spring_boot_error",
+    "name": "Spring Boot error page",
+    "category": "framework",
+    "pattern": "(?:org\\.springframework\\.[\\w.$]{2,120}(?:Exception|Error)|Whitelabel Error Page|There was an unexpected error)",
+    "severity": "low",
+    "confidence": 0.85,
+    "cwe": [
+      "CWE-209"
+    ],
+    "remediation": "Configure a custom error controller (server.error.include-stacktrace=never).",
+    "impact": "Generic Spring error pages reveal framework identity; detailed ones leak internals.",
+    "tags": [
+      "spring",
+      "java",
+      "error-page"
+    ]
+  },
+  {
+    "id": "hibernate_error",
+    "name": "Hibernate error",
+    "category": "framework",
+    "pattern": "(?:org\\.hibernate\\.[\\w.$]{2,120}|could not extract ResultSet|SQLGrammarException|LazyInitializationException)",
+    "severity": "medium",
+    "confidence": 0.85,
+    "cwe": [
+      "CWE-209"
+    ],
+    "remediation": "Catch persistence exceptions and map them to generic responses.",
+    "impact": "Leaks entity names, HQL and generated SQL.",
+    "tags": [
+      "hibernate",
+      "orm",
+      "java"
+    ]
+  },
+  {
+    "id": "dotnet_ysod",
+    "name": ".NET yellow screen of death",
+    "category": "dotnet",
+    "pattern": "(?:Server Error in '/' Application|Runtime Error</h2>|Description:\\s*An unhandled exception occurred during the execution of the current web request)",
+    "severity": "medium",
+    "confidence": 0.95,
+    "cwe": [
+      "CWE-209"
+    ],
+    "remediation": "Set customErrors mode=\"On\" / UseExceptionHandler and disable stack traces.",
+    "impact": "YSOD pages expose stack traces, source lines and assembly versions.",
+    "tags": [
+      "dotnet",
+      "aspnet",
+      "stack-trace"
+    ]
+  },
+  {
+    "id": "dotnet_exception",
+    "name": ".NET exception type",
+    "category": "dotnet",
+    "pattern": "System\\.(?:NullReference|InvalidOperation|ArgumentNull|ArgumentOutOfRange|Format|Sql|Web|IO|Data)\\w*Exception",
+    "severity": "medium",
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-209"
+    ],
+    "remediation": "Return ProblemDetails without exception types in production.",
+    "impact": "Reveals .NET exception classes and failing components.",
+    "tags": [
+      "dotnet",
+      "stack-trace"
+    ]
+  },
+  {
+    "id": "dotnet_stack_frame",
+    "name": ".NET stack frame with source path",
+    "category": "dotnet",
+    "pattern": "at [\\w.<>+`]{2,120}\\([^)]{0,160}\\) in [A-Za-z]:\\\\\\\\[^\\n:]{3,200}:\\w*line \\d+",
+    "severity": "medium",
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-209",
+      "CWE-200"
+    ],
+    "remediation": "Publish without PDB files and disable detailed errors.",
+    "impact": "Leaks internal directory layout and source file names of the deployment.",
+    "tags": [
+      "dotnet",
+      "path-disclosure",
+      "stack-trace"
+    ]
+  },
+  {
+    "id": "dotnet_inetpub_path",
+    "name": "IIS web root path",
+    "category": "dotnet",
+    "pattern": "[A-Za-z]:\\\\\\\\inetpub\\\\\\\\|D:\\\\\\\\www|C:\\\\\\\\wwwroot",
+    "severity": "medium",
+    "confidence": 0.85,
+    "cwe": [
+      "CWE-200"
+    ],
+    "remediation": "Avoid emitting filesystem paths in responses.",
+    "impact": "Reveals the IIS deployment path, easing path traversal or LFI attempts.",
+    "tags": [
+      "dotnet",
+      "iis",
+      "path-disclosure"
+    ]
+  },
+  {
+    "id": "node_stack_frame",
+    "name": "Node.js stack frame",
+    "category": "node",
+    "pattern": "(?:^|\\n)\\s*at (?:Object\\.<anonymous>|async |new )?[\\w.$<>\\[\\]]{0,120} \\(?(?:/|[A-Za-z]:\\\\\\\\|node:)[^\\s()]{2,200}:\\d{1,6}:\\d{1,6}\\)?",
+    "severity": "medium",
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-209"
+    ],
+    "remediation": "Use a production error handler that returns generic messages and no stack.",
+    "impact": "Reveals source layout, file names and library internals of the Node service.",
+    "tags": [
+      "node",
+      "stack-trace"
+    ]
+  },
+  {
+    "id": "node_modules_path",
+    "name": "node_modules path disclosure",
+    "category": "node",
+    "pattern": "node_modules/[@\\w.-]{1,80}(?:/[\\w.-]{1,80}){0,4}",
+    "severity": "low",
+    "confidence": 0.8,
+    "cwe": [
+      "CWE-200"
+    ],
+    "remediation": "Strip stack traces from API error payloads.",
+    "impact": "Discloses installed npm packages, aiding dependency CVE attacks.",
+    "tags": [
+      "node",
+      "path-disclosure"
+    ]
+  },
+  {
+    "id": "node_typeerror_undefined",
+    "name": "Node.js TypeError (undefined property)",
+    "category": "node",
+    "pattern": "TypeError: (?:Cannot read propert(?:y|ies) (?:of undefined|null)|undefined is not a function|null is not an object)",
+    "severity": "medium",
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-209"
+    ],
+    "remediation": "Validate inputs and return sanitised error payloads.",
+    "impact": "Leaks internal variable and service names plus code paths.",
+    "tags": [
+      "node",
+      "stack-trace"
+    ]
+  },
+  {
+    "id": "node_json_syntax_error",
+    "name": "JSON parse SyntaxError",
+    "category": "node",
+    "pattern": "SyntaxError: (?:Unexpected token|Unexpected end of JSON input|Expected property name|JSON\\.parse)",
+    "severity": "medium",
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-209"
+    ],
+    "remediation": "Return a 400 with a generic message for malformed payloads.",
+    "impact": "Exposes parser internals, file paths and the parsing middleware chain.",
+    "tags": [
+      "node",
+      "json",
+      "error-page"
+    ]
+  },
+  {
+    "id": "express_unhandled_rejection",
+    "name": "Unhandled promise rejection",
+    "category": "node",
+    "pattern": "(?:UnhandledPromiseRejection|ERR_HTTP_HEADERS_SENT|Cannot set headers after they are sent|Express\\s+\\d+\\.\\d+)",
+    "severity": "low",
+    "confidence": 0.8,
+    "cwe": [
+      "CWE-209"
+    ],
+    "remediation": "Add a global unhandledRejection handler and hide details.",
+    "impact": "Reveals async failure modes of the Express application.",
+    "tags": [
+      "node",
+      "express",
+      "error-page"
+    ]
+  },
+  {
+    "id": "nextjs_error_overlay",
+    "name": "Next.js / React error overlay",
+    "category": "node",
+    "pattern": "(?:__NEXT_DATA__|nextjs-portal|Unhandled Runtime Error|Call Stack|react-dom\\.development\\.js)",
+    "severity": "low",
+    "confidence": 0.75,
+    "cwe": [
+      "CWE-209"
+    ],
+    "remediation": "Disable development overlays in production builds.",
+    "impact": "Client-side overlays expose component names and bundle structure.",
+    "tags": [
+      "node",
+      "react",
+      "nextjs"
+    ]
+  },
+  {
+    "id": "go_panic",
+    "name": "Go panic",
+    "category": "go",
+    "pattern": "(?:^|\\n)panic: [\\w.*()\\[\\]/ ]{2,160}|goroutine \\d{1,6} \\[running\\]",
+    "severity": "medium",
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-209"
+    ],
+    "remediation": "Recover panics and return a generic 500 response.",
+    "impact": "Panic output reveals goroutine state, handler names and source paths.",
+    "tags": [
+      "go",
+      "stack-trace"
+    ]
+  },
+  {
+    "id": "go_source_path",
+    "name": "Go source path with offset",
+    "category": "go",
+    "pattern": "(?:/home/[\\w.-]{1,60}/go/src/|/go/src/|\\.go:\\d{1,6} \\+0x[0-9a-f]{4,})",
+    "severity": "medium",
+    "confidence": 0.85,
+    "cwe": [
+      "CWE-200"
+    ],
+    "remediation": "Hide stack traces in production (debug.Stack() only to logs).",
+    "impact": "Reveals build environment and package layout.",
+    "tags": [
+      "go",
+      "path-disclosure"
+    ]
+  },
+  {
+    "id": "ruby_backtrace",
+    "name": "Ruby backtrace frame",
+    "category": "ruby",
+    "pattern": "(?:^|\\n)\\s*from /[\\w./-]{2,200}\\.rb:\\d{1,6}:in ",
+    "severity": "medium",
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-209"
+    ],
+    "remediation": "Configure production error pages without backtraces (config.consider_all_requests_local = false).",
+    "impact": "Exposes gem versions, absolute paths and application structure.",
+    "tags": [
+      "ruby",
+      "stack-trace"
+    ]
+  },
+  {
+    "id": "rails_error_page",
+    "name": "Ruby on Rails error page",
+    "category": "framework",
+    "pattern": "(?:ActionController::[\\w:]+|ActiveRecord::[\\w:]+|Rails\\.root:|Showing [^\\n]{0,120} where line #\\d+ raised|Webpacker can't find)",
+    "severity": "medium",
+    "confidence": 0.9,
+    "cwe": [
+      "CWE-209"
+    ],
+    "remediation": "Disable detailed exception pages in production.",
+    "impact": "Rails detail pages reveal source snippets, params and gem internals.",
+    "tags": [
+      "rails",
+      "ruby",
+      "stack-trace"
+    ]
+  },
+  {
+    "id": "twig_error",
+    "name": "Twig template error",
+    "category": "template",
+    "pattern": "(?:Twig_(?:Error|Exception)|Twig\\\\Error\\\\|Unable to find template \\\"[^\\\"]+\\\")",
+    "severity": "medium",
+    "confidence": 0.85,
+    "cwe": [
+      "CWE-209"
+    ],
+    "remediation": "Return generic error pages and disable Twig debug mode.",
+    "impact": "Twig errors disclose template names, paths and variable dumps.",
+    "tags": [
+      "twig",
+      "php",
+      "template"
+    ]
+  },
+  {
+    "id": "blade_error",
+    "name": "Laravel Blade / Ignition error",
+    "category": "template",
+    "pattern": "(?:Whoops! There was an error|Facade\\\\Ignition|Illuminate\\\\[\\w\\\\]{2,120}|laravel/framework)",
+    "severity": "medium",
+    "confidence": 0.85,
+    "cwe": [
+      "CWE-209",
+      "CWE-215"
+    ],
+    "remediation": "Set APP_DEBUG=false in production.",
+    "impact": "Laravel Ignition pages expose env vars, queries and source snippets.",
+    "tags": [
+      "laravel",
+      "php",
+      "template",
+      "debug-console"
+    ]
+  },
+  {
+    "id": "velocity_error",
+    "name": "Apache Velocity error",
+    "category": "template",
+    "pattern": "org\\.apache\\.velocity\\.[\\w.$]{2,120}",
+    "severity": "low",
+    "confidence": 0.8,
+    "cwe": [
+      "CWE-209"
+    ],
+    "remediation": "Catch Velocity exceptions and hide template details.",
+    "impact": "Reveals template engine and context variable names.",
+    "tags": [
+      "velocity",
+      "java",
+      "template"
+    ]
+  },
+  {
+    "id": "freemarker_error",
+    "name": "FreeMarker error",
+    "category": "template",
+    "pattern": "(?:freemarker\\.(?:core|template|ext)\\.[\\w.$]{2,120}|FreeMarker template error)",
+    "severity": "low",
+    "confidence": 0.8,
+    "cwe": [
+      "CWE-209"
+    ],
+    "remediation": "Render a generic error page and log template errors.",
+    "impact": "Discloses template names and FreeMarker internals.",
+    "tags": [
+      "freemarker",
+      "java",
+      "template"
+    ]
+  },
+  {
+    "id": "jinja2_error",
+    "name": "Jinja2 template error",
+    "category": "template",
+    "pattern": "(?:jinja2\\.exceptions\\.\\w+|UndefinedError: [^\\n]{0,120} is undefined|TemplateSyntaxError:)",
+    "severity": "low",
+    "confidence": 0.8,
+    "cwe": [
+      "CWE-209"
+    ],
+    "remediation": "Disable template debug output in production.",
+    "impact": "Reveals template names, variables and rendering internals.",
+    "tags": [
+      "jinja2",
+      "python",
+      "template"
+    ]
+  },
+  {
+    "id": "handlebars_error",
+    "name": "Handlebars template error",
+    "category": "template",
+    "pattern": "(?:Handlebars\\.Exception|Error: (?:Missing helper|The partial [^\\n]{0,80} could not be found))",
+    "severity": "low",
+    "confidence": 0.75,
+    "cwe": [
+      "CWE-209"
+    ],
+    "remediation": "Precompile templates and return generic errors.",
+    "impact": "Discloses template helper names and partial paths.",
+    "tags": [
+      "handlebars",
+      "node",
+      "template"
+    ]
+  },
+  {
+    "id": "unix_app_path",
+    "name": "Unix application path",
+    "category": "filesystem",
+    "pattern": "(?:/var/www|/srv/|/home/[\\w.-]{1,40}/public_html|/opt/[\\w.-]{1,40}/app|/usr/local/[\\w.-]{1,40}/|/var/log/[\\w.-]{1,40}/)",
+    "severity": "medium",
+    "confidence": 0.85,
+    "cwe": [
+      "CWE-200"
+    ],
+    "remediation": "Never echo absolute filesystem paths in responses.",
+    "impact": "Reveals the deployment layout, useful for LFI and path traversal.",
+    "tags": [
+      "path-disclosure"
+    ]
+  },
+  {
+    "id": "windows_app_path",
+    "name": "Windows application path",
+    "category": "filesystem",
+    "pattern": "[A-Za-z]:\\\\\\\\(?:inetpub|wwwroot|xampp|Apache24|Sites|Web)\\\\\\\\",
+    "severity": "medium",
+    "confidence": 0.85,
+    "cwe": [
+      "CWE-200"
+    ],
+    "remediation": "Do not include filesystem paths in error output.",
+    "impact": "Reveals the Windows deployment path and web root.",
+    "tags": [
+      "path-disclosure",
+      "windows"
+    ]
+  },
+  {
+    "id": "connection_string",
+    "name": "Database connection string",
+    "category": "config",
+    "pattern": "(?i)(?:Data Source=[\\w.\\\\-]{1,80};[^\\n]{0,120}(?:Password|pwd)=|(?:postgres|postgresql|mysql|mongodb|redis|amqp)://[^\\s\\\"'<>]{3,200})",
+    "severity": "medium",
+    "confidence": 0.85,
+    "cwe": [
+      "CWE-200",
+      "CWE-522"
+    ],
+    "remediation": "Redact connection strings; never return them in error payloads.",
+    "impact": "Discloses database hosts, ports, usernames and often passwords.",
+    "tags": [
+      "connection-string",
+      "credentials"
+    ]
+  },
+  {
+    "id": "config_password_assignment",
+    "name": "Password assignment in output",
+    "category": "config",
+    "pattern": "(?i)\\b(?:password|passwd|pwd|secret|api[_-]?key|access[_-]?key)\\b\\s*[=:]\\s*[\\\"']?[^\\s\\\"'<>,;]{4,80}",
+    "severity": "medium",
+    "confidence": 0.7,
+    "cwe": [
+      "CWE-200",
+      "CWE-522"
+    ],
+    "remediation": "Mask credential values and keep configuration out of responses.",
+    "impact": "Exposes credential material directly in HTTP responses.",
+    "tags": [
+      "credentials",
+      "config"
+    ]
+  },
+  {
+    "id": "debug_flag_enabled",
+    "name": "Debug flag enabled in output",
+    "category": "config",
+    "pattern": "(?i)\\b(?:APP_DEBUG|DEBUG|DEBUG_MODE)\\s*[=:]\\s*(?:true|True|1|\\\"true\\\")",
+    "severity": "low",
+    "confidence": 0.7,
+    "cwe": [
+      "CWE-215"
+    ],
+    "remediation": "Disable debug flags in production configuration.",
+    "impact": "Confirms debug mode, which usually correlates with verbose error output.",
+    "tags": [
+      "debug",
+      "config"
+    ]
+  },
+  {
+    "id": "xdebug_enabled",
+    "name": "Xdebug enabled",
+    "category": "config",
+    "pattern": "(?:Xdebug|XDEBUG_(?:MODE|SESSION|CONFIG)|xdebug\\.var_display_max_depth)",
+    "severity": "low",
+    "confidence": 0.75,
+    "cwe": [
+      "CWE-215"
+    ],
+    "remediation": "Disable Xdebug in production php.ini.",
+    "impact": "Xdebug output leaks variable contents and stack traces, and enables remote debugging.",
+    "tags": [
+      "php",
+      "debug"
+    ]
+  },
+  {
+    "id": "flask_debug_flag",
+    "name": "Flask debug flag",
+    "category": "framework",
+    "pattern": "(?:app\\.debug\\s*=\\s*True|FLASK_DEBUG\\s*=\\s*1|FLASK_ENV=development)",
+    "severity": "low",
+    "confidence": 0.75,
+    "cwe": [
+      "CWE-215"
+    ],
+    "remediation": "Run Flask with debug=False in production.",
+    "impact": "Debug mode enables the Werkzeug console and verbose tracebacks.",
+    "tags": [
+      "flask",
+      "debug",
+      "python"
+    ]
+  },
+  {
+    "id": "source_php_tag",
+    "name": "PHP source code fragment",
+    "category": "source",
+    "pattern": "<\\?php\\s",
+    "severity": "medium",
+    "confidence": 0.8,
+    "cwe": [
+      "CWE-200",
+      "CWE-540"
+    ],
+    "remediation": "Serve source files outside the document root / fix handler mapping.",
+    "impact": "Source disclosure reveals logic, credentials and SQL queries.",
+    "tags": [
+      "source-disclosure",
+      "php"
+    ]
+  },
+  {
+    "id": "source_python_def",
+    "name": "Python source fragment",
+    "category": "source",
+    "pattern": "(?m)^\\s*(?:def __init__\\(self|class \\w+\\([^)\\n]{0,60}\\):\\s*$|import \\w+\\s*$)",
+    "severity": "low",
+    "confidence": 0.65,
+    "cwe": [
+      "CWE-200",
+      "CWE-540"
+    ],
+    "remediation": "Prevent static serving of .py sources; disable tracebacks.",
+    "impact": "Reveals application structure and imports.",
+    "tags": [
+      "source-disclosure",
+      "python"
+    ]
+  },
+  {
+    "id": "source_java_package",
+    "name": "Java source fragment",
+    "category": "source",
+    "pattern": "(?m)^\\s*package com\\.[\\w.]{2,120};|^\\s*import (?:java|org|com)\\.[\\w.]{2,120};",
+    "severity": "low",
+    "confidence": 0.7,
+    "cwe": [
+      "CWE-200",
+      "CWE-540"
+    ],
+    "remediation": "Avoid returning source or compiled debug info to clients.",
+    "impact": "Discloses package names and application structure.",
+    "tags": [
+      "source-disclosure",
+      "java"
+    ]
+  },
+  {
+    "id": "source_c_include",
+    "name": "C/C++ source fragment",
+    "category": "source",
+    "pattern": "(?m)^\\s*#include\\s*[<\\\"][\\w./-]{2,120}[>\\\"]",
+    "severity": "low",
+    "confidence": 0.7,
+    "cwe": [
+      "CWE-200",
+      "CWE-540"
+    ],
+    "remediation": "Do not expose C/C++ sources through the web root.",
+    "impact": "Reveals build-time dependencies and code layout.",
+    "tags": [
+      "source-disclosure"
+    ]
+  },
+  {
+    "id": "internal_hostname",
+    "name": "Internal hostname with port",
+    "category": "internals",
+    "pattern": "(?i)\\b(?:[a-z0-9-]{1,40}\\.){0,3}(?:internal|intranet|corp|lan|local|localdomain)(?:\\.[a-z]{2,10})?\\b(?::\\d{2,5})?",
+    "severity": "low",
+    "confidence": 0.6,
+    "cwe": [
+      "CWE-200"
+    ],
+    "remediation": "Use public identifiers in client-facing messages.",
+    "impact": "Reveals internal DNS names that can be targeted on the internal network.",
+    "tags": [
+      "internal-host",
+      "network"
+    ]
+  },
+  {
+    "id": "request_trace_id",
+    "name": "Request/trace identifier",
+    "category": "internals",
+    "pattern": "(?i)\\b(?:x-request-id|request[_-]?id|correlation[_-]?id|trace[_-]?id|span[_-]?id)\\b[\\\"']?\\s*[:=]\\s*[\\\"']?[A-Za-z0-9._-]{6,64}",
+    "severity": "informational",
+    "confidence": 0.55,
+    "cwe": [
+      "CWE-200"
+    ],
+    "remediation": "Keep trace identifiers out of public error payloads where they are not needed.",
+    "impact": "Trace identifiers can help correlate internal logs but usually carry low risk.",
+    "tags": [
+      "trace-id"
+    ]
+  },
+  {
+    "id": "generic_stack_trace_marker",
+    "name": "Generic stack trace marker",
+    "category": "generic",
+    "pattern": "(?:Stack trace:|Stack Trace:|Stacktrace:|\\bat <anonymous>\\b|\\bTraceback\\b)",
+    "severity": "low",
+    "confidence": 0.7,
+    "cwe": [
+      "CWE-209"
+    ],
+    "remediation": "Return a generic error page and log details server-side.",
+    "impact": "Confirms the application exposes internal execution context.",
+    "tags": [
+      "stack-trace",
+      "generic"
+    ]
+  },
+  {
+    "id": "symfony_error",
+    "name": "Symfony exception page",
+    "category": "framework",
+    "pattern": "(?:Symfony\\\\Component\\\\[\\w\\\\]{2,120}|Symfony Exception|Symfony\\\\Bundle\\\\[\\w\\\\]{2,120})",
+    "severity": "medium",
+    "confidence": 0.85,
+    "cwe": [
+      "CWE-209"
+    ],
+    "remediation": "Set APP_DEBUG=false and use a friendly error page.",
+    "impact": "Symfony debug pages expose env vars, routes and source snippets.",
+    "tags": [
+      "symfony",
+      "php",
+      "debug-console"
+    ]
+  }
+]

@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nexus Security Report &middot; {{ target.root_domain or target.url }}</title>
+<style>
+/* ---------------------------------------------------------------- reset */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  padding: 0;
+  background: #eef1f6;
+  color: #111827;
+  font-family: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif;
+  font-size: 13px;
+  line-height: 1.55;
+}
+h1, h2, h3, h4 { margin: 0; font-weight: 700; line-height: 1.25; color: #0b1220; }
+h2 { font-size: 21px; margin: 34px 0 6px; padding-bottom: 7px; border-bottom: 2px solid #cbd5e1; }
+h2 .secnum {
+  display: inline-block; min-width: 26px; margin-right: 10px; padding: 2px 7px;
+  border-radius: 4px; background: #16243c; color: #ffffff;
+  font-size: 13px; font-weight: 700; text-align: center; vertical-align: 3px;
+  letter-spacing: .02em;
+}
+h3 { font-size: 15px; }
+h4 { font-size: 12px; text-transform: uppercase; letter-spacing: .07em; color: #475569; margin: 14px 0 4px; }
+p { margin: 6px 0; }
+a { color: #1d4ed8; text-decoration: none; }
+a:hover { text-decoration: underline; }
+code, pre, .mono { font-family: "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace; }
+.mono { font-size: 11.5px; }
+.small { font-size: 11px; }
+.muted { color: #64748b; }
+.wrap { word-break: break-word; overflow-wrap: anywhere; }
+.lead { color: #475569; font-size: 13px; margin-bottom: 12px; max-width: 96ch; }
+.prose { max-width: 100ch; color: #1f2937; }
+
+/* ---------------------------------------------------------------- layout */
+.page {
+  max-width: 1180px;
+  margin: 0 auto 40px;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(15,23,42,.14), 0 12px 32px rgba(15,23,42,.08);
+}
+.pad { padding: 0 40px; }
+section { padding: 4px 0 10px; }
+
+/* ---------------------------------------------------------------- cover */
+.cover {
+  background: linear-gradient(150deg, #0b1220 0%, #16243c 55%, #1e3a5f 100%);
+  color: #e8eef8;
+  padding: 54px 44px 40px;
+  position: relative;
+}
+.cover .brand { display: flex; align-items: center; gap: 10px; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #93c5fd; }
+.cover .brand .dot { width: 9px; height: 9px; border-radius: 50%; background: #38bdf8; box-shadow: 0 0 0 4px rgba(56,189,248,.2); }
+.cover h1 { color: #ffffff; font-size: 40px; letter-spacing: -.6px; margin: 26px 0 6px; }
+.cover .target { font-size: 17px; color: #bfdbfe; word-break: break-all; }
+.cover .label { font-size: 13px; color: #94a3b8; margin-top: 2px; }
+.cover-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  gap: 1px;
+  margin-top: 30px;
+  background: rgba(148,163,184,.28);
+  border: 1px solid rgba(148,163,184,.28);
+}
+.cover-grid div { background: #101c30; padding: 12px 14px; }
+.cover-grid .k { font-size: 10px; letter-spacing: .13em; text-transform: uppercase; color: #94a3b8; }
+.cover-grid .v { font-size: 15px; font-weight: 600; color: #e2e8f0; word-break: break-word; }
+.rating-badge {
+  display: inline-block; margin-top: 26px; padding: 9px 18px; border-radius: 4px;
+  font-size: 14px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
+  background: #f8fafc; color: #0b1220;
+}
+.rating-Critical { background: #7f1d1d; color: #fee2e2; }
+.rating-High { background: #b91c1c; color: #fff1f1; }
+.rating-Medium { background: #c2410c; color: #fff7ed; }
+.rating-Low { background: #0f766e; color: #ecfdf5; }
+.rating-Minimal { background: #166534; color: #ecfdf5; }
+
+/* ---------------------------------------------------------------- chips */
+.chip {
+  display: inline-block; padding: 2px 8px; border-radius: 3px; font-size: 10.5px;
+  font-weight: 700; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap;
+  color: #ffffff; background: #475569;
+}
+.chip.sev-critical { background: #7f1d1d; }
+.chip.sev-high { background: #b91c1c; }
+.chip.sev-medium { background: #c2410c; }
+.chip.sev-low { background: #0f766e; }
+.chip.sev-informational { background: #1d4ed8; }
+.chip.ghost { background: #e2e8f0; color: #334155; font-weight: 600; text-transform: none; letter-spacing: 0; }
+.chip.st-completed { background: #15803d; }
+.chip.st-partially-completed { background: #c2410c; }
+.chip.st-failed { background: #b91c1c; }
+.chip.st-skipped, .chip.st-unsupported { background: #64748b; }
+.chip.st-pending, .chip.st-running { background: #1d4ed8; }
+
+/* ---------------------------------------------------------------- tables */
+table.grid { width: 100%; border-collapse: collapse; margin: 10px 0 16px; font-size: 12px; }
+table.grid th, table.grid td { padding: 6px 9px; text-align: left; vertical-align: top; border-bottom: 1px solid #e5e7eb; }
+table.grid thead th {
+  background: #f1f5f9; color: #334155; font-size: 10.5px; letter-spacing: .06em;
+  text-transform: uppercase; border-bottom: 2px solid #cbd5e1; position: sticky; top: 0;
+}
+table.grid tbody tr:nth-child(even) td { background: #fafbfd; }
+table.grid th.rowhead { font-weight: 600; color: #475569; background: #f8fafc; width: 22%; }
+table.compact th, table.compact td { padding: 5px 8px; }
+table.grid tr.empty td { text-align: center; color: #94a3b8; font-style: italic; }
+.w-30 { width: 30%; }
+.w-12 { width: 12%; }
+.w-8 { width: 8%; }
+.nowrap { white-space: nowrap; }
+
+/* ---------------------------------------------------------------- cards */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(148px, 1fr)); gap: 10px; margin: 14px 0 18px; }
+.card { border: 1px solid #dbe2ea; border-left: 4px solid #94a3b8; border-radius: 3px; padding: 11px 13px; background: #fbfcfe; }
+.card .n { font-size: 25px; font-weight: 700; line-height: 1.1; color: #0b1220; }
+.card .l { font-size: 10.5px; text-transform: uppercase; letter-spacing: .09em; color: #64748b; margin-top: 3px; }
+.card.c-critical { border-left-color: #7f1d1d; }
+.card.c-high { border-left-color: #b91c1c; }
+.card.c-medium { border-left-color: #c2410c; }
+.card.c-low { border-left-color: #0f766e; }
+.card.c-informational { border-left-color: #1d4ed8; }
+.card.c-neutral { border-left-color: #475569; }
+
+.bar { height: 6px; background: #e5e7eb; border-radius: 3px; overflow: hidden; min-width: 70px; }
+.bar span { display: block; height: 100%; background: #2563eb; }
+
+/* ---------------------------------------------------------------- toc */
+.toc { columns: 2; column-gap: 34px; margin: 12px 0 6px; font-size: 12.5px; }
+.toc ol { margin: 0; padding-left: 20px; }
+.toc li { margin: 3px 0; break-inside: avoid; }
+.toc a { color: #1f2937; }
+.toc a:hover { color: #1d4ed8; }
+
+/* ---------------------------------------------------------------- findings */
+.finding { border: 1px solid #dbe2ea; border-left-width: 5px; border-radius: 3px; padding: 13px 15px; margin: 14px 0; background: #ffffff; break-inside: avoid-page; }
+.sev-border-critical { border-left-color: #7f1d1d; }
+.sev-border-high { border-left-color: #b91c1c; }
+.sev-border-medium { border-left-color: #c2410c; }
+.sev-border-low { border-left-color: #0f766e; }
+.sev-border-informational { border-left-color: #1d4ed8; }
+.finding-head { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: flex-start; }
+.finding-title { display: flex; gap: 8px; align-items: baseline; }
+.finding-num { color: #94a3b8; font-weight: 700; font-size: 12px; }
+.finding-chips { display: flex; gap: 5px; flex-wrap: wrap; }
+.meta-grid { margin: 10px 0 6px; }
+.severity-group { margin-top: 22px; }
+.severity-group h3 { display: flex; align-items: center; gap: 8px; font-size: 14px; padding: 5px 0; border-bottom: 1px dashed #cbd5e1; }
+
+/* ---------------------------------------------------------------- evidence */
+details.evidence { margin-top: 10px; border: 1px solid #e2e8f0; border-radius: 3px; background: #fbfcfe; }
+details.evidence > summary { cursor: pointer; padding: 7px 11px; font-size: 11.5px; font-weight: 600; color: #334155; background: #f1f5f9; }
+details.evidence > summary:hover { background: #e8eef7; }
+.evidence-item { padding: 9px 11px; border-top: 1px solid #e8eef7; }
+.evidence-type { font-size: 10.5px; text-transform: uppercase; letter-spacing: .07em; color: #64748b; margin-bottom: 5px; }
+.ev-label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: #475569; margin: 7px 0 3px; }
+pre.code {
+  margin: 0 0 4px; padding: 9px 11px; background: #0f172a; color: #e2e8f0; border-radius: 3px;
+  font-size: 10.8px; line-height: 1.5; overflow-x: auto; white-space: pre-wrap; word-break: break-word;
+}
+
+/* ---------------------------------------------------------------- callouts */
+.callout { border-left: 4px solid #2563eb; background: #eff6ff; padding: 11px 14px; margin: 14px 0; border-radius: 3px; }
+.callout.warn { border-left-color: #c2410c; background: #fff7ed; }
+.callout.danger { border-left-color: #b91c1c; background: #fef2f2; }
+.callout h4 { margin-top: 0; color: #1e3a8a; }
+.callout.warn h4 { color: #9a3412; }
+.callout.danger h4 { color: #991b1b; }
+ul.tight { margin: 6px 0; padding-left: 20px; }
+ul.tight li { margin: 3px 0; }
+ol.tight { margin: 6px 0; padding-left: 22px; }
+
+/* ---------------------------------------------------------------- footer */
+footer.report-footer { border-top: 1px solid #dbe2ea; margin-top: 34px; padding: 12px 40px 20px; color: #64748b; font-size: 11px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; }
+.no-print { }
+
+/* ---------------------------------------------------------------- print */
+@page { size: A4; margin: 15mm 12mm 18mm; }
+@media print {
+  body { background: #ffffff; font-size: 10.5px; }
+  .page { max-width: none; margin: 0; box-shadow: none; }
+  .pad { padding: 0; }
+  .cover { padding: 24mm 0 10mm; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .cover h1 { font-size: 30px; }
+  h2 { page-break-after: avoid; font-size: 16px; margin-top: 18px; }
+  h3, h4 { page-break-after: avoid; }
+  table.grid { page-break-inside: auto; font-size: 9.5px; }
+  table.grid thead { display: table-header-group; }
+  table.grid tr { page-break-inside: avoid; }
+  .finding { page-break-inside: avoid; }
+  .cards { page-break-inside: avoid; }
+  details.evidence { display: block; }
+  details.evidence > summary { list-style: none; }
+  details.evidence:not([open]) > *:not(summary) { display: block !important; }
+  .no-print { display: none !important; }
+  pre.code { background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; }
+  a { color: #0f172a; }
+  .page-break { page-break-before: always; }
+}
+@media (max-width: 760px) {
+  .pad, footer.report-footer { padding-left: 18px; padding-right: 18px; }
+  .cover { padding: 32px 18px 26px; }
+  .cover h1 { font-size: 27px; }
+  .toc { columns: 1; }
+  table.grid { font-size: 11px; }
+}
+</style>
+</head>
+<body>
+{% import "_macros.j2" as m %}
+
+<div class="page">
+
+  <!-- ============================ COVER ============================ -->
+  <div class="cover">
+    <div class="brand"><span class="dot"></span> Nexus Security Scanner</div>
+    <h1>External Attack Surface &amp; Disclosure Assessment</h1>
+    <div class="target">{{ target.url }}</div>
+    <div class="label">{{ target.label }}{% if target.root_domain %} &middot; root domain <strong>{{ target.root_domain }}</strong>{% endif %}</div>
+
+    <div class="cover-grid">
+      <div><div class="k">Scan ID</div><div class="v mono">{{ meta.scan_id }}</div></div>
+      <div><div class="k">Report date</div><div class="v">{{ timing.generated_at_display }}</div></div>
+      <div><div class="k">Scan status</div><div class="v">{{ status.status_label }}</div></div>
+      <div><div class="k">Duration</div><div class="v">{{ timing.duration_display }}</div></div>
+      <div><div class="k">Findings</div><div class="v">{{ executive_summary.total_findings }}</div></div>
+      <div><div class="k">Risk score</div><div class="v">{{ final_assessment.risk_score }} / 100</div></div>
+      <div><div class="k">Scanner version</div><div class="v">{{ meta.scanner_version }}</div></div>
+      <div><div class="k">Authorization</div><div class="v">{{ 'Confirmed' if target.authorization_confirmed else 'Not confirmed' }}</div></div>
+    </div>
+
+    <div class="rating-badge rating-{{ final_assessment.risk_rating }}">Overall risk: {{ final_assessment.risk_rating }}</div>
+  </div>
+
+  <div class="pad">
+
+  <!-- ============================ TOC ============================ -->
+  <section id="contents">
+    {{ m.section('', 'Contents', 'toc', '') }}
+    <div class="toc">
+      <ol>
+        <li><a href="#executive-summary">Executive summary</a></li>
+        <li><a href="#target-information">Target information</a></li>
+        <li><a href="#scan-configuration">Scan configuration</a></li>
+        <li><a href="#timing">Start / end times &amp; duration</a></li>
+        <li><a href="#completion-status">Completion status</a></li>
+        <li><a href="#phase-results">Phase results</a></li>
+        <li><a href="#attack-surface">Attack surface overview</a></li>
+        <li><a href="#subdomains">Subdomains</a></li>
+        <li><a href="#hosts">Hosts</a></li>
+        <li><a href="#technologies">Technology fingerprinting</a></li>
+        <li><a href="#endpoints">Endpoint inventory</a></li>
+        <li><a href="#sensitive-information">Sensitive information</a></li>
+        <li><a href="#vulnerabilities">Security vulnerabilities</a></li>
+        <li><a href="#evidence">Evidence</a></li>
+        <li><a href="#severity-legend">Severity classification</a></li>
+        <li><a href="#confidence">Confidence scores</a></li>
+        <li><a href="#business-impact">Business impact</a></li>
+        <li><a href="#remediation">Remediation guidance</a></li>
+        <li><a href="#limitations">Limitations &amp; unavailable checks</a></li>
+        <li><a href="#final-assessment">Final security assessment</a></li>
+        <li><a href="#appendix">Appendix: DNS, API routes, JS, cloud &amp; OSINT</a></li>
+      </ol>
+    </div>
+
+    <div class="cards">
+      {% for sev in ['critical','high','medium','low','informational'] %}
+      <div class="card c-{{ sev }}">
+        <div class="n">{{ executive_summary.counts[sev] }}</div>
+        <div class="l">{{ sev|capitalize }}</div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- ============================ 1 EXECUTIVE SUMMARY ============================ -->
+  <section id="executive-summary">
+    {{ m.section('1', 'Executive Summary', 'executive-summary') }}
+    <p class="prose">{{ executive_summary.narrative }}</p>
+
+    <div class="cards">
+      <div class="card c-neutral"><div class="n">{{ attack_surface.hosts }}</div><div class="l">Hosts</div></div>
+      <div class="card c-neutral"><div class="n">{{ attack_surface.endpoints }}</div><div class="l">Endpoints</div></div>
+      <div class="card c-neutral"><div class="n">{{ attack_surface.parameters }}</div><div class="l">Parameters</div></div>
+      <div class="card c-neutral"><div class="n">{{ attack_surface.javascript_files }}</div><div class="l">JS files</div></div>
+      <div class="card c-neutral"><div class="n">{{ attack_surface.technologies }}</div><div class="l">Technologies</div></div>
+      <div class="card c-neutral"><div class="n">{{ attack_surface.requests }}</div><div class="l">HTTP requests</div></div>
+    </div>
+
+    <h3>Findings by severity</h3>
+    <table class="grid compact">
+      <thead><tr><th class="w-12">Severity</th><th class="w-8">Count</th><th class="w-30">Share</th><th>Interpretation</th></tr></thead>
+      <tbody>
+      {% set total_findings = executive_summary.total_findings %}
+      {% for row in severity_legend %}
+        <tr>
+          <td>{{ m.severity_chip(row.severity, row.label) }}</td>
+          <td><strong>{{ row.count }}</strong></td>
+          <td>{{ m.bar(row.count, total_findings if total_findings else 1, row.color) }}<span class="small muted">{{ row.percent }}%</span></td>
+          <td class="small">{{ row.meaning }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+
+    {% if executive_summary.top_risks %}
+    <h3>Top risks</h3>
+    <table class="grid compact">
+      <thead><tr><th class="w-8">#</th><th>Finding</th><th class="w-12">Severity</th><th class="w-8">Conf.</th><th>Location</th></tr></thead>
+      <tbody>
+      {% for risk in executive_summary.top_risks %}
+        <tr>
+          <td>{{ loop.index }}</td>
+          <td><strong>{{ risk.title }}</strong><div class="small muted">{{ risk.impact }}</div></td>
+          <td>{{ m.severity_chip(risk.severity) }}</td>
+          <td class="nowrap">{{ risk.confidence_pct }}%</td>
+          <td class="mono wrap">{{ risk.affected_url or '-' }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% endif %}
+
+    {% if executive_summary.findings_by_category %}
+    <h3>Findings by category</h3>
+    <table class="grid compact">
+      <thead><tr><th>Category</th><th class="w-12">Count</th><th class="w-30">Distribution</th></tr></thead>
+      <tbody>
+      {% for category, count in executive_summary.findings_by_category.items() %}
+        <tr><td class="mono">{{ category }}</td><td>{{ count }}</td><td>{{ m.bar(count, total_findings if total_findings else 1) }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% endif %}
+  </section>
+
+  <!-- ============================ 2 TARGET ============================ -->
+  <section id="target-information">
+    {{ m.section('2', 'Target Information', 'target-information') }}
+    {{ m.kv_table([
+        ('Target URL', target.url),
+        ('Root domain', target.root_domain or '-'),
+        ('Root host', target.root_host or '-'),
+        ('Label', target.label),
+        ('Authorization confirmed', 'Yes' if target.authorization_confirmed else 'No'),
+        ('Approved hosts', target.approved_hosts|length),
+        ('Third-party hosts (not scanned)', target.third_party_hosts|length),
+        ('Rejected hosts', target.rejected_hosts|length)
+    ]) }}
+
+    {% if target.approved_hosts %}
+    <h3>In-scope hosts</h3>
+    <p class="small mono wrap">{{ target.approved_hosts|join(', ') }}</p>
+    {% endif %}
+
+    {% if target.scope_rules %}
+    <h3>Scope rules</h3>
+    <table class="grid compact">
+      <thead><tr><th class="w-30">Rule</th><th>Value</th></tr></thead>
+      <tbody>
+      {% for key, value in target.scope_rules.items() %}
+        <tr><th class="rowhead">{{ key|replace('_',' ')|capitalize }}</th><td class="mono">{{ value }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% endif %}
+
+    {% if target.safety %}
+    <h3>Rules of engagement</h3>
+    <ul class="tight">{% for item in target.safety %}<li>{{ item }}</li>{% endfor %}</ul>
+    {% endif %}
+  </section>
+
+  <!-- ============================ 3 CONFIGURATION ============================ -->
+  <section id="scan-configuration">
+    {{ m.section('3', 'Scan Configuration', 'scan-configuration',
+       'The effective settings used by the engine for this run. Values come from the process settings merged with the per-scan overrides stored on the scan.') }}
+
+    {% for group in configuration.groups %}
+    <h3>{{ group.group }}</h3>
+    <table class="grid compact">
+      <thead><tr><th class="w-30">Setting</th><th>Value</th></tr></thead>
+      <tbody>
+      {% for row in group.rows %}
+        <tr><th class="rowhead">{{ row.key }}</th><td class="mono wrap">{{ row.value }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% endfor %}
+
+    {% if configuration.overrides %}
+    <h3>Per-scan overrides</h3>
+    <table class="grid compact">
+      <thead><tr><th class="w-30">Override</th><th>Value</th></tr></thead>
+      <tbody>
+      {% for key, value in configuration.overrides.items() %}
+        <tr><th class="rowhead">{{ key|replace('_',' ')|capitalize }}</th><td class="mono wrap">{{ value }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p class="muted small">No per-scan overrides were supplied; process defaults were used.</p>
+    {% endif %}
+  </section>
+
+  <!-- ============================ 4 TIMING ============================ -->
+  <section id="timing">
+    {{ m.section('4', 'Start, End and Duration', 'timing') }}
+    {{ m.kv_table([
+        ('Created', timing.created_at_display),
+        ('Started', timing.started_at_display),
+        ('Finished', timing.finished_at_display),
+        ('Duration', timing.duration_display),
+        ('Duration (seconds)', timing.duration_seconds),
+        ('Report generated', timing.generated_at_display),
+        ('HTTP requests issued', status.requests_total)
+    ]) }}
+  </section>
+
+  <!-- ============================ 5 STATUS ============================ -->
+  <section id="completion-status">
+    {{ m.section('5', 'Completion Status', 'completion-status') }}
+    <p>
+      Scan status: {{ m.status_chip(status.status, status.status_label) }}
+      &nbsp; Progress: <strong>{{ status.progress }}%</strong>
+      &nbsp; Phases completed: <strong>{{ status.completed_phases }}/{{ status.total_phases }}</strong>
+      {% if status.partial_phases %}&nbsp; Partial: <strong>{{ status.partial_phases }}</strong>{% endif %}
+      {% if status.failed_phases %}&nbsp; Failed: <strong>{{ status.failed_phases }}</strong>{% endif %}
+      {% if status.skipped_phases %}&nbsp; Skipped/unsupported: <strong>{{ status.skipped_phases }}</strong>{% endif %}
+    </p>
+    {% if status.error %}
+    <div class="callout danger"><h4>Scan error</h4><pre class="code">{{ status.error }}</pre></div>
+    {% endif %}
+
+    <table class="grid compact">
+      <thead>
+        <tr>
+          <th class="w-8">#</th><th>Phase</th><th class="w-12">Status</th>
+          <th class="w-8">Time</th><th class="w-8">Reqs</th><th class="w-8">Findings</th>
+          <th>Message / limitations</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for phase in phases %}
+        <tr>
+          <td class="nowrap">{{ phase.number }}</td>
+          <td><strong>{{ phase.name }}</strong><div class="small muted mono">{{ phase.key }}</div></td>
+          <td>{{ m.status_chip(phase.status, phase.status_label) }}</td>
+          <td class="nowrap small">{{ phase.duration_display }}</td>
+          <td class="nowrap">{{ phase.requests_made }}</td>
+          <td class="nowrap">{{ phase.findings_count }}</td>
+          <td class="small wrap">
+            {{ phase.message or '-' }}
+            {% if phase.limitations %}
+              <div class="muted">Limitations: {{ phase.limitations|join('; ') }}</div>
+            {% endif %}
+          </td>
+        </tr>
+      {% else %}
+        {{ m.empty_row(7, 'No phase rows were persisted for this scan.') }}
+      {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ============================ 6 PHASES ============================ -->
+  <section id="phase-results">
+    {{ m.section('6', 'Phase Results', 'phase-results',
+       'Every one of the eleven scanning phases, including the limitations each phase reported. A phase that could not run its checks reports partial, skipped or unsupported rather than completed.') }}
+
+    {% for phase in phases %}
+    <article class="finding" style="border-left-color:#2563eb;">
+      <header class="finding-head">
+        <div class="finding-title">
+          <span class="finding-num">{{ phase.number }}</span>
+          <h3>{{ phase.name }}</h3>
+        </div>
+        <div class="finding-chips">
+          {{ m.status_chip(phase.status, phase.status_label) }}
+          <span class="chip ghost">{{ phase.duration_display }}</span>
+          <span class="chip ghost">{{ phase.findings_count }} finding{{ '' if phase.findings_count == 1 else 's' }}</span>
+          <span class="chip ghost">{{ phase.requests_made }} requests</span>
+        </div>
+      </header>
+      <p class="small mono muted">{{ phase.key }}{% if phase.started_at_display and phase.started_at_display != '-' %} &middot; started {{ phase.started_at_display }} &middot; finished {{ phase.finished_at_display }}{% endif %}</p>
+      <p class="prose">{{ phase.message or 'The phase returned no message.' }}</p>
+
+      {% if phase.error %}
+      <div class="callout danger"><h4>Phase error</h4><pre class="code">{{ phase.error }}</pre></div>
+      {% endif %}
+
+      {% if phase.limitations %}
+      <h4>Limitations</h4>
+      <ul class="tight">{% for item in phase.limitations %}<li class="wrap">{{ item }}</li>{% endfor %}</ul>
+      {% endif %}
+
+      {% if phase.stats_pairs %}
+      <details class="evidence">
+        <summary>Phase statistics ({{ phase.stats_pairs|length }} counter{{ '' if phase.stats_pairs|length == 1 else 's' }})</summary>
+        <table class="grid compact" style="margin:0;">
+          <thead><tr><th class="w-30">Counter</th><th>Value</th></tr></thead>
+          <tbody>
+          {% for row in phase.stats_pairs %}
+            <tr><th class="rowhead">{{ row.key }}</th><td class="mono wrap">{{ row.value }}</td></tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </details>
+      {% endif %}
+    </article>
+    {% else %}
+    <p class="muted">No phase results were recorded.</p>
+    {% endfor %}
+  </section>
+
+  <!-- ============================ 7 ATTACK SURFACE ============================ -->
+  <section id="attack-surface">
+    {{ m.section('7', 'Attack Surface Overview', 'attack-surface') }}
+    <table class="grid compact">
+      <thead><tr><th>Asset class</th><th class="w-12">Count</th><th class="w-30">Share of findings-bearing surface</th></tr></thead>
+      <tbody>
+      {% set surface_rows = [
+        ('Hosts discovered', attack_surface.hosts),
+        ('Live hosts (HTTP < 500)', attack_surface.live_hosts),
+        ('Subdomains', attack_surface.subdomains),
+        ('Resolved subdomains', attack_surface.resolved_subdomains),
+        ('DNS records', attack_surface.dns_records),
+        ('Endpoints', attack_surface.endpoints),
+        ('Parameters', attack_surface.parameters),
+        ('Unique parameter names', attack_surface.unique_parameter_names),
+        ('JavaScript files', attack_surface.javascript_files),
+        ('API routes', attack_surface.api_routes),
+        ('Technologies (unique)', attack_surface.technologies),
+        ('Technology instances', attack_surface.technology_instances),
+        ('Assets (all kinds)', attack_surface.assets),
+        ('Cloud references', attack_surface.cloud_references),
+        ('OSINT artifacts', attack_surface.osint_artifacts),
+        ('Admin interfaces', attack_surface.admin_interfaces),
+        ('Documentation endpoints', attack_surface.documentation_endpoints),
+        ('Debug interfaces', attack_surface.debug_interfaces)
+      ] %}
+      {% set surface_max = [attack_surface.endpoints, attack_surface.assets, attack_surface.hosts, 1]|max %}
+      {% for label, count in surface_rows %}
+        <tr><td>{{ label }}</td><td><strong>{{ count }}</strong></td><td>{{ m.bar(count, surface_max) }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+
+    {% if assets.by_kind %}
+    <h3>Assets by kind</h3>
+    <table class="grid compact">
+      <thead><tr><th>Kind</th><th class="w-12">Count</th><th class="w-30">Distribution</th></tr></thead>
+      <tbody>
+      {% for kind, count in assets.by_kind.items() %}
+        <tr><td class="mono">{{ kind }}</td><td>{{ count }}</td><td>{{ m.bar(count, assets.by_kind.values()|max) }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% endif %}
+
+    {% if reserved_endpoints %}
+    <h3>Notable interfaces</h3>
+    <ul class="tight">{% for item in reserved_endpoints[:60] %}<li class="mono wrap">{{ item }}</li>{% endfor %}</ul>
+    {% endif %}
+  </section>
+
+  <!-- ============================ 8 SUBDOMAINS ============================ -->
+  <section id="subdomains">
+    {{ m.section('8', 'Subdomains', 'subdomains') }}
+    <table class="grid compact">
+      <thead><tr><th>Subdomain</th><th class="w-12">Resolved</th><th>IP addresses</th><th class="w-12">In scope</th><th>Source</th></tr></thead>
+      <tbody>
+      {% for sub in subdomains %}
+        <tr>
+          <td class="mono wrap">{{ sub.name }}</td>
+          <td>{{ 'Yes' if sub.resolved else 'No' }}</td>
+          <td class="mono wrap small">{{ sub.ip_display }}</td>
+          <td>{{ 'Yes' if sub.in_scope else 'No' }}</td>
+          <td class="small">{{ sub.source or '-' }}</td>
+        </tr>
+      {% else %}
+        {{ m.empty_row(5, 'No subdomains were enumerated (passive enumeration may be unavailable).') }}
+      {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ============================ 9 HOSTS ============================ -->
+  <section id="hosts">
+    {{ m.section('9', 'Hosts', 'hosts') }}
+    <table class="grid compact">
+      <thead><tr><th>Hostname</th><th class="w-12">IP</th><th class="w-8">Status</th><th>Server</th><th>Title</th><th>Technologies</th></tr></thead>
+      <tbody>
+      {% for host in hosts %}
+        <tr>
+          <td class="mono wrap">{{ host.hostname }}{% if host.port %}:{{ host.port }}{% endif %}</td>
+          <td class="mono small">{{ host.ip or '-' }}</td>
+          <td>{{ host.status_code if host.status_code is not none else '-' }}</td>
+          <td class="small wrap">{{ host.server or '-' }}</td>
+          <td class="small wrap">{{ host.title or '-' }}</td>
+          <td class="small wrap">{{ host.technologies_display or '-' }}</td>
+        </tr>
+      {% else %}
+        {{ m.empty_row(6, 'No live hosts were recorded.') }}
+      {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ============================ 10 TECHNOLOGIES ============================ -->
+  <section id="technologies">
+    {{ m.section('10', 'Technology Fingerprinting', 'technologies',
+       'Technologies grouped by category. Version strings are taken from the fingerprinting evidence (headers, generator meta tags, asset paths).') }}
+    <p class="small muted">{{ technologies.total }} technology instance(s), {{ technologies.unique }} unique name(s), {{ technologies.with_version }} with a version string.</p>
+
+    {% for group in technologies.groups %}
+    <h3>{{ group.category_label }} <span class="muted small">({{ group.count }})</span></h3>
+    <table class="grid compact">
+      <thead><tr><th>Technology</th><th class="w-12">Version</th><th>Hosts</th><th class="w-8">Conf.</th><th class="w-12">Source</th></tr></thead>
+      <tbody>
+      {% for item in group['items'] %}
+        <tr>
+          <td><strong>{{ item.name }}</strong></td>
+          <td class="mono">{{ item.version }}</td>
+          <td class="mono small wrap">{{ item.hosts_display or '-' }}</td>
+          <td class="nowrap">{{ item.confidence_pct }}%</td>
+          <td class="small">{{ item.source or '-' }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p class="muted">No technologies were fingerprinted.</p>
+    {% endfor %}
+  </section>
+
+  <!-- ============================ 11 ENDPOINTS ============================ -->
+  <section id="endpoints">
+    {{ m.section('11', 'Endpoint Inventory', 'endpoints') }}
+    <p class="small muted">
+      {{ endpoints|length }} endpoint(s) discovered.
+      {% if endpoints|length > endpoint_table_limit %}
+        Showing the first {{ endpoint_table_limit }} (deterministic path order); the HTML/PDF table is capped for readability. The JSON and CSV exports contain all {{ endpoints|length }} rows.
+      {% endif %}
+      Parameters: {{ parameters.count }} rows across {{ parameters.unique_names }} unique name(s).
+    </p>
+    <table class="grid compact">
+      <thead><tr><th class="w-8">Method</th><th>URL</th><th class="w-8">Status</th><th class="w-12">Content type</th><th>Parameters</th><th class="w-12">Source</th></tr></thead>
+      <tbody>
+      {% for endpoint in endpoints[:endpoint_table_limit] %}
+        <tr>
+          <td class="mono nowrap">{{ endpoint.method }}</td>
+          <td class="mono wrap small">{{ endpoint.url }}</td>
+          <td>{{ endpoint.status_code if endpoint.status_code is not none else '-' }}</td>
+          <td class="small wrap">{{ endpoint.content_type or '-' }}</td>
+          <td class="mono small wrap">{{ endpoint.params_display or '-' }}</td>
+          <td class="small">{{ endpoint.source or '-' }}</td>
+        </tr>
+      {% else %}
+        {{ m.empty_row(6, 'No endpoints were discovered.') }}
+      {% endfor %}
+      </tbody>
+    </table>
+    {% if endpoints|length > endpoint_table_limit %}
+    <p class="muted small">&hellip; and {{ endpoints|length - endpoint_table_limit }} more endpoint(s) not shown in this table (available in the JSON and CSV exports).</p>
+    {% endif %}
+
+    {% if parameters.count %}
+    <h3>Parameters by location</h3>
+    <table class="grid compact">
+      <thead><tr><th>Location</th><th class="w-12">Count</th></tr></thead>
+      <tbody>
+      {% for location, count in parameters.by_location.items() %}
+        <tr><td class=mono>{{ location }}</td><td>{{ count }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% endif %}
+  </section>
+
+  <!-- ============================ 12 SENSITIVE INFORMATION ============================ -->
+  <section id="sensitive-information">
+    {{ m.section('12', 'Sensitive Information', 'sensitive-information',
+       'Credentials and sensitive values found in public resources. Secret values are masked; the full value is never written to a report.') }}
+    {% if sensitive_information.count %}
+    <table class="grid compact">
+      <thead><tr><th>Finding</th><th class="w-12">Kind</th><th class="w-8">Severity</th><th class="w-12">Masked value</th><th>Location</th><th class="w-8">Conf.</th></tr></thead>
+      <tbody>
+      {% for item in sensitive_information['items'] %}
+        <tr>
+          <td><strong>{{ item.title }}</strong><div class="small muted">{{ item.detection_method }}</div></td>
+          <td class="mono small">{{ item.kind }}</td>
+          <td>{{ m.severity_chip(item.severity, item.severity_label) }}</td>
+          <td class="mono">{{ item.value_masked }}</td>
+          <td class="mono small wrap">{{ item.location }}</td>
+          <td class="nowrap">{{ item.confidence_pct }}%</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p class="muted">No sensitive-information findings were recorded for this scan.</p>
+    {% endif %}
+  </section>
+
+  <!-- ============================ 13 VULNERABILITIES ============================ -->
+  <section id="vulnerabilities">
+    {{ m.section('13', 'Security Vulnerabilities', 'vulnerabilities',
+       'All findings, grouped by severity. Each finding carries its confidence, detection method, evidence and remediation.') }}
+
+    {% for severity in ['critical','high','medium','low','informational'] %}
+      {% set group = findings_by_severity[severity] if severity in findings_by_severity else [] %}
+      {% if group %}
+      <div class="severity-group">
+        <h3>{{ m.severity_chip(severity) }} {{ group|length }} {{ severity }} finding{{ '' if group|length == 1 else 's' }}</h3>
+        {% for finding in group %}
+          {{ m.finding_block(finding) }}
+        {% endfor %}
+      </div>
+      {% endif %}
+    {% endfor %}
+
+    {% if not findings %}
+    <p class="muted">No vulnerabilities were recorded for this scan.</p>
+    {% endif %}
+  </section>
+
+  <!-- ============================ 14 EVIDENCE ============================ -->
+  <section id="evidence">
+    {{ m.section('14', 'Evidence', 'evidence',
+       'Request/response excerpts and code references backing each finding. Text is redacted and truncated; full evidence is stored under the scan evidence directory.') }}
+    {% for finding in findings %}
+      {% if finding.has_evidence %}
+      <article class="finding" style="border-left-color:#334155;">
+        <header class="finding-head">
+          <div class="finding-title">
+            <span class="finding-num">#{{ finding.number }}</span>
+            <h3>{{ finding.title }}</h3>
+          </div>
+          <div class="finding-chips">
+            {{ m.severity_chip(finding.severity, finding.severity_label) }}
+            <span class="chip ghost">{{ finding.evidence_total }} record{{ '' if finding.evidence_total == 1 else 's' }}</span>
+          </div>
+        </header>
+        {% for ev in finding.evidence %}
+        <details class="evidence" open>
+          <summary>Record {{ loop.index }} &middot; {{ ev.type }}{% if ev.path %} &middot; {{ ev.path }}{% endif %}</summary>
+          <div class="evidence-item">
+            {% if ev.request %}<div class="ev-label">Request</div><pre class="code">{{ ev.request }}</pre>{% endif %}
+            {% if ev.response %}<div class="ev-label">Response excerpt</div><pre class="code">{{ ev.response }}</pre>{% endif %}
+            {% if ev.meta %}<div class="ev-label">Metadata</div><pre class="code">{{ ev.meta|tojson(indent=2) }}</pre>{% endif %}
+          </div>
+        </details>
+        {% endfor %}
+        {% if finding.evidence_total > finding.evidence|length %}
+        <p class="muted small">Showing {{ finding.evidence|length }} of {{ finding.evidence_total }} evidence records.</p>
+        {% endif %}
+      </article>
+      {% endif %}
+    {% endfor %}
+    {% if not findings|selectattr('has_evidence')|list %}
+    <p class="muted">No evidence records were stored for this scan.</p>
+    {% endif %}
+  </section>
+
+  <!-- ============================ 15 SEVERITY LEGEND ============================ -->
+  <section id="severity-legend">
+    {{ m.section('15', 'Severity Classification', 'severity-legend') }}
+    <table class="grid compact">
+      <thead><tr><th class="w-12">Severity</th><th>Definition</th><th class="w-12">Remediation SLA</th><th class="w-8">Count</th><th class="w-8">Share</th></tr></thead>
+      <tbody>
+      {% for row in severity_legend %}
+        <tr>
+          <td>{{ m.severity_chip(row.severity, row.label) }}</td>
+          <td class="small">{{ row.meaning }}</td>
+          <td class="small nowrap">{{ row.sla }}</td>
+          <td><strong>{{ row.count }}</strong></td>
+          <td>{{ row.percent }}%</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ============================ 16 CONFIDENCE ============================ -->
+  <section id="confidence">
+    {{ m.section('16', 'Confidence Scores', 'confidence',
+       'Confidence expresses how strongly the stored evidence supports the finding. It is independent of severity.') }}
+    <p>
+      Average confidence across {{ findings|length }} finding(s):
+      <strong>{{ confidence.average_pct }}%</strong>
+      {% if confidence.buckets %}
+        &nbsp;|&nbsp;
+        {% for bucket in confidence.buckets %}{{ bucket.label }}: <strong>{{ bucket.count }}</strong>{% if not loop.last %} &middot; {% endif %}{% endfor %}
+      {% endif %}
+    </p>
+    <table class="grid compact">
+      <thead><tr><th class="w-8">#</th><th>Finding</th><th class="w-12">Severity</th><th class="w-8">Conf.</th><th class="w-12">Validation</th><th>Detection method</th></tr></thead>
+      <tbody>
+      {% for item in confidence['items'] %}
+        <tr>
+          <td>{{ loop.index }}</td>
+          <td class="wrap">{{ item.title }}</td>
+          <td>{{ m.severity_chip(item.severity) }}</td>
+          <td class="nowrap">{{ item.confidence_pct }}%</td>
+          <td class="small">{{ item.validation_status|replace('_',' ') }}</td>
+          <td class="small wrap">{{ item.detection_method or '-' }}</td>
+        </tr>
+      {% else %}
+        {{ m.empty_row(6, 'No findings to score.') }}
+      {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ============================ 17 BUSINESS IMPACT ============================ -->
+  <section id="business-impact">
+    {{ m.section('17', 'Business Impact', 'business-impact') }}
+    <div class="callout">
+      <h4>Aggregate impact</h4>
+      <p class="prose">{{ business_impact.aggregate }}</p>
+    </div>
+    {% for item in business_impact['items'] %}
+    <article class="finding sev-border-{{ item.severity }}">
+      <header class="finding-head">
+        <div class="finding-title"><h3>{{ item.title }}</h3></div>
+        <div class="finding-chips">
+          {{ m.severity_chip(item.severity, item.severity_label) }}
+          {% if item.cvss_score is not none %}<span class="chip ghost">CVSS {{ item.cvss_score }}</span>{% endif %}
+        </div>
+      </header>
+      <h4>Impact</h4>
+      <p class="prose">{{ item.impact }}</p>
+      {% if item.attack_scenario %}<h4>Attack scenario</h4><p class="prose">{{ item.attack_scenario }}</p>{% endif %}
+      <p class="small muted mono wrap">{{ item.affected_url or item.asset or '-' }}{% if item.cwe %} &middot; {{ item.cwe|join(', ') }}{% endif %}</p>
+    </article>
+    {% else %}
+    <p class="muted">No findings to assess.</p>
+    {% endfor %}
+  </section>
+
+  <!-- ============================ 18 REMEDIATION ============================ -->
+  <section id="remediation">
+    {{ m.section('18', 'Remediation Guidance', 'remediation') }}
+    <p class="small muted">{{ remediation.count }} finding(s); {{ remediation.missing_guidance }} without recorded guidance.</p>
+    <table class="grid compact">
+      <thead><tr><th class="w-8">#</th><th>Finding</th><th class="w-10">Severity</th><th class="w-10">SLA</th><th>Remediation</th></tr></thead>
+      <tbody>
+      {% for item in remediation['items'] %}
+        <tr>
+          <td>{{ loop.index }}</td>
+          <td><strong>{{ item.title }}</strong><div class="small muted mono wrap">{{ item.affected_url or '-' }}</div></td>
+          <td>{{ m.severity_chip(item.severity, item.severity_label) }}</td>
+          <td class="small nowrap">{{ item.sla }}</td>
+          <td class="small wrap">{{ item.remediation }}</td>
+        </tr>
+      {% else %}
+        {{ m.empty_row(5, 'No remediation items.') }}
+      {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ============================ 19 LIMITATIONS ============================ -->
+  <section id="limitations">
+    {{ m.section('19', 'Limitations and Unavailable Checks', 'limitations') }}
+    {% if limitations.global %}
+    <h3>Global limitations</h3>
+    <ul class="tight">{% for item in limitations.global %}<li class="wrap">{{ item }}</li>{% endfor %}</ul>
+    {% endif %}
+
+    {% if limitations.by_phase %}
+    <h3>Per-phase limitations</h3>
+    <table class="grid compact">
+      <thead><tr><th class="w-30">Phase</th><th>Limitation</th></tr></thead>
+      <tbody>
+      {% for phase_key, items in limitations.by_phase.items() %}
+        {% for item in items %}
+        <tr><th class="rowhead mono">{{ phase_key }}</th><td class="wrap">{{ item }}</td></tr>
+        {% endfor %}
+      {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p class="muted">No phase reported a limitation.</p>
+    {% endif %}
+
+    <div class="callout warn">
+      <h4>Scope of assurance</h4>
+      <p class="prose">This assessment observes the publicly reachable surface only. Anything behind authentication,
+      inside a private network, or reachable only through a write action was not exercised.</p>
+    </div>
+  </section>
+
+  <!-- ============================ 20 FINAL ASSESSMENT ============================ -->
+  <section id="final-assessment">
+    {{ m.section('20', 'Final Security Assessment', 'final-assessment') }}
+
+    <div class="cards">
+      <div class="card c-neutral"><div class="n">{{ final_assessment.risk_score }}</div><div class="l">Risk score / 100</div></div>
+      <div class="card c-neutral"><div class="n">{{ final_assessment.risk_rating }}</div><div class="l">Rating</div></div>
+      <div class="card c-neutral"><div class="n">{{ confidence.average_pct }}%</div><div class="l">Mean confidence</div></div>
+      <div class="card c-neutral"><div class="n">{{ status.completed_phases }}/{{ status.total_phases }}</div><div class="l">Phases completed</div></div>
+    </div>
+
+    <p class="prose">{{ final_assessment.narrative }}</p>
+
+    {% if final_assessment.remediation_priority %}
+    <h3>Remediation priority</h3>
+    <table class="grid compact">
+      <thead><tr><th class="w-8">Priority</th><th>Finding</th><th class="w-12">Severity</th><th class="w-12">SLA</th><th>Location</th></tr></thead>
+      <tbody>
+      {% for item in final_assessment.remediation_priority %}
+        <tr>
+          <td>{{ item.priority }}</td>
+          <td><strong>{{ item.title }}</strong></td>
+          <td>{{ m.severity_chip(item.severity) }}</td>
+          <td class="small nowrap">{{ item.sla }}</td>
+          <td class="mono small wrap">{{ item.affected_url or '-' }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% endif %}
+
+    <h3>Prioritized next actions</h3>
+    <ol class="tight">
+      {% for action in final_assessment.next_actions %}
+      <li><strong>[{{ action.priority }}]</strong> {{ action.action }} <span class="muted small">&mdash; {{ action.where }}</span></li>
+      {% endfor %}
+    </ol>
+  </section>
+
+  <!-- ============================ APPENDIX ============================ -->
+  <section id="appendix" class="page-break">
+    {{ m.section('A', 'Appendix: DNS, API Routes, JavaScript, Cloud and OSINT', 'appendix') }}
+
+    <h3>DNS records</h3>
+    <table class="grid compact">
+      <thead><tr><th>Name</th><th class="w-8">Type</th><th>Value</th><th class="w-8">TTL</th><th class="w-12">Source</th></tr></thead>
+      <tbody>
+      {% for record in dns_records %}
+        <tr><td class="mono wrap">{{ record.name }}</td><td class="mono">{{ record.type }}</td><td class="mono wrap small">{{ record.value }}</td><td>{{ record.ttl if record.ttl is not none else '-' }}</td><td class="small">{{ record.source }}</td></tr>
+      {% else %}
+        {{ m.empty_row(5, 'No DNS records were captured.') }}
+      {% endfor %}
+      </tbody>
+    </table>
+
+    <h3>API routes ({{ api_routes|length }})</h3>
+    <table class="grid compact">
+      <thead><tr><th class="w-8">Method</th><th>URL</th><th class="w-12">Kind</th><th class="w-12">Source</th></tr></thead>
+      <tbody>
+      {% for route in api_routes[:200] %}
+        <tr><td class="mono">{{ route.method }}</td><td class="mono wrap small">{{ route.url }}</td><td>{{ route.kind }}</td><td class="small">{{ route.source or '-' }}</td></tr>
+      {% else %}
+        {{ m.empty_row(4, 'No API routes were extracted.') }}
+      {% endfor %}
+      </tbody>
+    </table>
+    {% if api_routes|length > 200 %}<p class="muted small">&hellip; and {{ api_routes|length - 200 }} more (see JSON/CSV).</p>{% endif %}
+
+    <h3>JavaScript files ({{ javascript.count }}, {{ javascript.total_bytes }} bytes)</h3>
+    <table class="grid compact">
+      <thead><tr><th>URL</th><th class="w-8">Size</th><th class="w-12">SHA-256</th><th class="w-12">Source</th></tr></thead>
+      <tbody>
+      {% for js in javascript.files[:200] %}
+        <tr><td class="mono wrap small">{{ js.url }}</td><td class="nowrap">{{ js.size_display }}</td><td class="mono small">{{ js.sha256_short or '-' }}</td><td class="small">{{ js.source or '-' }}</td></tr>
+      {% else %}
+        {{ m.empty_row(4, 'No JavaScript files were collected.') }}
+      {% endfor %}
+      </tbody>
+    </table>
+    {% if javascript.count > 200 %}<p class="muted small">&hellip; and {{ javascript.count - 200 }} more (see JSON/CSV).</p>{% endif %}
+
+    <h3>Cloud and storage references ({{ cloud_references|length }})</h3>
+    <table class="grid compact">
+      <thead><tr><th class="w-12">Kind</th><th>Value</th><th class="w-12">Source</th></tr></thead>
+      <tbody>
+      {% for asset in cloud_references[:150] %}
+        <tr><td class="mono">{{ asset.kind }}</td><td class="mono wrap small">{{ asset.value }}</td><td class="small">{{ asset.source or '-' }}</td></tr>
+      {% else %}
+        {{ m.empty_row(3, 'No cloud references were discovered.') }}
+      {% endfor %}
+      </tbody>
+    </table>
+
+    <h3>OSINT artifacts ({{ osint_artifacts|length }})</h3>
+    <table class="grid compact">
+      <thead><tr><th class="w-12">Kind</th><th>Value</th><th class="w-12">Source</th></tr></thead>
+      <tbody>
+      {% for asset in osint_artifacts[:150] %}
+        <tr><td class="mono">{{ asset.kind }}</td><td class="mono wrap small">{{ asset.value }}</td><td class="small">{{ asset.source or '-' }}</td></tr>
+      {% else %}
+        {{ m.empty_row(3, 'No OSINT artifacts were recorded.') }}
+      {% endfor %}
+      </tbody>
+    </table>
+
+    {% if reports %}
+    <h3>Previously generated reports</h3>
+    <table class="grid compact">
+      <thead><tr><th class="w-12">Format</th><th>Filename</th><th class="w-12">Size</th><th>Created</th></tr></thead>
+      <tbody>
+      {% for report in reports %}
+        <tr><td class="mono">{{ report.format }}</td><td class="mono wrap small">{{ report.filename }}</td><td class="nowrap">{{ report.size_bytes }} B</td><td class="small">{{ report.created_at }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% endif %}
+  </section>
+
+  </div><!-- /pad -->
+
+  <footer class="report-footer">
+    <div>{{ meta.scanner_name }} v{{ meta.scanner_version }} &middot; scan <span class="mono">{{ meta.scan_id }}</span> &middot; report generated {{ meta.generated_at_display }}</div>
+    <div>Confidential &middot; prepared for the authorized owner of {{ target.root_domain or target.url }} &middot; non-destructive assessment</div>
+  </footer>
+</div><!-- /page -->
+</body>
+</html>
