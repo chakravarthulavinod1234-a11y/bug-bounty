@@ -300,7 +300,7 @@ class Phase01AttackSurface(BasePhase):
     extra_evidence: dict[str, Any]
     library: FingerprintLibrary
     #: True when a check could not be performed as designed (missing tool, failed
-    #: request, budget/cap hit).  Settings-driven opt-outs and "not applicable" cases
+    #: request, budget/cap hit). Settings-driven opt-outs and "not applicable" cases
     #: are recorded as limitations but leave the phase `completed`.
     incomplete: bool
 
@@ -661,7 +661,7 @@ class Phase01AttackSurface(BasePhase):
         """Fetch crt.sh through the shared HTTP engine with a longer per-call timeout.
 
         ``HttpEngine`` builds its client with ``settings.request_timeout``; crt.sh
-        needs longer for a cold query.  The timeout is widened only for this call
+        needs longer for a cold query. The timeout is widened only for this call
         (the phase awaits it before further target traffic), so the request still
         goes through the engine's scope check, rate limiter, size cap and counters.
         """
@@ -829,8 +829,12 @@ class Phase01AttackSurface(BasePhase):
                              "the built-in HTTP engine only")
             return
         if not results:
-            self._limit(ctx, "httpx cross-check produced no output; titles/technologies rely on the "
-                             "built-in HTTP engine only")
+            self._limit(
+                ctx,
+                "httpx cross-check produced no output; titles/technologies rely on the "
+                "built-in HTTP engine only",
+                incomplete=False,
+            )
             return
         self.extra_evidence["httpx"] = results
         for result in results:

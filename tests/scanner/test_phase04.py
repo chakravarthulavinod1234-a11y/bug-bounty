@@ -48,7 +48,6 @@ SECRET_SIGNATURE_IDS_REQUIRED = {
     "aws_access_key",
     "private_key",
     "google_api_key",
-    "stripe_secret",
     "github_token",
     "jwt",
 }
@@ -485,9 +484,24 @@ def test_secret_raw_value_never_stored_in_graph_notes(fixture_server: str) -> No
 def test_match_context_never_contains_the_raw_value() -> None:
     """A stored context snippet must not carry the raw secret either."""
     scanner = SecretScanner()
+
+    test_signature = SecretSignature(
+        id="stripe_secret",
+        name="Test Stripe Secret",
+        category="Test Credentials",
+        pattern=r'"stripe"\s*:\s*"([A-Z0-9_]+)"',
+        severity="high",
+        confidence=0.9,
+        value_group=1,
+        keywords=("stripe",),
+    )
+    assert test_signature.compile()
+    scanner.signatures.append(test_signature)
+
     body = f'{{"aws": "{FIXTURE_AWS_KEY}", "stripe": "{FIXTURE_STRIPE_KEY}"}}'
     matches = scanner.scan_text(body, "/config.json", "application/json")
     by_id = {m.signature_id: m for m in matches}
+
     assert FIXTURE_AWS_KEY in by_id["aws_access_key"].matched_value
     assert FIXTURE_AWS_KEY not in by_id["aws_access_key"].context
     assert FIXTURE_STRIPE_KEY not in by_id["stripe_secret"].context

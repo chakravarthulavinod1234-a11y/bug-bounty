@@ -70,13 +70,26 @@ class _RateLimiter:
         self.capacity = self.rate
         self.tokens = float(self.rate)
         self.updated = time.monotonic()
-        self._lock = asyncio.Lock()
+        self._lock: asyncio.Lock | None = None
+        self._loop: asyncio.AbstractEventLoop | None = None
 
     async def acquire(self) -> None:
+        loop = asyncio.get_running_loop()
+
+        if self._loop is not loop:
+            self._loop = loop
+            self._lock = asyncio.Lock()
+
+        assert self._lock is not None
+
         async with self._lock:
             now = time.monotonic()
-            self.tokens = min(self.capacity, self.tokens + (now - self.updated) * self.rate)
+            self.tokens = min(
+                self.capacity,
+                self.tokens + (now - self.updated) * self.rate
+            )
             self.updated = now
+
             if self.tokens < 1:
                 wait = (1 - self.tokens) / self.rate
                 await asyncio.sleep(wait)
@@ -92,6 +105,7 @@ class HttpEngine:
         self.scope = scope
         self._client: httpx.AsyncClient | None = None
         self._sem = asyncio.Semaphore(max(1, settings.concurrency))
+        self._sem_loop: asyncio.AbstractEventLoop | None = None
         self._limiter = _RateLimiter(settings.rate_limit)
         self._cache: dict[str, HttpResponse] = {}
         self._robots: dict[str, list[str]] = {}
@@ -108,6 +122,11 @@ class HttpEngine:
         await self.close()
 
     async def start(self) -> None:
+        loop = asyncio.get_running_loop()
+        if self._sem_loop is not loop:
+            self._sem = asyncio.Semaphore(max(1, self.settings.concurrency))
+            self._sem_loop = loop
+
         if self._client is None:
             limits = httpx.Limits(
                 max_connections=max(4, self.settings.concurrency * 2),

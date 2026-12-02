@@ -686,6 +686,34 @@ def test_header_csp_weakness_and_report_only() -> None:
     assert "csp_report_only" in kinds
 
 
+def test_header_csp_strong_policy_with_no_weaknesses_does_not_crash() -> None:
+    from scanner.phases.phase08_header_disclosure.analyzer import OriginHeaderAnalysis
+    from scanner.phases.phase08_header_disclosure.rules import load_header_rules
+
+    analysis = OriginHeaderAnalysis(
+        origin="https://strong.example",
+        rules=load_header_rules(),
+    )
+    analysis.add(
+        _resp(
+            "https://strong.example/",
+            {
+                "Content-Security-Policy":
+                    "default-src 'self'; script-src 'nonce-abc'"
+            },
+            ctype="text/html",
+            body="<html></html>",
+        )
+    )
+
+    issues = analysis.build_issues()
+
+    assert not [
+        issue for issue in issues
+        if issue.kind == "csp_weakness"
+    ], "A strong nonce-based CSP must not produce a weakness finding"
+
+
 def test_header_cache_public_user_data_is_medium() -> None:
     from scanner.phases.phase08_header_disclosure.analyzer import OriginHeaderAnalysis
     from scanner.phases.phase08_header_disclosure.rules import load_header_rules

@@ -873,6 +873,7 @@ class OriginHeaderAnalysis:
                 for key in csp_weakness_keys(policy):
                     found.setdefault(key, {"policy": policy[:600], "response": resp})
 
+            if found:
                 severities = [
                     str(weaknesses.get(key, {}).get("severity") or "low") for key in found
                 ]
